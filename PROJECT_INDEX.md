@@ -63,6 +63,18 @@
 |---|---|---|---|
 | 每日备份工作台 | 每日 03:30（Asia/Shanghai） | `no_agent`（零模型调用，成功静默） | `4b2c7604292e` |
 
+该任务做两件事：① 本地 tar.gz 归档 ② `git commit` + `push` 到远程私有仓库。
+
+## 远程仓库
+
+| 项 | 值 |
+|---|---|
+| 仓库 | `lacang/hermes-workspace`（**私有**，已用匿名访问返回 404 验证） |
+| 用途 | 异地副本 + 版本历史，不做协作 |
+| 认证 | OAuth device flow，token 在 `/opt/data/.github_token`（600，工作区之外） |
+| 手动推送 | `git push`（凭据已配，无需密码） |
+| 说明 | `08_System/GitHub接入准备.md` |
+
 ---
 
 ## 新增项目时怎么做

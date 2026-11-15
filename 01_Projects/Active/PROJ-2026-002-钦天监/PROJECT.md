@@ -84,7 +84,9 @@ repo: https://github.com/lacang/qintianjian
 
 ## 4. 待办（按投入产出比排序）
 
-- [ ] **补 README**（草稿已就绪，待你决定是否推到仓库）：根目录有 22 KB 的 `AGENTS.md` 和 21 KB 路线图，但新访客第一眼看到的是 1118 个文件。README 只需"三行定位 + §2 文档地图 + 怎么跑"，其余链接过去
+- [x] **README 已上线** → commit `ab24e2a`；随后自检发现会链到未入库素材，又修了一版 → `6c0e97a`
+- [x] CHANGELOG 顶部补「v18–v107 共 90 版本无档」说明 → commit `acbfcdc`
+- [x] 全量测试实测通过：`npm test` **230/230 全绿**、`tsc --noEmit` 0 错（做法：Contents API 取 `liuyao-core/` 84 文件 + `npm install --no-package-lock`）
 - [x] 晚子时换日口径：**查明日柱本来就是 23:00 换日**（`getDayInGanZhiExact()`），路线图那条遗留是过时信息。同时发现并修复**旬空边界 bug** → commit `60cd92b`，详见 `04_Decisions/ADR-002-晚子时换日口径统一.md`
 - [x] 核对紫微：iztro 2.6.2 `timeIndex=12` 实测日柱已进次日（2026-10-26 23:30 得甲戌/甲子，与次日 00:30 同柱），与六爻/奇门**完全一致**
 - [x] 更正路线图四处过时记载（M1/M3/M5/M6 的"晚子时待统一"）→ commit `cdf9639`
@@ -108,6 +110,22 @@ repo: https://github.com/lacang/qintianjian
 1. **README 草稿已写好**：`README草稿.md`（同目录）。审完再决定要不要推到仓库
 2. **v18–v107 那 90 个版本无法补**：原文说记录在旧会话与 `recent_memory/project/` 里。如果那些记忆还在，可以捞；如果没了，就在 CHANGELOG 顶部加一行说明"v18–v107 无档"，避免以后有人以为漏读
 3. 晚子时换日口径统一：这是唯一横跨六爻/奇门/紫微三模块的技术债，建议排在 README 之后第一个做
+
+---
+
+## 本轮对仓库的改动（2026-11-15，共 6 个提交）
+
+| commit | 类型 | 内容 |
+|---|---|---|
+| `60cd92b` | 代码 | 修旬空边界：`xunKongOf(dayGanZhi)` 替代 `getDayXunKong()` |
+| `06ca25e` | 测试 | 补 5 条回归用例（晚子时换日 + 旬空一致性） |
+| `9096fa4` | 文档 | AGENTS.md §6 加"旬空不能直接调 getDayXunKong()" |
+| `cdf9639` | 文档 | 路线图更正：四处"晚子时待统一"标记为已解决 |
+| `ab24e2a` | 文档 | 新增 README（1118 文件的入口页） |
+| `6c0e97a` | 文档 | README 更正：不链未入库素材，标注对账报告不可复核 |
+| `acbfcdc` | 文档 | CHANGELOG 顶部补断档说明 |
+
+验证：`npm test` 230/230 全绿、`tsc --noEmit` 0 错、变异测试证明回归用例有效。
 
 ---
 

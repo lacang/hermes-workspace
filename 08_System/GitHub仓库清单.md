@@ -71,3 +71,22 @@ tags: [github, 仓库, 资产盘点]
 | 给 `sleep-radio` / `ximai-dashboard` 补 `PROJECT.md` 级说明 | 低（README 已经够清楚） | 低 |
 
 **建议顺序**：先给 `qintianjian` 补 README（它是唯一"有资产但无入口"的），其余等真有需要再说。
+
+
+---
+
+## 六、立项情况（2026-11-15）
+
+| 仓库 | 是否建项目页 | 原因 |
+|---|---|---|
+| `hermes-workspace` | ✅ PROJ-2026-001 | 本工作台 |
+| `qintianjian` | ✅ PROJ-2026-002 | 活跃开发，v128 |
+| （观心） | ✅ PROJ-2026-003 | 钦天监内的产品线，待确认是否合并 |
+| `creator-intel-workstation` | ✅ PROJ-2026-004 | 活跃开发，V3 阶段 |
+| `sleep-radio` | ❌ | 完成态小工具，无状态可跟踪 |
+| `ximai-dashboard` | ❌ | 同上，单文件 HTML + Actions 自动更新 |
+| `topic-lab`、`001`–`010`、`-` | ❌ | 11 个空仓库（0 KB） |
+| `weread2notion`、`-pro` | ❌ | 2024 年历史项目，已不维护 |
+| `scaling-waffle` | ❌ | 2023 年空仓库 |
+
+**"没建项目页"不等于"不重要"**：项目页的价值在跟踪状态变化，状态不变的东西建页只是给索引增噪。它们在这里登记着，需要时查得到。

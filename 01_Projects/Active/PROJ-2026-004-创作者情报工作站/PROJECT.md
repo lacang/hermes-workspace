@@ -74,9 +74,30 @@ repo: https://github.com/lacang/creator-intel-workstation
 | `0275a35` | **新机器首次运行必崩**：`no such table: trends`。README 承诺"首次运行自动建库"，但代码里没人执行 `schema.sql`——只有作者机器上早有 DB 才不报错。补 `ensure_base_schema()`，判空库后 `executescript(schema.sql)` |
 | `5924ee7` | `audit.py` 在空库时崩栈：A 组已报"表缺失"，却继续 `SELECT ... FROM works` 抛异常。改为打印缺失表 + 下一步命令后退出 |
 
-## 5. 待办
+## 5. 已部署到本服务器（2026-11-15 22:00 起运行）
 
-- [ ] 确认生产环境是否仍在运行（文档停在 2026-11-11；今天 11-15）
+| 项 | 值 |
+|---|---|
+| 位置 | `/opt/data/apps/ciw`（独立目录，不进工作台仓库） |
+| 环境 | 独立 venv（flask / requests / waitress） |
+| 调度 | Hermes cron `978091ee867a`，**每 2 分钟**，`no_agent` 零模型调用 |
+| 入口 | `/opt/data/scripts/ciw_maintain.sh` → `tools/maintain.py`（含 py_compile 语法预检） |
+| 看板 | `http://127.0.0.1:8765`，`ensure_web()` 每轮保活 |
+| 运维手册 | [[06_Operations/runbook_情报工作站运维]] |
+
+**首个运行轮实测（22:00:48）**：`ran=8, ok=8, skip=7`——分级调度生效（快线 8 源跑、慢线 4 + 日更 7 按间隔跳过）；`verify:score=95 healthy=True`；导出快照 232,983 字节；`web:alive`；`轮次=2 空窗=0 健康=True`。
+
+**又修了第三个「新机器跑不起来」的坑**（`tools/maintain.py`，已推 `21c5d21`）：
+- **死锁**：`last_run()` 查不存在的表 → 抛异常 → `run_once()` 根本没执行 → 建库永远等不到，每轮都 ERROR。修：捕获 `OperationalError` 返回 `None`。
+- **收尾崩栈**：`"轮次=%d" % h.get("rounds", 0)`，而 `rounds` 是 `None`（`.get(k,0)` 只兜"键不存在"，不兜"键存在但值为 None"）。修：`%s` + 显式判 None。
+
+> 教训写进 runbook 了：**README 承诺的"自动建库"要在每一个入口都成立**。修第一个时只改 `collector.py`，而真正的生产入口 `maintain.py` 漏了——同一个 bug 在三个文件里各躺一次。
+
+## 6. 待办
+
+- [x] ~~确认是否在运行~~ → 已迁到本服务器，cron 每 2 分钟驱动
+- [ ] 数据库异地备份（目前只有 `backup_if_needed()` 的本地备份）
+- [ ] 看板是否要对外访问（现在只绑 `127.0.0.1:8765`，外网打不开）
 - [ ] 把 `数据库设计方案.md` 的"原始/派生分离"口径抄一条进 `02_Knowledge/Technology/`——这个设计模式可复用到别的采集类项目
 
 ## 5. 备注

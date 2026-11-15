@@ -26,9 +26,9 @@ repo: /opt/data/workspace（本地 Git，无远程）
 
 ## 2. 当前进度
 
-**阶段**：第一阶段（地基）完成，进入观察期。
+**阶段**：第一阶段（地基）+ 第二阶段（自维护）完成，进入观察期。
 
-**一句话现状**：工作区、Git、备份、模板、规范、ADR 全部落地并通过集成测试；GitHub 未接入（无凭据），自动备份未启用（需授权）。
+**一句话现状**：工作区、Git、备份、模板、规范、ADR、Skill 修正、记忆更新、每日自动备份全部落地并实测；GitHub 未接入（无凭据），异地备份缺失（只有一块盘）。
 
 ## 3. 已完成事项
 
@@ -45,20 +45,26 @@ repo: /opt/data/workspace（本地 Git，无远程）
 - [x] 2026-11-15 GitHub 能力盘点与接入方案（未接入）—— 产出：`08_System/GitHub接入准备.md`
 - [x] 2026-11-15 ADR-001 架构决策 —— 产出：`04_Decisions/ADR-001-Hermes个人工作台架构.md`
 
+- [x] 2026-11-15 修正 `hermes-runtime-diagnostics` Skill（v1.1.0）：400 根因改写为 `model.default` 与 `model.provider` 矛盾，补 `gateway_routing.model_override` 链路与源码锚点，新增 `references/model-connectivity-probe.md` —— 产出：`/opt/data/skills/hermes-ops/hermes-runtime-diagnostics/`
+- [x] 2026-11-15 给 `hermes_self_snapshot.sh` 的 config/env 输出加 `mask`（脱敏正则扩展到 `api_key`）—— 产出：同目录 `scripts/`
+- [x] 2026-11-15 扩写 `audit-report-evidence-discipline`（v1.1.0）：五档标注 + 三条禁令（配置存在≠生效 / 直连≠Hermes 调用 / 落盘≠能力可用）+ 产物验收节 —— 产出：`/opt/data/skills/reporting/`
+- [x] 2026-11-15 新增 Skill `personal-knowledge-workspace`（建/维护 Markdown 工作区）—— 产出：`/opt/data/skills/personal-knowledge-workspace/`
+- [x] 2026-11-15 重写 `memories/USER.md`（6 条，含简体中文要求、生产模型、自主授权边界、工作台位置）—— 产出：`/opt/data/memories/USER.md`
+- [x] 2026-11-15 建立每日自动备份 cron（`no_agent` 模式，零模型调用；任务名"每日备份工作台"，`job_id=4b2c7604292e`，每日 03:30）—— 实跑验证：`status=completed`、`delivery_outcome=suppressed`（成功静默）
+- [x] 2026-11-15 沉淀知识条目 `02_Knowledge/Technology/限流与模型路由判别.md`（429 与 400 的机理、判别、边界）
+- [x] 2026-11-15 建立 `06_Operations/runbook_429处置.md`（5 分钟判断"该等还是该改"）
+- [x] 2026-11-15 归档废弃产物到 `99_Archive/2026-11-15_已废弃产物/`（含失效配置键的证伪数据）
+
 ## 4. 待办事项
 
-- [ ] 修正 `hermes-runtime-diagnostics` Skill 中关于 400 根因的错误结论（现写"会话模型钉住"，实测为 `model.default` 与 `model.provider` 配置矛盾）—— 依赖：无 ／ 预估：30 分钟
-- [ ] 给 `hermes_self_snapshot.sh` 的 `EFFECTIVE CONFIG` 段加 `| mask`（当前未脱敏，潜伏泄露风险）—— 预估：5 分钟
-- [ ] 给 `audit-report-evidence-discipline` 补 3 条禁令（配置存在≠生效 / 直连≠Hermes 调用 / 落盘≠Skill 已加载）—— 预估：15 分钟
-- [ ] 更新 `memories/USER.md`（仍写着"保留 Qwen2.5-72B"，实际为 `deepseek-flash`）—— 预估：5 分钟
-- [ ] 每日自动备份（需创建 cron 任务，属 L3，待授权）—— 预估：20 分钟
 - [ ] GitHub 私有仓库接入（需 PAT，属 L4，待授权）—— 预估：1 小时
+- [ ] 第二存储 / 异地备份（当前备份与源同盘）—— 依赖：用户提供外挂盘或云目标
+- [ ] 月度复审流程实跑一次（索引与目录一致性）—— 依赖：攒够一个月的内容才有意义
 
 ## 5. 阻塞问题
 
 | 问题 | 阻塞原因 | 解除条件 |
 |---|---|---|
-| 自动备份 | 创建 cron 属 L3 操作，本轮授权未覆盖 | 用户明确批准建 cron 任务 |
 | GitHub 接入 | 无 `GITHUB_TOKEN`、无 `gh` CLI、未授权外传 | 用户生成 fine-grained PAT 并批准推送 |
 | 异地备份 | 只有一块磁盘，无第二存储 | 用户提供外挂盘或其他目标 |
 
@@ -77,9 +83,9 @@ repo: /opt/data/workspace（本地 Git，无远程）
 
 ## 8. 下一步行动
 
-1. 等用户审阅本工作台，确认结构是否需要调整
-2. 批准后修正两个 Skill 的错误与安全项（预计 50 分钟）
-3. 批准后创建每日备份 cron（预计 20 分钟）
+1. 观察每日 03:30 的备份 cron 是否正常（次日 03:30 后看 `backup.log`）
+2. 等用户提供 GitHub PAT 后接入私有仓库（唯一剩下的 L4 事项）
+3. 两周后复审一次：索引与目录是否漂移、知识条目是否被用到
 
 ---
 

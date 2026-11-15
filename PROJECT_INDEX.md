@@ -37,16 +37,31 @@
 
 | 报告 | 位置 | 关联项目 |
 |---|---|---|
-| Hermes 自我建设与能力边界审计报告 V1 | `05_Reports/` 外的 `/opt/data/reports/` | PROJ-2026-001 |
+| Hermes 自我建设与能力边界审计报告 V1 | `/opt/data/reports/Hermes_自我建设与能力边界审计报告_V1.md` | PROJ-2026-001 |
 | Skill 验收报告 2026-11-15 | `/opt/data/reports/Skill验收报告_2026-11-15.md` | PROJ-2026-001 |
 | Hermes 工作台建设报告 | `05_Reports/Hermes工作台建设报告.md` | PROJ-2026-001 |
 | 集成测试记录 | `05_Reports/集成测试记录.md` | PROJ-2026-001 |
+
+## 知识与手册索引
+
+| 类型 | 文档 | 用途 |
+|---|---|---|
+| 知识 | `02_Knowledge/Technology/限流与模型路由判别.md` | 429 与 400 的机理、判别、边界 |
+| runbook | `06_Operations/runbook_429处置.md` | 遇 429 时 5 分钟内判断该等还是该改 |
+| 规范 | `08_System/Hermes工作规范.md` | 十步作业流程 + 信息分流 |
+| 规范 | `08_System/项目管理规范.md` | 编号、状态机、索引维护 |
 
 ## 决策索引
 
 | 编号 | 标题 | 状态 |
 |---|---|---|
 | ADR-001 | [Hermes 个人工作台架构](04_Decisions/ADR-001-Hermes个人工作台架构.md) | 已采纳 |
+
+## 自动化索引
+
+| 任务 | 调度 | 模式 | job_id |
+|---|---|---|---|
+| 每日备份工作台 | 每日 03:30（Asia/Shanghai） | `no_agent`（零模型调用，成功静默） | `4b2c7604292e` |
 
 ---
 

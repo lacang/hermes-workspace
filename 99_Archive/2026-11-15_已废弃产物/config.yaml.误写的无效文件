@@ -1,0 +1,9 @@
+fallback_providers:
+  - provider: openai
+    model: gpt-3.5-turbo
+    credentials:
+      api_key: YOUR_O..._KEY
+  - provider: anthropic
+    model: claude
+    credentials:
+      api_key: YOUR_A..._KEY

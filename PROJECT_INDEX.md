@@ -46,6 +46,7 @@
 | 集成测试记录 | `05_Reports/集成测试记录.md` | PROJ-2026-001 |
 | 资产核查 sleep-radio 与 ximai-dashboard | `05_Reports/2026-11-15_资产核查_sleep-radio与ximai-dashboard.md` | PROJ-2026-001（A-7） |
 | 夜间自动化链核验（备份异地恢复 / 节奏） | `05_Reports/2026-11-16_夜间自动化链核验_05时.md` | PROJ-2026-004（A-12/A-15/D-13） |
+| 技能生态扫描与判断力技能实装 | `05_Reports/技能生态扫描.md` | PROJ-2026-001（技能层） |
 
 ## 知识与手册索引
 

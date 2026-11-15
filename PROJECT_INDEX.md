@@ -45,6 +45,7 @@
 | Hermes 工作台建设报告 | `05_Reports/Hermes工作台建设报告.md` | PROJ-2026-001 |
 | 集成测试记录 | `05_Reports/集成测试记录.md` | PROJ-2026-001 |
 | 资产核查 sleep-radio 与 ximai-dashboard | `05_Reports/2026-11-15_资产核查_sleep-radio与ximai-dashboard.md` | PROJ-2026-001（A-7） |
+| 夜间自动化链核验（备份异地恢复 / 节奏） | `05_Reports/2026-11-16_夜间自动化链核验_05时.md` | PROJ-2026-004（A-12/A-15/D-13） |
 
 ## 知识与手册索引
 
@@ -72,7 +73,7 @@
 
 ## 自动化索引
 
-> 与 `hermes cron list` 实测输出对齐（2026-11-16 02:15 核对，共 **13** 个 = 常驻 10 + 一次性 3）。逐个任务说明见 [[06_Operations/定时任务总览]]。
+> 与 `jobs.json` 实测输出对齐（2026-11-16 05:00 核对，共 **18** 条 = 常驻 12 + 一次性 6）。逐个任务说明见 [[06_Operations/定时任务总览]]。
 
 | 任务 | 调度（Asia/Shanghai） | 模式 | job_id |
 |---|---|---|---|
@@ -86,9 +87,14 @@
 | 创作者情报工作站维护 | 每 2 分钟 | `no_agent` | `978091ee867a` |
 | mihomo 看门狗 | 每 10 分钟 | `no_agent` | `2347eb5defed` |
 | 情报看板快照发布 | 每 30 分钟 | `no_agent` | `f6b86b8a00d2` |
-| 夜班D·博主复刻能力规划 | 一次性（01:57 触发） | agent | `f971d9fc30cb` |
-| 夜班E·Obsidian 手机入口 | 一次性（02:02 触发） | agent | `ad54ddbc49da` |
-| 夜班F·Hermes iPhone 客户端 | 一次性（02:03 触发） | agent | `fcd63b49432e` |
+| 工作台手机页同步 | 每 15 分钟 | `no_agent` | `a838dd609817` |
+| 情报看板上用性审计 | 一次性（00:55） | agent | `fb2d40fa4321` |
+| 夜班A·服务器与项目盘点 | 一次性（01:54） | agent | `7ed033d0e4e2` |
+| 夜班B·数据面板三轮迭代 | 一次性（01:55） | agent | `0c34a85797c2` |
+| 夜班C·项目巡查与文件整理 | 一次性（01:56） | agent | `98faaa580f56` |
+| 夜班D·博主复刻能力规划 | 一次性（01:57） | agent | `f971d9fc30cb` |
+| 夜班E·Obsidian 手机入口 | 一次性（02:02） | agent | `ad54ddbc49da` |
+| 夜班F·Hermes iPhone 客户端 | 一次性（02:03） | agent | `fcd63b49432e` |
 
 备份任务做两件事：① 本地 tar.gz 归档 ② `git commit` + `push` 到远程私有仓库。
 

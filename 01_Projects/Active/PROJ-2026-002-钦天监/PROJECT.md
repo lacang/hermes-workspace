@@ -124,8 +124,12 @@ repo: https://github.com/lacang/qintianjian
 | `ab24e2a` | 文档 | 新增 README（1118 文件的入口页） |
 | `6c0e97a` | 文档 | README 更正：不链未入库素材，标注对账报告不可复核 |
 | `acbfcdc` | 文档 | CHANGELOG 顶部补断档说明 |
+| `8cc7973` | 代码 | `xunKongOf` 改为导出（供 bazi 复用） |
+| `67751a6` | 代码 | **修八字旬空**：同一 bug 的第二个实例（`bazi.ts`） |
+| `7a9ab62` | 测试 | 补 3 条八字旬空回归用例 |
+| `26cde9f` | 文档 | AGENTS 已知坑补充"全项目别再调 getDayXunKong()" |
 
-验证：`npm test` 230/230 全绿、`tsc --noEmit` 0 错、变异测试证明回归用例有效。
+验证：`npm test` **233/233 全绿**、`tsc --noEmit` 0 错、两次变异测试分别证明六爻与八字的回归用例有效。
 
 ---
 

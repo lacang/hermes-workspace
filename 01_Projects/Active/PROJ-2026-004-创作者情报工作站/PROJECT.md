@@ -48,9 +48,35 @@ repo: https://github.com/lacang/creator-intel-workstation
 - 数据源是"免登录公开源"，受对方页面改版影响
 - 有合规红线一章（`系统架构与运维.md` §九、`任务追踪` §五），不可协商
 
-## 4. 待办
+## 4. 实跑记录（2026-11-15 18:15，Hermes 实测）
 
-- [ ] 确认当前是否仍在运行（文档停在 2026-11-11；今天是 11-15）
+在干净环境（新 venv、无数据库）跑通全链路：
+
+| 步骤 | 结果 |
+|---|---|
+| `python3 tools/collector.py --once` | **15/15 源成功**，0 失败 |
+| 落库 | creators 284 / works 324 / trends 512 / content_analysis 324 / topic_opportunities 34 |
+| 派生层 | creator_snapshots 重算 284、content_analysis +324、topic_opportunities +34 |
+| 智库沉淀 | knowledge_base +335 |
+| `python3 tools/verify.py` | **score=90，healthy=True**，0 错误 2 警告 |
+| `python3 tools/audit.py` | **PASS 21 / WARN 5 / FAIL 1** |
+
+剩下的 WARN/FAIL 全是"服务没起 / 只有 1 轮数据"的环境性原因，不是缺陷：
+- `FAIL 采集粒度`：需 ≥12 轮才有间隔中位数，单轮本地跑必然不满足
+- `WARN 实时看板接口`：没起服务（离线审计可接受）
+- `WARN 系统级调度`：容器里没有 2 分钟 cron
+- `WARN 晋升机制`：智库还在孵化期
+
+### 修掉的两个真 bug（已推送）
+
+| commit | 问题 |
+|---|---|
+| `0275a35` | **新机器首次运行必崩**：`no such table: trends`。README 承诺"首次运行自动建库"，但代码里没人执行 `schema.sql`——只有作者机器上早有 DB 才不报错。补 `ensure_base_schema()`，判空库后 `executescript(schema.sql)` |
+| `5924ee7` | `audit.py` 在空库时崩栈：A 组已报"表缺失"，却继续 `SELECT ... FROM works` 抛异常。改为打印缺失表 + 下一步命令后退出 |
+
+## 5. 待办
+
+- [ ] 确认生产环境是否仍在运行（文档停在 2026-11-11；今天 11-15）
 - [ ] 把 `数据库设计方案.md` 的"原始/派生分离"口径抄一条进 `02_Knowledge/Technology/`——这个设计模式可复用到别的采集类项目
 
 ## 5. 备注

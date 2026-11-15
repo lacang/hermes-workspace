@@ -58,6 +58,7 @@
 | 手册 | `06_Operations/runbook_情报工作站运维.md` | 情报工作站的判活、排障、重启、数据位置 |
 | 手册 | `06_Operations/定时任务总览.md` | 七个定时任务在跑什么、日志在哪、怎么改 |
 | 手册 | `06_Operations/runbook_代理mihomo.md` | 代理服务的部署、安全收紧、节点切换、排障 |
+| 环境 | `08_System/已安装工具清单.md` | 装了哪些二进制/venv、怎么装的、校验过没有 |
 | 知识 | `02_Knowledge/Technology/在容器里跑别人仓库的测试.md` | 不 clone 全量也能跑测试的方法 |
 | 个人 | `02_Knowledge/Personal/用户画像.md` | 我是谁、怎么配合、忌讳什么（**每次接任务先看**） |
 | 个人 | `02_Knowledge/Personal/命盘多系统合参.md` | 八字/紫微/西占/印占/梅花 五盘交叉（标记：高敏感） |

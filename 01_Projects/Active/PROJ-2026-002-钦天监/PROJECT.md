@@ -84,13 +84,14 @@ repo: https://github.com/lacang/qintianjian
 
 ## 4. 待办（按投入产出比排序）
 
-- [ ] **补 README**：根目录有 22 KB 的 `AGENTS.md` 和 21 KB 路线图，但新访客第一眼看到的是 1118 个文件。README 只需"三行定位 + §2 文档地图 + 怎么跑"，其余链接过去
+- [ ] **补 README**（草稿已就绪，待你决定是否推到仓库）：根目录有 22 KB 的 `AGENTS.md` 和 21 KB 路线图，但新访客第一眼看到的是 1118 个文件。README 只需"三行定位 + §2 文档地图 + 怎么跑"，其余链接过去
 - [x] 晚子时换日口径：**查明日柱本来就是 23:00 换日**（`getDayInGanZhiExact()`），路线图那条遗留是过时信息。同时发现并修复**旬空边界 bug** → commit `60cd92b`，详见 `04_Decisions/ADR-002-晚子时换日口径统一.md`
 - [x] 核对紫微：iztro 2.6.2 `timeIndex=12` 实测日柱已进次日（2026-10-26 23:30 得甲戌/甲子，与次日 00:30 同柱），与六爻/奇门**完全一致**
 - [x] 更正路线图四处过时记载（M1/M3/M5/M6 的"晚子时待统一"）→ commit `cdf9639`
 - [x] AGENTS.md §6 追加"旬空不能直接调 getDayXunKong()"已知坑 → commit `9096fa4`
-- [ ] **本地跑 `cd liuyao-core && npm test`** 确认旬空改动没打破既有基线（我这边无法跑你的 vitest）
-- [ ] 确认 vitest 在正常环境全绿
+- [x] **全量测试已由 Hermes 跑通**：17 文件 / 230 用例全绿（原 225 + 新增 5）、`tsc --noEmit` 0 错；变异测试证明回归用例有效。方法见 `02_Knowledge/Technology/在容器里跑别人仓库的测试.md`
+- [x] 回归用例已提交 → commit `06ca25e`（`liuyao-core/test/calendar.test.ts` +5 条）
+- [x] 确认 vitest 全绿（本次实测 230/230）
 - [ ] 决定"观心"是否独立成项目（见 PROJ-2026-003）
 
 ## 5. 决策 / 定论（避免重复讨论）

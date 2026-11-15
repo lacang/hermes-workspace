@@ -1,0 +1,75 @@
+# ============================================================
+# Hermes 个人工作台 .gitignore
+# 原则：凭据、数据库、日志、临时产物、系统缓存，一律不进版本库
+# ============================================================
+
+# ---------- 凭据与敏感配置 ----------
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*_rsa
+*_ed25519
+credentials*
+secrets*
+*secret*
+*token*
+auth.json
+auth.*.json
+.netrc
+
+# ---------- 数据库与二进制状态 ----------
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+state.db*
+
+# ---------- 日志与转储 ----------
+*.log
+logs/
+*.dump
+*.trace
+
+# ---------- 备份与归档产物 ----------
+backups/
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+
+# ---------- 临时与缓存 ----------
+tmp/
+temp/
+*.tmp
+*.swp
+*.swo
+*~
+.cache/
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+
+# ---------- 编辑器与操作系统 ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Obsidian 本地工作区状态 ----------
+# .obsidian/ 里的 workspace.json 是每台设备各自的界面状态，共享会互相打架
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+
+# ---------- 明确允许 ----------
+# 模板、脚本、Markdown 文档、.obsidian 的其余配置都应当入库
+!.gitkeep

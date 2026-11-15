@@ -37,6 +37,7 @@
 
 | 报告 | 位置 | 关联项目 |
 |---|---|---|
+| GitHub 仓库清单 | `08_System/GitHub仓库清单.md` | 全部（资产盘点） |
 | Hermes 自我建设与能力边界审计报告 V1 | `/opt/data/reports/Hermes_自我建设与能力边界审计报告_V1.md` | PROJ-2026-001 |
 | Skill 验收报告 2026-11-15 | `/opt/data/reports/Skill验收报告_2026-11-15.md` | PROJ-2026-001 |
 | Hermes 工作台建设报告 | `05_Reports/Hermes工作台建设报告.md` | PROJ-2026-001 |

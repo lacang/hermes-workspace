@@ -1,27 +1,55 @@
 #!/usr/bin/env bash
 # ============================================================================
-# 每日备份看门狗（供 Hermes cron 以 no_agent 模式调用）
+# 每日维护看门狗（供 Hermes cron 以 no_agent 模式调用）
+#   1) 本地归档备份
+#   2) git 自动提交 + 推送到私有远程仓库（异地副本）
 #   成功 -> 无输出（cron 不打扰用户）
-#   失败 -> 打印退出码与关键片段（cron 会把这段直接投递到聊天）
-#   退出码恒为 0：避免 cron 把"备份失败"当成任务崩溃再报一次
+#   失败 -> 打印告警片段（cron 直接投递到聊天）
+#   退出码恒为 0：避免 cron 把业务失败再当崩溃报一次
 # ============================================================================
 set -uo pipefail
 
-SCRIPT="/opt/data/workspace/08_System/scripts/backup_workspace.sh"
+WS="/opt/data/workspace"
+BACKUP="$WS/08_System/scripts/backup_workspace.sh"
+PROBLEMS=""
 
-if [ ! -f "$SCRIPT" ]; then
-  echo "⚠ 每日备份未执行：脚本不存在 $SCRIPT"
-  exit 0
+# ---------- 1. 本地备份 ----------
+if [ -f "$BACKUP" ]; then
+  OUT="$(bash "$BACKUP" 2>&1)"; RC=$?
+  if [ "$RC" -ne 0 ]; then
+    PROBLEMS="${PROBLEMS}本地备份失败(退出码 $RC)"$'\n'"$(printf '%s' "$OUT" | tail -10)"$'\n'
+  fi
+else
+  PROBLEMS="${PROBLEMS}备份脚本不存在: $BACKUP"$'\n'
 fi
 
-OUT="$(bash "$SCRIPT" 2>&1)"
-RC=$?
-
-if [ "$RC" -ne 0 ]; then
-  echo "⚠ Hermes 工作台每日备份失败（退出码 $RC，$(date '+%Y-%m-%d %H:%M')）"
-  printf '%s\n' "$OUT" | tail -15
-  exit 0
+# ---------- 2. git 提交 + 推送 ----------
+if [ -d "$WS/.git" ]; then
+  cd "$WS" || exit 0
+  DIRTY=0
+  git diff --quiet || DIRTY=1
+  git diff --cached --quiet || DIRTY=1
+  [ -n "$(git ls-files --others --exclude-standard)" ] && DIRTY=1
+  if [ "$DIRTY" -eq 1 ]; then
+    git add -A >/dev/null 2>&1
+    if ! git commit -q -m "自动快照 $(date '+%Y-%m-%d')" 2>/dev/null; then
+      PROBLEMS="${PROBLEMS}git 提交失败（可能有冲突或钩子报错）"$'\n'
+    fi
+  fi
+  # 只在确有提交待推时才 push，避免每天一次空网络往返
+  if [ -n "$(git log origin/main..HEAD --oneline 2>/dev/null)" ]; then
+    if ! PUSHOUT="$(git push -q 2>&1)"; then
+      PROBLEMS="${PROBLEMS}git 推送失败（远程不可达或凭据失效）"$'\n'"$(printf '%s' "$PUSHOUT" | tail -5)"$'\n'
+    fi
+  fi
+else
+  PROBLEMS="${PROBLEMS}工作区不是 git 仓库: $WS"$'\n'
 fi
 
-# 成功：静默。想确认时看 /opt/data/backups/workspace/backup.log
+# ---------- 3. 只在出问题时说话 ----------
+if [ -n "$PROBLEMS" ]; then
+  echo "⚠ Hermes 工作台每日维护有异常（$(date '+%Y-%m-%d %H:%M')）"
+  printf '%s' "$PROBLEMS"
+fi
+
 exit 0

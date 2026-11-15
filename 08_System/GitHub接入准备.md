@@ -1,22 +1,22 @@
 # GitHub 接入准备
 
-> **当前状态：完全没有接入。** 本文是能力盘点 + 方案设计 + 接入步骤，不含任何已执行动作。
-> 按本次任务边界：**不创建仓库、不上传任何内容、不索取凭据**。
+> **当前状态：已接入（2026-11-15 16:50 完成）。** 私有仓库 `lacang/hermes-workspace` 已建，首次推送成功（43 文件），匿名访问返回 404 验证为私有。
+> 认证方式：GitHub OAuth **device flow**（等同 `gh auth login`），token 存在 `/opt/data/.github_token`（600），git 凭据在 `/opt/data/.git-credentials`（600）。二者都在工作区之外，永不进 Git。
 
 ---
 
-## 一、能力盘点（全部实测）
+## 一、能力盘点（实测，2026-11-15）
 
 | 检查项 | 结果 | 证据 |
 |---|---|---|
-| `gh` CLI 是否存在 | ❌ 不存在 | `command -v gh` → 无输出 |
-| `GITHUB_TOKEN` 环境变量 | ❌ 未设置 | `hermes status --full` 显示 `GitHub ✗ (not set)` |
-| GitHub MCP 是否已连接 | ❌ 未连接 | `mcp_servers` 整段在配置中被注释 |
-| git 是否可用 | ✅ 可用 | `git version 2.47.3` |
-| 能否访问 api.github.com | ⚠️ 未测试 | 未发起任何外部请求（避免无谓外联） |
-| 现有仓库 | 本地裸仓库一个，**无 remote** | `git remote -v` 为空 |
-
-**结论：今天无法执行任何 GitHub 操作。** 这不是故障，是没有凭据，属预期状态。
+| `gh` CLI 是否存在 | ❌ 不存在 | 二进制 15 MB，从 GitHub release CDN 下载仅 ~14 KB/s，4 轮续传停在 35.9%，已放弃 |
+| `GITHUB_TOKEN` 环境变量 | ❌ 未设置 | `hermes status --full` 显示 `GitHub ✗` |
+| GitHub MCP 是否已连接 | ❌ 未连接 | `mcp_connectors` 无 github 条目 |
+| **OAuth device flow** | ✅ **可用** | 拿到 `read:user,repo` 范围的 token，长度 40 |
+| **容器能否连 api.github.com** | ✅ 通 | `HTTP 200，0.43s`（release CDN 慢，但 API 快） |
+| **能否推送到私有仓库** | ✅ 通 | `* [new branch] main -> main` |
+| 账号 | `lacang` | `GET /user` 确认，19 个公开仓库、0 个私有（接入前） |
+| 现有仓库 | 本地仓库已配 remote | `origin https://github.com/lacang/hermes-workspace.git` |
 
 ---
 
@@ -155,14 +155,73 @@ cp /tmp/gh_*/bin/gh ~/.local/bin/
 
 ---
 
-## 八、今天实际完成的部分
+## 八、实际接入记录（2026-11-15，已完成）
 
-- ✅ 能力盘点（全部实测）
-- ✅ 本地/远程角色设计
-- ✅ Issue 命名规范
-- ✅ 与 Obsidian 的职责边界
-- ✅ 安全方案
-- ❌ 未创建仓库
-- ❌ 未配置 remote
-- ❌ 未上传任何内容
-- ❌ 未获取任何凭据
+### 8.1 走通的路径
+
+gh CLI 装不上（CDN 限速），改用 **OAuth device flow 直接用 API 完成**：
+
+```
+1. POST https://github.com/login/device/code  (client_id = GitHub CLI 的公开 id, scope=repo read:user)
+   → 得到 user_code（如 7026-3DEF）+ verification_uri
+2. 用户浏览器打开 https://github.com/login/device，输入 code，点 Authorize
+3. 轮询 POST https://github.com/login/oauth/access_token 直到返回 access_token
+4. token 写入 /opt/data/.github_token（600）
+5. POST https://api.github.com/user/repos 建私有仓库
+6. git credential.helper = store --file=/opt/data/.git-credentials
+7. git push -u origin main
+```
+
+### 8.2 踩到的坑
+
+| 坑 | 现象 | 解决 |
+|---|---|---|
+| **微信内置浏览器** | 点链接后 `authorization_pending` 持续 100 秒不变 | 必须用**系统浏览器**（Safari/Chrome）打开，微信 webview 里 GitHub OAuth 走不通 |
+| gh 二进制下载 | 15 MB 下到 1.7 MB 就超时，4 轮续传止步 35.9% | 放弃 gh，改用纯 API |
+| `$HOME` ≠ `HERMES_HOME` | 往 `$HOME` 写东西容器外看不到 | 凭据一律放 `/opt/data/`（挂载点根） |
+| 宿主机有授权 ≠ 容器有授权 | 宿主机 `~/.config/gh` 不在挂载范围 | 容器内需单独授权 |
+
+### 8.3 凭据落位（关键）
+
+| 文件 | 内容 | 权限 | 是否进 Git |
+|---|---|---|---|
+| `/opt/data/.github_token` | OAuth token（40 字符） | 600 | ❌ 工作区之外 |
+| `/opt/data/.git-credentials` | 同上的 git 形式 | 600 | ❌ 工作区之外 |
+
+**两者都不在工作区目录内**，所以 `.gitignore` 管不到也无所谓——它们根本不在仓库的扫描范围。
+
+### 8.4 接入后的实测结果
+
+```
+仓库      : lacang/hermes-workspace
+visibility: private   ✅
+文件数    : 43
+敏感文件  : 无（.env/.db/.log/.key 一个没有）
+匿名访问  : HTTP 404  ✅（私有生效）
+```
+
+---
+
+## 九、日常用法
+
+```bash
+cd /opt/data/workspace
+
+# 改完东西
+git add -A && git commit -m "更新项目状态"
+git push                    # 凭据已配好，不用再输密码
+
+# 看远端状态
+git log --oneline origin/main -3
+```
+
+**每日自动**：03:30 的备份 cron 会先本地归档，再 `git commit + push`（见 `备份与恢复说明.md`）。
+
+---
+
+## 十、尚未解决的问题
+
+1. **token 是 `repo` 全范围**（OAuth 的粒度限制）。如果以后要更小权限，换成 fine-grained PAT（单仓库 + `Contents: RW`）。
+2. **token 无自动轮换**。OAuth token 不过期，但泄露后需要手动吊销：GitHub → Settings → Applications → Authorized OAuth Apps → GitHub CLI → Revoke。
+3. **`lacang/qintianjian` 是公开仓库**（PROJ-2026-002 相关）。如果那里面将来有敏感内容，需要转私有。
+4. **未接 GitHub Issues/Projects**。当前只用仓库做备份与版本历史，任务跟踪仍在 `PROJECT_INDEX.md`。等真有跨会话待办堆积再考虑。

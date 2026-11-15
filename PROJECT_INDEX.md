@@ -44,6 +44,7 @@
 | Skill 验收报告 2026-11-15 | `/opt/data/reports/Skill验收报告_2026-11-15.md` | PROJ-2026-001 |
 | Hermes 工作台建设报告 | `05_Reports/Hermes工作台建设报告.md` | PROJ-2026-001 |
 | 集成测试记录 | `05_Reports/集成测试记录.md` | PROJ-2026-001 |
+| 资产核查 sleep-radio 与 ximai-dashboard | `05_Reports/2026-11-15_资产核查_sleep-radio与ximai-dashboard.md` | PROJ-2026-001（A-7） |
 
 ## 知识与手册索引
 
@@ -71,11 +72,21 @@
 
 ## 自动化索引
 
-| 任务 | 调度 | 模式 | job_id |
-|---|---|---|---|
-| 每日备份工作台 | 每日 03:30（Asia/Shanghai） | `no_agent`（零模型调用，成功静默） | `4b2c7604292e` |
+> 与 `hermes cron list` 实测输出对齐（2026-11-15 核对，共 **9** 个）。逐个任务说明见 [[06_Operations/定时任务总览]]。
 
-该任务做两件事：① 本地 tar.gz 归档 ② `git commit` + `push` 到远程私有仓库。
+| 任务 | 调度（Asia/Shanghai） | 模式 | job_id |
+|---|---|---|---|
+| 夜间自主推进 | 每日 02:00 | agent（skill `project-runtime-verification`） | `a89d4293ff49` |
+| 每日备份工作台 | 每日 03:30 | `no_agent`（零模型调用，成功静默） | `4b2c7604292e` |
+| 情报工作站数据库异地备份 | 每日 03:40 | `no_agent` | `5c38e046236e` |
+| mihomo 订阅刷新 | 每日 04:00 | `no_agent` | `669ef8cb3148` |
+| 夜间自主推进 | 每日 05:00 | agent（skill `project-runtime-verification`） | `6b2400ca5efe` |
+| 三个 PWA 冒烟测试 | 每日 08:00 | `no_agent` | `49f3d449764a` |
+| 工作台死链检查 | 每周一 09:00 | `no_agent` | `31cc1c94390e` |
+| 创作者情报工作站维护 | 每 2 分钟 | `no_agent` | `978091ee867a` |
+| mihomo 看门狗 | 每 10 分钟 | `no_agent` | `2347eb5defed` |
+
+备份任务做两件事：① 本地 tar.gz 归档 ② `git commit` + `push` 到远程私有仓库。
 
 ## 远程仓库
 

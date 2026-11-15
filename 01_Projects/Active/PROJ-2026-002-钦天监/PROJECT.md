@@ -88,6 +88,7 @@ repo: https://github.com/lacang/qintianjian
 - [x] 晚子时换日口径：**查明日柱本来就是 23:00 换日**（`getDayInGanZhiExact()`），路线图那条遗留是过时信息。同时发现并修复**旬空边界 bug** → commit `60cd92b`，详见 `04_Decisions/ADR-002-晚子时换日口径统一.md`
 - [x] 核对紫微：iztro 2.6.2 `timeIndex=12` 实测日柱已进次日（2026-10-26 23:30 得甲戌/甲子，与次日 00:30 同柱），与六爻/奇门**完全一致**
 - [x] 更正路线图四处过时记载（M1/M3/M5/M6 的"晚子时待统一"）→ commit `cdf9639`
+- [x] AGENTS.md §6 追加"旬空不能直接调 getDayXunKong()"已知坑 → commit `9096fa4`
 - [ ] **本地跑 `cd liuyao-core && npm test`** 确认旬空改动没打破既有基线（我这边无法跑你的 vitest）
 - [ ] 确认 vitest 在正常环境全绿
 - [ ] 决定"观心"是否独立成项目（见 PROJ-2026-003）

@@ -75,3 +75,8 @@ desktop.ini
 !.gitkeep
 # 私密：健康与心理（只在本地与 tar 备份，不进 GitHub）
 02_Knowledge/Personal/私密-*.md
+
+# 阅读：EPUB 原文件与抽取的纯文本是派生产物，可随时用脚本重建，不入库
+02_Knowledge/Reading/books/*.epub
+02_Knowledge/Reading/books/src/
+02_Knowledge/Reading/.state.json

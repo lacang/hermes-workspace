@@ -1,0 +1,110 @@
+{
+  "_说明": "每日阅读系统的书目与切片配置。src 为 EPUB 抽取出的纯文本；mode 决定切片方式。",
+  "books": [
+    {
+      "id": "caigentan",
+      "title": "菜根谭",
+      "author": "洪应明（明）",
+      "lang": "zh",
+      "epub": "books/caigentan.epub",
+      "url": "http://120.53.91.20/vault/books/caigentan.epub",
+      "src": "books/src/pg24050.txt",
+      "mode": "zh-para",
+      "target_chars": 170,
+      "why": "全书都是几十字一则，最适合“每天读一会儿”；讲的是人在势利场里怎么不塌，你天天在直播间被人围着，这本最对症。",
+      "questions": [
+        "这一则里，哪句话你现在正好用得上？",
+        "你身边有没有人活成了反面例子？说一个就行。",
+        "如果只能留一句贴在你直播间的墙上，你留哪句？",
+        "这一则跟你今天的心情对得上吗？对不上也说说。",
+        "你觉得这句话放在今天的直播行业里，还成立吗？"
+      ]
+    },
+    {
+      "id": "lunyu",
+      "title": "论语",
+      "author": "孔子及弟子",
+      "lang": "zh",
+      "epub": "books/lunyu-bilingual.epub",
+      "url": "http://120.53.91.20/vault/books/lunyu-bilingual.epub",
+      "src": "books/src/lunyu-clean.txt",
+      "mode": "zh-sentence",
+      "target_chars": 120,
+      "why": "你要演“领导”，《论语》就是中国人脑子里那套领导脚本的源代码；一句一条，随手能改成短视频文案。",
+      "questions": [
+        "这句话如果翻译成直播间里的话，会怎么说？",
+        "孔子这话你信几分？",
+        "你见过的哪个领导，正好是这句话的反面？",
+        "这句能不能当你明天直播的开场？",
+        "你觉得他说的“君子”，跟今天的“体面人”是一回事吗？"
+      ]
+    },
+    {
+      "id": "aq",
+      "title": "阿Q正传",
+      "author": "鲁迅",
+      "lang": "zh",
+      "epub": "books/aq-zhuan.epub",
+      "url": "http://120.53.91.20/vault/books/aq-zhuan.epub",
+      "src": "books/src/pg25332.txt",
+      "mode": "zh-para",
+      "target_chars": 420,
+      "start_match": "我要給阿Ｑ做正傳",
+      "why": "鲁迅写的是“被人踩了还要自我安慰”的心理机制，你直播里遇到的绝大多数情绪，都能在里面找到原型。",
+      "questions": [
+        "你最近一次“精神胜利”是什么时候？",
+        "阿Q这种人，你在直播间里见过吗？",
+        "如果阿Q来做主播，他会怎么播？",
+        "这段里哪句让你有点不舒服？通常那就是有用的地方。",
+        "你觉得鲁迅是在笑他，还是在心疼他？"
+      ]
+    },
+    {
+      "id": "meditations",
+      "title": "沉思录 Meditations",
+      "author": "马可·奥勒留（George Long 译本）",
+      "lang": "en",
+      "epub": "books/meditations.epub",
+      "url": "http://120.53.91.20/vault/books/meditations.epub",
+      "src": "books/src/pg2680.txt",
+      "mode": "en-para",
+      "target_chars": 1200,
+      "start_match": "Of my grandfather Verus",
+      "start_min_len": 300,
+      "end_match": "APPENDIX",
+      "why": "一个皇帝写给自己的情绪管理笔记，核心就一句：分清哪些是你能控制的。你现在最需要这个，不是鸡汤，是操作方法。",
+      "questions": [
+        "今天有什么事，其实不在你控制范围内？",
+        "这段话如果读给你直播间的人听，他们会怎么反应？",
+        "你上一次被别人的评价拽走情绪，是什么时候？",
+        "他这套“只管自己能控制的”，你觉得对抑郁症的人有用吗？",
+        "这段里有没有一句你想抄下来的？"
+      ]
+    },
+    {
+      "id": "crowd",
+      "title": "乌合之众 The Crowd",
+      "author": "古斯塔夫·勒庞",
+      "lang": "en",
+      "epub": "books/the-crowd.epub",
+      "url": "http://120.53.91.20/vault/books/the-crowd.epub",
+      "src": "books/src/pg445.txt",
+      "mode": "en-para",
+      "target_chars": 1500,
+      "start_match": "The following work is devoted",
+      "why": "直播间就是一个几分钟内成型又散掉的群体，这本书讲的就是群体怎么变蠢、怎么被一句话点燃，是你的业务说明书。",
+      "questions": [
+        "这段说的群体行为，你在直播间里见过哪一种？",
+        "如果你要故意点燃直播间的情绪，你会用哪一招？（只是想想）",
+        "你觉得刷屏的人，是自己在说话，还是群体在说话？",
+        "这套理论有没有被你说得太玄的地方？",
+        "勒庞这话放在今天的短视频评论区，还准吗？"
+      ]
+    }
+  ],
+  "备选": [
+    {"id": "franklin", "title": "富兰克林自传", "why": "一人公司的祖师爷，讲怎么靠习惯把自己重做一遍。", "url": "http://120.53.91.20/vault/books/franklin.epub"},
+    {"id": "xiaoshuo-shilue", "title": "中国小说史略（鲁迅）", "why": "做内容想讲清“中国人爱看什么故事”，这是底稿。"},
+    {"id": "renjian-cihua", "title": "人间词话", "why": "讲境界，短，适合配画面做短视频。"}
+  ]
+}

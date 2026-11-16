@@ -109,6 +109,33 @@ cp /opt/data/apps/casecard/fromlink.py.bak-20261116-1853 /opt/data/apps/casecard
 | `obsidian_verify_views.py` | 重算四个视图的行数与列填充 | 每次改视图或字段后 |
 | `check_deadlinks.py` | 死链检查（原有） | 已有 cron |
 
+## 四·五、补装的两个插件（2026-11-16 19:20，另一个任务）
+
+在 Dataview 之外补了两个，**总数 4 个，到顶**（含 Remotely Save）：
+
+| 插件 | id | 版本 | minAppVersion | 为什么是它 |
+|---|---|---|---|---|
+| Tasks | `obsidian-tasks-plugin` | 8.6.0 | 1.13.1 | 全库实测 45 条未完成任务（`01_Projects/**/PROJECT.md`、用户画像等），原来只能逐个文件翻；装上后汇总成一页、可打勾、可加截止日期 |
+| Excalidraw | `obsidian-excalidraw-plugin` | 2.29.2 | 1.8.7 | 手画/脑图/分镜，iPad + 笔好用；主人要"好玩且真能用" |
+
+**没装的及原因**：Calendar（手机无固定位置 + 日报不按日期命名，装了是空的）、Kanban（`mgmeyers/obsidian-kanban` 已迁 `community-archive/`＝停维护，且 iOS webview 里拖拽失灵；Obsidian 1.14 起 Bases 自带看板）、Advanced Tables（依赖 Tab 键，手机无此键）、Style Settings + Minimal（只改外观不改能力）。
+
+**装法**：release 文件经 `127.0.0.1:7890` 拉取，写入 `.obsidian/plugins/<manifest.id>/`；`community-plugins.json` 用**合并**方式追加（备份 `.obsidian/community-plugins.json.bak-20261116-1910`）。两个 manifest 都 `isDesktopOnly: false`。
+
+**配套文件**：`A 给我看的/我的待办.md`（两个 `tasks` 查询块）、`A 给我看的/草图/选题脑图.excalidraw.md`（空画布，`parsed` 格式）、`A 给我看的/插件怎么用.md`（小白说明）。
+
+**验证**：`scripts/obsidian_plugins_verify.py` → 4 个插件 id 与目录名一一对应、main.js 齐全；excalidraw 的 JSON 块可解析（elements=0）；查询命中模拟 = 有截止日期 1 条 / 无截止日期 21 条；`check_deadlinks.py` rc=0。**渲染效果在本机无法实测**（服务器不装 Obsidian），要靠手机/平板打开确认。
+
+**回滚**：
+
+```bash
+cd /opt/data/workspace
+cp .obsidian/community-plugins.json.bak-20261116-1910 .obsidian/community-plugins.json
+rm -rf .obsidian/plugins/obsidian-tasks-plugin .obsidian/plugins/obsidian-excalidraw-plugin
+rm -f "A 给我看的/我的待办.md" "A 给我看的/插件怎么用.md"
+rm -rf "A 给我看的/草图"
+```
+
 ## 五、已知风险 / 下次要看的
 
 1. **手机端能否收到插件**：插件文件在服务器的 `.obsidian/plugins/dataview/`。他的库走 WebDAV 同步（rclone-webdav 直接映射 `/opt/data/workspace` 本体），`.obsidian` 里的 `workspace-mobile.json`、`bookmarks.json` 今天都在同步，说明配置目录是在同步范围内的。但**没实测**"手机上第三方插件已启用"。判断方法：手机上打开 `选题库（备用）`，是表格＝插件生效；是灰字代码＝手动去 设置 → 第三方插件 → 打开 Dataview（只需一次）。

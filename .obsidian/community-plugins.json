@@ -1,4 +1,6 @@
 [
   "remotely-save",
-  "dataview"
+  "dataview",
+  "obsidian-tasks-plugin",
+  "obsidian-excalidraw-plugin"
 ]

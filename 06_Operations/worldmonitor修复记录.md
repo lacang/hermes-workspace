@@ -210,3 +210,92 @@ systemctl disable --now mihomo-host.service
 - `/opt/data/scripts/hx.sh`：在宿主机执行命令（`hx "cmd"`、`hx -s` 走 sudo）。
 - `/opt/data/scripts/hxt.sh`：把本地脚本文件以 root 在宿主机执行（stdin 管道，避免引号地狱）。
 - `/opt/data/cache/scratch/wm_sel.py`：通过 mihomo API 切换节点组。
+
+---
+
+## 七、时间预算调整（2026-11-16 15:30–16:40）
+
+### 7.1 那个 10.7 秒是怎么来的
+
+`/app/api/news/v1/[rpc].js`（容器内，镜像自带，非宿主目录）里：
+
+```js
+var VERCEL_INITIAL_RESPONSE_LIMIT_MS = 25e3;   // 假设的响应上限
+var POST_FETCH_HEADROOM_MS = 15e3;             // 留给「抓完之后」的处理
+var OVERALL_DEADLINE_MS = 25e3 - 15e3;         // = 10 秒，就是日志里那个
+var BATCH_CONCURRENCY = 20;                    // 同时 20 个 feed
+```
+
+抓取截止 10s 一到就 `abort()`，没轮到的源记 `not-started`，正在飞的记 `aborted-by-deadline`。
+
+### 7.2 改了什么（4 处，全部在挂载副本里，镜像本体未动）
+
+新建 `/opt/worldmonitor/patch/news-rpc.js`（从容器 `docker cp` 出来改，`node --check` 通过），
+用 `docker-compose.override.yml` 只读挂回 `/app/api/news/v1/[rpc].js`：
+
+| 改动 | 原值 | 现值 | 作用 |
+|---|---|---|---|
+| 抓取截止 | 10 s | **22 s** | 每轮多 12 秒预算 |
+| 响应上限 / 尾部处理预留 | 25 s / 15 s | 45 s / 23 s | 让 publish 在截止后仍来得及落库 |
+| 3 个坏源 | 每轮都抓 | 拉黑 | studiotamani / thenarwhal / dfrlab，源数 310→307 |
+| 轮转 | 无（每轮都从表头开始） | 交替半区 | Redis 键 `news:digest-rotate:v1:full` 计数，偶数轮把后半区提到最前 |
+
+并发仍保持 20：实测单节点代理吞吐约 3–5 feed/s，加并发只会把 8s 的 per-feed 超时打满
+（曾试 40→`relay-failure` 从 8–17 涨到 23–33，故回退）。
+
+### 7.3 为什么不是 30 秒
+
+`POST_FETCH_HEADROOM_MS` 是硬约束：抓取一结束，stories/importance/publish 还要跑 6–8 秒。
+- 30s 截止 + 45s 上限时，`publish skipped (over deadline budget)`（elapsed 27.9–39.8s > cutoff 37s），随后 `build-error`、`digest-serving outcome=stale`，页面拿不到新数据；
+- 22s 截止 + 45s 上限时，`publish cutoff`=37s，实测 16.4s 就自然跑完（`deadline_aborted=false`），正常发布。
+
+另有一条外部约束：**ais-relay 的 warm 客户端 35s 就超时**（`news-digest-warm.cjs` 里 `DIGEST_WARM_REQUEST_TIMEOUT_MS=35_000`，本次未动该容器），
+所以单次响应必须留在 35s 内，30s 截止会顶到这条线。
+
+### 7.4 调整前后数字
+
+同一台机器、同一批源（307 个）、20 并发：
+
+| 指标 | 调整前（10.7s） | 调整后（22s） |
+|---|---|---|
+| completed（单轮） | 176（用户实测）/ 134–199（本次复测） | **164–268**，稳态 **248–266** |
+| not-started | 86 | 冷缓存轮 60–205，**稳态 0** |
+| aborted-by-deadline | 18 | 8–18（冷）/ **0**（稳态） |
+| 单轮耗时 | 恒 10.0–10.7s（被截断） | 0.2–22.4s，跑完就不截断 |
+| 源总数 | 310 | **307**（3 个坏源已停用） |
+| zh digest（页面用的那份） | 259/310 feed、333 条 | **268/307 feed、333 条**，最新条目标题 12 分钟前 |
+| 内存 | 0.55G | **0.31G 峰值**（容器 ~300MB，远低于 2G） |
+| CPU | 7% | **1–15%**（抓取峰值 15.5%） |
+
+近 16 分钟 29 轮里，13 轮 `not-started=0`、completed 248–266（整个目录都轮到了），
+其余是冷缓存轮（缓存被清后的头几轮），仍会撞 22s 上限。
+
+### 7.5 还差什么（按影响排序）
+
+1. **真正瓶颈是代理吞吐，不是时间预算。** 24 个 feed 并发走宿主机 mihomo，wall 8.2 秒（≈3 feed/s），
+   单条 4–8s。310 个源在 22s 里物理上最多扫 ~100–250 个。要彻底解决要么多节点负载均衡
+   （已试：单节点 4–8s → 负载均衡 1–3.6s，但有 25% 请求被分到故障节点超时，已回退到「自动选择」），
+   要么把 digest 拆成多轮（现在靠 feed 缓存 1h + 轮转来摊）。
+2. **redis-rest 的 EVAL 白名单又缺 4 条脚本**（`71e55de6fd6ff73e`、`efc4b8420dcbab24`、
+   `8d7b2ab72d8667f7`、`029c88de268e1972`），每分钟 9–12 次 `EVAL_REJECT`，
+   其中 `029c88d…` 对应 `FORECAST_EVIDENCE_KEEP_LINK_SCRIPT`。表现为偶发
+   `digest-serving … redis-unreadable` 与 `503 rate-limit`（warm 日志里的 `full:xx:http-503`）。
+   本次未动（避免再改 redis-rest），是下一个该修的。
+3. 冷缓存（Redis 被清 / 大面积过期）后的头几轮仍会截断，靠轮转 + 缓存 1h 自然恢复，
+   约 2–3 个周期（每周期 17 分钟）回到稳态。
+
+### 7.6 回滚（本次改动独立，一条命令）
+
+```bash
+cd /opt/worldmonitor
+# 回到官方 10s 截止
+cp backup-pre-deadline-20261116-153506/news-rpc.js.orig patch/news-rpc.js
+docker compose restart worldmonitor
+# 或者彻底去掉挂载：删掉 docker-compose.override.yml 里 ./patch/news-rpc.js 那行，再 up -d
+```
+
+备份目录：`/opt/worldmonitor/backup-pre-deadline-20261116-153506/`
+（`news-rpc.js.orig` 原始、`.pass1` 30s 版、`.pass2` 加轮转版、`docker-compose.override.yml.orig`）。
+
+mihomo 侧：`/opt/mihomo/config.yaml.bak-lb-2026*`（负载均衡组是实验性改动，节点选择已切回「♻️ 自动选择」，
+组本身留着不影响流量，删掉那 6 行即可）。

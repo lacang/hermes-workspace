@@ -22,7 +22,7 @@ repo: /opt/data/workspace（本地 Git，无远程）
 | 验收标准 | ① 目录与索引可用 ② Git 可 diff 可回滚 ③ 备份可恢复 ④ 文档有统一命名与链接规则 ⑤ 三个示范项目登记在册 |
 | 关联仓库 | `/opt/data/workspace`（本地，无 remote） |
 | 关联决策 | [[04_Decisions/ADR-001-Hermes个人工作台架构.md\|ADR-001]] |
-| 关联报告 | `05_Reports/Hermes工作台建设报告.md`、`05_Reports/集成测试记录.md`、`/opt/data/reports/Hermes_自我建设与能力边界审计报告_V1.md` |
+| 关联报告 | `05_Reports/Hermes工作台建设报告.md`、`05_Reports/集成测试记录.md`、`05_Reports/2026-11-15_自我建设与能力边界审计报告.md` |
 
 ## 2. 当前进度
 

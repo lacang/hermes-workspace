@@ -12,7 +12,7 @@ author: Hermes
 - 执行方式：自主建设，未逐项请示
 - 工作区：`/opt/data/workspace`
 - 版本库：本地 Git，3 次提交，34 个跟踪文件
-- 交付副本：`/opt/data/reports/2026-11-15_Hermes工作台建设报告.md`（与本文同内容）
+- 交付副本：~~`/opt/data/reports/2026-11-15_Hermes工作台建设报告.md`~~（2026-11-16 按 A7 清理重复副本，已删除；备份 `/opt/data/backups/deleted_copies_2026-11-16.tar.gz`）
 
 ---
 

@@ -120,6 +120,19 @@ cp /opt/data/apps/casecard/fromlink.py.bak-20261116-1853 /opt/data/apps/casecard
 
 **没装的及原因**：Calendar（手机无固定位置 + 日报不按日期命名，装了是空的）、Kanban（`mgmeyers/obsidian-kanban` 已迁 `community-archive/`＝停维护，且 iOS webview 里拖拽失灵；Obsidian 1.14 起 Bases 自带看板）、Advanced Tables（依赖 Tab 键，手机无此键）、Style Settings + Minimal（只改外观不改能力）。
 
+### 完整对比表（2026-11-16 实测 GitHub 数据）
+
+| 插件 | 解决什么 | 手机可用？ | 维护状态 | 值不值得装 |
+|---|---|---|---|---|
+| **Tasks** 8.6.0 | 全库任务汇总、打勾、截止日期 | 是（`isDesktopOnly:false`） | 活跃：4103★，昨天下推，8.6.0 = 2026-10-16 | **装**（库里有 45 条真实未完成任务） |
+| **Excalidraw** 2.29.2 | 手画、脑图、分镜、贴图 | 是（1.8.7+，iPad+pencil 最佳） | 活跃：7870★，今天还在推 | **装**（他要"好玩且真能用"） |
+| Dataview 0.5.70 | 字段变表格（数据库备用） | 是 | 9440★，2025-11 后基本停更 | 已在（上一轮装的），仅备用 |
+| Remotely Save | 手机↔服务器同步 | 是 | — | 已在 |
+| Calendar | 按日期看笔记 | 勉强：手机无右侧栏固定位，需命令面板调出 | 2296★，最后推 2024-06，最新 release 仍是 2021 的 beta | 不装：他的日报不按 `YYYY-MM-DD` 命名，装上就是空日历 |
+| Kanban | 看板拖卡片 | 否：iOS webview 里拖拽失灵，只能靠弹窗改状态 | **已停止维护**（仓库迁到 `community-archive`） | 不装：Bases 原生看板（1.14+）可替代 |
+| Advanced Tables | 表格对齐/跳格 | 否：核心是 Tab 键 | 2623★，2026-05 一版 | 不装 |
+| Style Settings / Minimal | 字体、间距、配色 | 是 | 5678★，活跃 | 不装（本轮）：只改外观不改能力，他要的话 5 分钟能上 |
+
 **装法**：release 文件经 `127.0.0.1:7890` 拉取，写入 `.obsidian/plugins/<manifest.id>/`；`community-plugins.json` 用**合并**方式追加（备份 `.obsidian/community-plugins.json.bak-20261116-1910`）。两个 manifest 都 `isDesktopOnly: false`。
 
 **配套文件**：`A 给我看的/我的待办.md`（两个 `tasks` 查询块）、`A 给我看的/草图/选题脑图.excalidraw.md`（空画布，`parsed` 格式）、`A 给我看的/插件怎么用.md`（小白说明）。

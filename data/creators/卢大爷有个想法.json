@@ -1,0 +1,63 @@
+{
+ "nickname": "卢大爷有个想法",
+ "unique_id": "dyuqbrsst5p4",
+ "sec_uid": "MS4wLjABAAAApdp9Gr381Tt8rl0zfJY7ryF_nlDuvziJ7GMc7DE1RP7PIsO1wyunVpYEGwKtiQhG",
+ "follower_count": 236513,
+ "aweme_count": 104,
+ "total_favorited": 2957809,
+ "ip_location": "浙江",
+ "signature": "❍全球top10 建筑院校 建筑景观双学位 infj ❍原创不易，请勿抄袭（借鉴、翻拍，标明出处） ❍聊关于艺术的一切，空间和人的关系 ❍商务/本人建筑作品集辅导咨询：Molgloz（非本人）",
+ "median_like": 49848,
+ "max_like": 536376,
+ "median_share_rate": 0.086,
+ "rate_range": [
+  0.049,
+  0.26
+ ],
+ "n_fetched": 23,
+ "has_more": true,
+ "top": [
+  {
+   "desc": "世界文明第四期 英国阴郁的天气 #热点 #英国 #涨知识 #审美 #卢大爷有个想法",
+   "like": 536376,
+   "share": 76125,
+   "share_rate": 0.142,
+   "dur": 207.4
+  },
+  {
+   "desc": "世界文明系列 第十九期 美国现代恐怖故事 #美国 #可爱解说 #卢大爷有个想法 #美国恐怖故事 #涨知识",
+   "like": 181899,
+   "share": 27007,
+   "share_rate": 0.148,
+   "dur": 351.1
+  },
+  {
+   "desc": "世界文明第九期 古希腊 #涨知识 #审美 #希腊 #热点 #卢大爷有个想法",
+   "like": 179356,
+   "share": 14921,
+   "share_rate": 0.083,
+   "dur": 232.7
+  },
+  {
+   "desc": "世界文明系列第十三期 日本现代篇 #可爱解说 #正能量 #卢大爷有个想法 #涨知识 #热点",
+   "like": 135953,
+   "share": 15346,
+   "share_rate": 0.113,
+   "dur": 469.9
+  },
+  {
+   "desc": "中国文明第一期 商 #先秦 #商 #卢大爷有个想法 #涨 #历史",
+   "like": 103786,
+   "share": 11344,
+   "share_rate": 0.109,
+   "dur": 147.7
+  }
+ ],
+ "fetched_at": "2026-11-16T18:53:55",
+ "source": "tikhub douyin app/v3",
+ "endpoints": [
+  "handler_user_profile",
+  "fetch_user_post_videos"
+ ],
+ "note": "play_count 该端点恒为 0，本数据不含播放量"
+}

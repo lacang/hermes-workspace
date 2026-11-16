@@ -1,0 +1,23 @@
+filters:
+  and:
+    - 'file.inFolder("05_Reports")'
+    - 'file.name != "README"'
+properties:
+  file.name:
+    displayName: 报告
+  date:
+    displayName: 日期
+  type:
+    displayName: 类型
+views:
+  - type: table
+    name: 报告库
+    order:
+      - file.name
+      - date
+      - type
+    sort:
+      - property: date
+        direction: DESC
+      - property: file.name
+        direction: ASC

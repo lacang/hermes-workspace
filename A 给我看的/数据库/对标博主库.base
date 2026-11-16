@@ -1,0 +1,27 @@
+filters:
+  and:
+    - 'type == "case"'
+    - 'file.inFolder("03_Research/对标博主")'
+properties:
+  file.name:
+    displayName: 博主
+  account:
+    displayName: 账号
+  fans:
+    displayName: 粉丝
+  share_rate:
+    displayName: 转发率
+  collected:
+    displayName: 收录日
+views:
+  - type: table
+    name: 对标博主库
+    order:
+      - file.name
+      - account
+      - fans
+      - share_rate
+      - collected
+    sort:
+      - property: fans
+        direction: DESC

@@ -2,6 +2,7 @@
 type: 入口
 tags: [阅读, 系统说明]
 updated: 2026-11-16
+audience: 人
 ---
 
 # 每日阅读 · 入口

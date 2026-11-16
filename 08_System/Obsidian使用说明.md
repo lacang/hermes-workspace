@@ -1,3 +1,7 @@
+---
+audience: 机器
+---
+
 # Obsidian 使用说明
 
 > 结论先说：**Obsidian 不需要安装在服务器上。** 它只是一个编辑器，Vault 就是一堆 Markdown 文件 + 一个 `.obsidian/` 配置目录。
@@ -20,7 +24,7 @@ Obsidian 的能力全在文件格式本身：
 | 标签 `#tag` / frontmatter | 纯文本 | ✅ 能写 |
 | 附件、内嵌 `![[图.png]]` | 相对路径文件 | ✅ 能放 |
 | 搜索 | 文件系统 | ✅ 用 `rg` 替代，更快 |
-| 插件（Dataview 等） | 客户端 | ❌ 需要客户端 |
+| 插件（Dataview 等） | 客户端 | ✅ 插件文件已写进 `.obsidian/plugins/dataview/`，客户端打开时自动加载 |
 
 **也就是说：服务器负责把内容写对，客户端负责把它看得漂亮。** 分工清楚就不会纠结。
 
@@ -30,6 +34,11 @@ Obsidian 的能力全在文件格式本身：
 
 ```
 workspace/                     ← Obsidian 里"打开文件夹作为仓库"选这里
+├── 00 开始看这里.md            ← 人看的门（只链给人的内容）
+├── A 给我看的/                 ← 第一层：人看的（数据库四张表 / 入口）
+│   ├── README.md
+│   └── 数据库/                 ← 对标博主库 / 选题库 / 项目库 / 报告库
+├── B 机器看的/                 ← 第一层：机器看的（报告 / 运维 / 规范 / 审计索引）
 ├── README.md                  ← 首页
 ├── PROJECT_INDEX.md           ← 项目总索引
 ├── 00_Inbox/
@@ -45,6 +54,10 @@ workspace/                     ← Obsidian 里"打开文件夹作为仓库"选�
 ├── 08_System/
 └── 99_Archive/
 ```
+
+**2026-11-16 起的双层约定**：每篇笔记的 frontmatter 多一行 `audience: 人` 或 `audience: 机器`。
+人层入口只链 `人`，机器层入口只链 `机器`；**文件位置不动**（不动目录就不会断链）。
+详见 `08_System/Obsidian双层与数据库改造记录.md`。
 
 **数字前缀的作用**：让侧边栏按你希望的顺序排列，而不是按拼音/字母乱排。`00` 在最上，`99` 在最下。
 
@@ -93,7 +106,7 @@ tags: [hermes, 工作台]
 ---
 ```
 
-**为什么必须有 `type`**：以后装 Dataview 插件，一句 `TABLE date FROM "05_Reports" WHERE type = "report"` 就能自动生成报告清单，不用手工维护索引。
+**为什么必须有 `type`**：已装 Dataview（2026-11-16），一句 `TABLE date FROM "05_Reports" WHERE type = "report"` 就能自动生成报告清单，不用手工维护索引。四个现成的表在 `A 给我看的/数据库/`。
 
 **注意**：服务器上的 Python 环境**没有 PyYAML**（实测 `ModuleNotFoundError: No module named 'yaml'`）。所以 Hermes 读写 frontmatter 时用文本处理（`sed`/`grep`/正则），不要写 `import yaml`。要装的话是 `pip install --user pyyaml`，属可选增强，非必需。
 

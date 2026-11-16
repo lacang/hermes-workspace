@@ -3,6 +3,7 @@ title: 代理 mihomo · 运维手册
 date: 2026-11-15
 type: runbook
 tags: [代理, mihomo, 运维, 网络]
+audience: 机器
 ---
 
 # 代理 mihomo · 运维手册

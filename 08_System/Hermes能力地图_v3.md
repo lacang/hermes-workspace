@@ -5,6 +5,7 @@ type: plan
 project: PROJ-2026-001
 author: Hermes
 status: v3
+audience: 机器
 ---
 
 # Hermes 路线图与禁则 v3

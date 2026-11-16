@@ -8,6 +8,8 @@ updated: 2026-11-15
 owner: 用户
 tags: [内容选题, 情报采集, python, sqlite, 常驻服务]
 repo: https://github.com/lacang/creator-intel-workstation
+audience: 人
+next_action: 按 PROJECT.md 待办推进
 ---
 
 # PROJ-2026-004 · 创作者情报工作站

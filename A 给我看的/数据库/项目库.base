@@ -1,0 +1,28 @@
+filters:
+  and:
+    - 'file.name == "PROJECT"'
+properties:
+  title:
+    displayName: 项目
+  status:
+    displayName: 状态
+  priority:
+    displayName: 优先级
+  updated:
+    displayName: 最后活动
+  next_action:
+    displayName: 下一步
+views:
+  - type: table
+    name: 项目库
+    order:
+      - title
+      - status
+      - priority
+      - updated
+      - next_action
+    sort:
+      - property: priority
+        direction: ASC
+      - property: updated
+        direction: DESC

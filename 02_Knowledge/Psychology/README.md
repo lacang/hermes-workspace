@@ -1,3 +1,7 @@
+---
+audience: 人
+---
+
 # 02_Knowledge/Psychology
 
 **用途**：认知偏差、行为模式、动机与习惯

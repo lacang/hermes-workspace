@@ -1,3 +1,7 @@
+---
+audience: 人
+---
+
 # 02_Knowledge/Philosophy
 
 **用途**：观念、价值观、方法论、思维框架

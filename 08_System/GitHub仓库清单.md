@@ -3,6 +3,7 @@ title: GitHub 仓库清单
 date: 2026-11-15
 type: knowledge
 tags: [github, 仓库, 资产盘点]
+audience: 机器
 ---
 
 # GitHub 仓库清单（账号 `lacang`）

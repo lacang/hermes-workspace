@@ -1,3 +1,7 @@
+---
+audience: 机器
+---
+
 # 附件目录
 
 **用途**：Obsidian 粘贴图片/附件时默认落到这里（`.obsidian/app.json` 的 `attachmentFolderPath`）。

@@ -1,3 +1,7 @@
+---
+audience: 机器
+---
+
 # 02_Knowledge/Technology
 
 **用途**：工具使用、运维、数据库、脚本、环境坑、Docker/Linux

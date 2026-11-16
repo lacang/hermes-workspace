@@ -5,6 +5,7 @@ type: report
 project: PROJ-2026-001
 author: Hermes
 tags: [核查, 资产, PWA]
+audience: 机器
 ---
 
 # 资产核查：`sleep-radio` / `ximai-dashboard`（BACKLOG A-7）

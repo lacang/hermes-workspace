@@ -1,3 +1,7 @@
+---
+audience: 机器
+---
+
 # Hermes 手机入口（已上线）
 
 > 2026-11-16 10:20 CST 完成。全程只动了两处：容器 `config.yaml` 的 `dashboard.basic_auth` 段、宿主机 `/etc/nginx/conf.d/deploy.conf`。未改主模型/provider，未重启微信网关（网关 PID 41721 全程未变）。

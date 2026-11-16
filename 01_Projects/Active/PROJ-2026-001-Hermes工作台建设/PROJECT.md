@@ -8,6 +8,8 @@ updated: 2026-11-15
 owner: 用户 + Hermes
 tags: [hermes, workspace, infrastructure]
 repo: /opt/data/workspace（本地 Git，无远程）
+audience: 人
+next_action: 看次日 03:30 备份日志；等 PAT 接私有仓库
 ---
 
 # PROJ-2026-001 · Hermes 工作台建设

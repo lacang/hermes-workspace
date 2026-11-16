@@ -1,3 +1,7 @@
+---
+audience: 机器
+---
+
 # Obsidian 手机客户端（iPhone 可编辑）— 2026-11-16 落地
 
 > **一句话**：宿主机上跑了一个只监听本机的 WebDAV，nginx 在 80 端口的 `/dav/` 上把它挂出来；手机装官方 Obsidian + Remotely Save 插件，填地址和口令即可**双向读写同一个 Vault**（不是只读镜像）。

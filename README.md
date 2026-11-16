@@ -1,3 +1,7 @@
+---
+audience: 人
+---
+
 # Hermes 个人工作台
 
 > 这里是 Hermes 与用户共用的**唯一工作区**。所有长期有价值的东西都放这里，不再散落在 `/opt/data/home/`、`/opt/data/reports/` 或各个对话里。

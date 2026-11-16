@@ -8,6 +8,8 @@ updated: 2026-11-15
 owner: 用户
 tags: [论语, 经典阅读, 思想单元, 内容库]
 repo: https://github.com/lacang/qintianjian（在钦天监仓库内）
+audience: 人
+next_action: 等主人确认是否启动
 ---
 
 # PROJ-2026-003 · 观心

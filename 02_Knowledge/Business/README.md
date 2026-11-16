@@ -1,3 +1,7 @@
+---
+audience: 人
+---
+
 # 02_Knowledge/Business
 
 **用途**：商业模式、项目取舍、决策框架、成本核算

@@ -1,0 +1,32 @@
+filters:
+  and:
+    - 'type == "topic"'
+    - 'file.inFolder("01_Projects/Active")'
+properties:
+  file.name:
+    displayName: 稿子
+  topic:
+    displayName: 选题
+  track:
+    displayName: 赛道
+  shootability:
+    displayName: 可拍性
+  priority:
+    displayName: 优先级
+  date:
+    displayName: 日期
+views:
+  - type: table
+    name: 选题库
+    order:
+      - topic
+      - track
+      - shootability
+      - priority
+      - date
+      - file.name
+    sort:
+      - property: priority
+        direction: ASC
+      - property: date
+        direction: DESC

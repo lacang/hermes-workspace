@@ -5,6 +5,7 @@ type: audit
 project: PROJ-2026-001
 author: Hermes
 status: v2
+audience: 机器
 ---
 
 # Hermes 缺口与验收标准 v2

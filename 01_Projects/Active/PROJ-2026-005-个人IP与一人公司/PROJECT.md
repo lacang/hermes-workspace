@@ -7,6 +7,8 @@ created: 2026-11-15
 updated: 2026-11-15
 owner: 用户
 tags: [自媒体, 个人IP, 直播带货, 影响力, 一人公司]
+audience: 人
+next_action: 定栏目名，拍第一条
 ---
 
 # PROJ-2026-005 · 个人IP与直播带货

@@ -1,0 +1,63 @@
+{
+ "nickname": "在无人区看超市",
+ "unique_id": "31542282982",
+ "sec_uid": "MS4wLjABAAAAch8SW6mjVZp37Xjw2n2ugktijnxobO0OvsRupXWHvvJbSFXlqJf6K7o0biJ58lc7",
+ "follower_count": 2074776,
+ "aweme_count": 522,
+ "total_favorited": 23181437,
+ "ip_location": "四川",
+ "signature": "《超超·精神力：上等关系心法》课程已上架！ 【其他问题】@超超精神力 河  【获得课程】橱窗直接下单 我们课上见，我们高处见。",
+ "median_like": 22649,
+ "max_like": 1564028,
+ "median_share_rate": 0.168,
+ "rate_range": [
+  0.091,
+  0.725
+ ],
+ "n_fetched": 22,
+ "has_more": true,
+ "top": [
+  {
+   "desc": "自信，就是大大方方献丑。 #松弛感 #自信 #真相 #超超精神力 #超超精神力上等关系心法",
+   "like": 1564028,
+   "share": 365025,
+   "share_rate": 0.233,
+   "dur": 111.8
+  },
+  {
+   "desc": "其实是一回事 #挥霍 #珍惜 #未来 #超超精神力 #超超精神力上等关系心法",
+   "like": 240974,
+   "share": 174777,
+   "share_rate": 0.725,
+   "dur": 135.7
+  },
+  {
+   "desc": "你需要操心更大的问题 #注意力 #清醒 #情绪 #超超精神力 #超超精神力上等关系心法",
+   "like": 153315,
+   "share": 82456,
+   "share_rate": 0.538,
+   "dur": 109.1
+  },
+  {
+   "desc": "不可能有豆腐心 #刀子嘴豆腐心 #软柿子 #为你好 #超超精神力 #超超精神力上等关系心法",
+   "like": 77742,
+   "share": 23418,
+   "share_rate": 0.301,
+   "dur": 173.1
+  },
+  {
+   "desc": "当超超粉丝破100w，遇上超超TED演讲 #TED演讲 #在无人区看超市 #百万粉丝 #超超精神力 #超超精神力上等关系心法",
+   "like": 70699,
+   "share": 10715,
+   "share_rate": 0.152,
+   "dur": 727.4
+  }
+ ],
+ "fetched_at": "2026-11-16T18:52:28",
+ "source": "tikhub douyin app/v3",
+ "endpoints": [
+  "handler_user_profile",
+  "fetch_user_post_videos"
+ ],
+ "note": "play_count 该端点恒为 0，本数据不含播放量"
+}

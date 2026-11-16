@@ -5,6 +5,7 @@ type: audit
 project: PROJ-2026-001
 author: Hermes
 status: v1
+audience: 机器
 ---
 
 # Hermes 能力地图 v1

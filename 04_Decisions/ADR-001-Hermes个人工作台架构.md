@@ -7,6 +7,7 @@ project: PROJ-2026-001
 deciders: 用户 + Hermes
 supersedes: 
 superseded_by: 
+audience: 机器
 ---
 
 # ADR-001 · Hermes 个人工作台架构

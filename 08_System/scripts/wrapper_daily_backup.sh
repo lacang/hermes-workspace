@@ -23,6 +23,23 @@ else
   PROBLEMS="${PROBLEMS}备份脚本不存在: $BACKUP"$'\n'
 fi
 
+
+# ---------- 1b. 核心资产备份（记忆/技能/定时任务/会话记录）----------
+CORE_DIR="/opt/data/backups/core"
+mkdir -p "$CORE_DIR"
+STAMP=$(date '+%Y%m%d')
+CORE_PKG="$CORE_DIR/core-$STAMP.tar.gz"
+if ! tar czf "$CORE_PKG" -C /opt/data \
+      memories skills cron sessions \
+      --exclude='skills/**/node_modules' \
+      --exclude='skills/**/.git' \
+      >/dev/null 2>&1; then
+  PROBLEMS="${PROBLEMS}核心资产备份失败（memories/skills/cron/sessions）"$'\n'
+else
+  # 只留最近 14 份
+  ls -1t "$CORE_DIR"/core-*.tar.gz 2>/dev/null | tail -n +15 | xargs -r rm -f
+fi
+
 # ---------- 2. git 提交 + 推送 ----------
 if [ -d "$WS/.git" ]; then
   cd "$WS" || exit 0

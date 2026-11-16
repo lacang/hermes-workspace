@@ -29,11 +29,14 @@ CORE_DIR="/opt/data/backups/core"
 mkdir -p "$CORE_DIR"
 STAMP=$(date '+%Y%m%d')
 CORE_PKG="$CORE_DIR/core-$STAMP.tar.gz"
-if ! tar czf "$CORE_PKG" -C /opt/data \
+tar czf "$CORE_PKG" -C /opt/data \
       memories skills cron sessions \
       --exclude='skills/**/node_modules' \
       --exclude='skills/**/.git' \
-      >/dev/null 2>&1; then
+      >/dev/null 2>&1
+TRC=$?
+# GNU tar：0=正常，1=文件在读取时被改动（sessions 一直在写，属正常）
+if [ "$TRC" -gt 1 ]; then
   PROBLEMS="${PROBLEMS}核心资产备份失败（memories/skills/cron/sessions）"$'\n'
 else
   # 只留最近 14 份

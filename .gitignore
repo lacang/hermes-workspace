@@ -83,3 +83,6 @@ desktop.ini
 02_Knowledge/Reading/books/*.epub
 02_Knowledge/Reading/books/src/
 02_Knowledge/Reading/.state.json
+
+# 私人形象素材（不进公开仓库）
+02_Knowledge/Personal/assets/

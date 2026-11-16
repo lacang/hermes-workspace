@@ -11,6 +11,7 @@
 | 巡检清单 | 每天/每周要看哪几个指标 |
 | 应急预案 | 容器起不来、模型全挂时怎么办 |
 | 手机入口 | [[06_Operations/Obsidian手机入口\|Obsidian 手机入口]]：加密静态页、口令、同步与回滚 |
+| 手机编辑 | [[06_Operations/Obsidian手机客户端\|Obsidian 手机客户端]]：WebDAV 双向读写、iPhone 配置步骤、回滚 |
 
 ## 写作标准
 

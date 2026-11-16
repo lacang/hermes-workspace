@@ -70,6 +70,9 @@ desktop.ini
 .obsidian/cache
 .trash/
 
+# 手机端 Remotely Save 插件把 WebDAV 口令存在 data.json，永不入库
+.obsidian/plugins/remotely-save/
+
 # ---------- 明确允许 ----------
 # 模板、脚本、Markdown 文档、.obsidian 的其余配置都应当入库
 !.gitkeep

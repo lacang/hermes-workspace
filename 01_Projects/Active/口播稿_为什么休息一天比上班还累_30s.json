@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "topic": "为什么休息一天比上班还累",
+    "track": "心理",
+    "duration_s": 30,
+    "source": "手动指定",
+    "model": "deepseek-flash",
+    "generated_at": "2026-11-16T13:24:40",
+    "api_calls": 1
+  },
+  "result": {
+    "versions": [
+      {
+        "hook_type": "冲突型",
+        "hook_analysis": "把上班和休息立成两个对立面，各有一句话，观众立刻对号入座。",
+        "script": "上班累，是有人催你。\n休息累，是没人催，你自己催。\n\n我每天直播四到六个小时。\n下了播不想说话。\n播的时候反倒不累。\n\n说错了，重来一条就完事。\n休息那天说错的话，我自己重播一整天。\n\n部队站哨两个小时不能动。\n那两小时我一直在跟自己说话。\n真躺一天也这样，只是没人喊停。",
+        "char_count": 107,
+        "est_seconds": 28
+      },
+      {
+        "hook_type": "悬念型",
+        "hook_analysis": "先给反常识结果，把原因扣住，不给理由，人得听完才知道为啥。",
+        "script": "我最累的一天，是休息日。\n不是没睡好。\n是一整天没跟活人说话。\n\n直播四到六个小时，嘴不闲着。\n下播那一刻，人还是热的。\n第二天躺床上，脑子在开第二场直播。\n\n有声书棚里没观众。\n情绪得自己给。\n一句台词录几十遍。\n耳机里全是自己的声音。\n\n休息日也一样。\n没人给台词。\n你自己在心里演八个人。\n\n你说这算休息吗？",
+        "char_count": 122,
+        "est_seconds": 32
+      },
+      {
+        "hook_type": "利益承诺型",
+        "hook_analysis": "开门先递一个能用的判断句，观众怕漏掉后半段，愿意停下来。",
+        "script": "给你一个判断标准。\n休息完还累，\n说明停住的只是身体。\n\n我每天播四到六个小时。\n下播我不立刻躺下。\n先在楼下走一圈。\n把嘴上的劲儿卸掉。\n\n部队站哨两个小时不能动。\n哨一撤，先走两圈再坐。\n\n今天歇着，我就干一件小事。\n干完，这天就不算白过。\n\n你这天，是躺着过的还是动着过的？",
+        "char_count": 115,
+        "est_seconds": 30
+      }
+    ],
+    "shoot": {
+      "shots": 2,
+      "framing": "主机位中近景，平视，胸口以上，人在画面偏左留一点空；副机位侧面近景，只切手和杯子，说部队那段切过去",
+      "lines": "三到四段，每段两三句，句间停半拍，段间停一整拍",
+      "props": "一个大水杯放手边，说下播那段拿起来喝一口，别对着镜头举",
+      "notes": "最容易拍废的是短句一多就赶成背稿；每句尾音往下压，别上扬，宁可慢，别连"
+    },
+    "titles": [
+      {
+        "style": "直白",
+        "text": "我休息那天比直播六小时还累"
+      },
+      {
+        "style": "反差",
+        "text": "我休了一天，脑子开了两场直播"
+      },
+      {
+        "style": "提问",
+        "text": "你休息那天，歇的到底是哪儿"
+      }
+    ],
+    "cover": "歇一天比上班还累"
+  },
+  "check": {
+    "issues": [
+      {
+        "level": "block",
+        "where": "第1版",
+        "msg": "结尾没有行动引导也没有开放问题：『真躺一天也这样，只是没人喊停。』"
+      }
+    ],
+    "stats": {
+      "versions": [
+        {
+          "index": 1,
+          "hook_type": "冲突型",
+          "chars": 108,
+          "seconds": 28.4,
+          "sentences": 10,
+          "longest_sentence": 16,
+          "first_sentence": "上班累，是有人催你。",
+          "claimed_chars": 107
+        },
+        {
+          "index": 2,
+          "hook_type": "悬念型",
+          "chars": 122,
+          "seconds": 32.1,
+          "sentences": 14,
+          "longest_sentence": 15,
+          "first_sentence": "我最累的一天，是休息日。",
+          "claimed_chars": 122
+        },
+        {
+          "index": 3,
+          "hook_type": "利益承诺型",
+          "chars": 109,
+          "seconds": 28.7,
+          "sentences": 11,
+          "longest_sentence": 14,
+          "first_sentence": "给你一个判断标准。",
+          "claimed_chars": 115
+        }
+      ],
+      "duration_s": 30,
+      "budget": [
+        96,
+        131
+      ],
+      "block": 1,
+      "warn": 0,
+      "passed": false
+    }
+  }
+}

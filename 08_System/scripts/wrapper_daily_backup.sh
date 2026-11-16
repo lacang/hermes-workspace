@@ -30,9 +30,9 @@ mkdir -p "$CORE_DIR"
 STAMP=$(date '+%Y%m%d')
 CORE_PKG="$CORE_DIR/core-$STAMP.tar.gz"
 tar czf "$CORE_PKG" -C /opt/data \
-      memories skills cron sessions \
       --exclude='skills/**/node_modules' \
       --exclude='skills/**/.git' \
+      memories skills cron sessions \
       >/dev/null 2>&1
 TRC=$?
 # GNU tar：0=正常，1=文件在读取时被改动（sessions 一直在写，属正常）

@@ -1,5 +1,6 @@
 ---
 audience: 人
+permalink: vault/03-research/对标博主/readme
 ---
 
 # 对标博主案例库

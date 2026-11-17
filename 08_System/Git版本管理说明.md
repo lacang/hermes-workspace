@@ -1,5 +1,6 @@
 ---
 audience: 机器
+permalink: vault/08-system/git-版本管理说明
 ---
 
 # Git 版本管理说明

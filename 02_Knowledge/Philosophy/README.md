@@ -1,5 +1,6 @@
 ---
 audience: 人
+permalink: vault/02-knowledge/philosophy/readme
 ---
 
 # 02_Knowledge/Philosophy

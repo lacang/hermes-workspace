@@ -1,5 +1,6 @@
 ---
 audience: 机器
+permalink: vault/08-system/obsidian-使用说明
 ---
 
 # Obsidian 使用说明

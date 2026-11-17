@@ -6,9 +6,15 @@ priority: P0
 created: 2026-11-15
 updated: 2026-11-15
 owner: 用户
-tags: [自媒体, 个人IP, 直播带货, 影响力, 一人公司]
+tags:
+- 自媒体
+- 个人IP
+- 直播带货
+- 影响力
+- 一人公司
 audience: 人
 next_action: 定栏目名，拍第一条
+permalink: vault/01-projects/active/proj-2026-005-个人-ip-与一人公司/project
 ---
 
 # PROJ-2026-005 · 个人IP与直播带货

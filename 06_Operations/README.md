@@ -1,5 +1,6 @@
 ---
 audience: 机器
+permalink: vault/06-operations/readme
 ---
 
 # 06_Operations —— 运维区

@@ -6,10 +6,16 @@ priority: P2
 created: 2026-11-15
 updated: 2026-11-15
 owner: 用户
-tags: [命理, pwa, typescript, 零依赖, 本地应用]
+tags:
+- 命理
+- pwa
+- typescript
+- 零依赖
+- 本地应用
 repo: https://github.com/lacang/qintianjian
 audience: 人
 next_action: 审 README 草稿；做晚子时换日口径统一
+permalink: vault/01-projects/active/proj-2026-002-钦天监/project
 ---
 
 # PROJ-2026-002 · 钦天监

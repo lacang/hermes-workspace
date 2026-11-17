@@ -1,5 +1,6 @@
 ---
 audience: 机器
+permalink: vault/99-archive/readme
 ---
 
 # 99_Archive —— 归档区

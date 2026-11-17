@@ -5,9 +5,10 @@ date: 2026-11-15
 status: 已采纳
 project: PROJ-2026-001
 deciders: 用户 + Hermes
-supersedes: 
-superseded_by: 
+supersedes: null
+superseded_by: null
 audience: 机器
+permalink: vault/04-decisions/adr-001-hermes-个人工作台架构
 ---
 
 # ADR-001 · Hermes 个人工作台架构

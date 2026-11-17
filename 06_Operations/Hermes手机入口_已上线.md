@@ -1,5 +1,6 @@
 ---
 audience: 机器
+permalink: vault/06-operations/hermes-手机入口-已上线
 ---
 
 # Hermes 手机入口（已上线）

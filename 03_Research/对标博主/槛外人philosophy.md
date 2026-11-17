@@ -2,8 +2,12 @@
 title: 槛外人philosophy
 date: 2026-11-16
 type: case
-tags: [对标, 哲学, 精神分析]
+tags:
+- 对标
+- 哲学
+- 精神分析
 platform: 抖音
+permalink: vault/03-research/对标博主/槛外人-philosophy
 ---
 
 # 槛外人philosophy（抖音号 kanwairen.）

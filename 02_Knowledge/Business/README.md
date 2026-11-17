@@ -1,5 +1,6 @@
 ---
 audience: 人
+permalink: vault/02-knowledge/business/readme
 ---
 
 # 02_Knowledge/Business

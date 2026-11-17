@@ -1,5 +1,6 @@
 ---
 audience: 人
+permalink: vault/00-inbox/readme
 ---
 
 # 00_Inbox —— 待处理区

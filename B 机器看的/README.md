@@ -1,5 +1,6 @@
 ---
 audience: 机器
+permalink: vault/b-机器看的/readme
 ---
 
 # B 机器看的

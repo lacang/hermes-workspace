@@ -4,6 +4,7 @@ title: Obsidian 双层与数据库改造记录
 date: 2026-11-16
 type: report
 author: Hermes
+permalink: vault/08-system/obsidian-双层与数据库改造记录
 ---
 
 # Obsidian 双层与数据库改造记录（2026-11-16）

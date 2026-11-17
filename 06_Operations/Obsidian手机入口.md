@@ -1,5 +1,6 @@
 ---
 audience: 机器
+permalink: vault/06-operations/obsidian-手机入口
 ---
 
 # Obsidian 手机入口（2026-11-16 落地）

@@ -3,8 +3,13 @@ title: runbook · 429 限流处置
 date: 2026-11-15
 type: runbook
 project: PROJ-2026-001
-tags: [runbook, 429, 限流, 应急]
+tags:
+- runbook
+- 429
+- 限流
+- 应急
 audience: 机器
+permalink: vault/06-operations/runbook-429-处置
 ---
 
 # runbook · 429 限流处置

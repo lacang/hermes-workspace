@@ -1,5 +1,6 @@
 ---
 audience: 机器
+permalink: vault/08-system/hermes-工作规范
 ---
 
 # Hermes 工作规范

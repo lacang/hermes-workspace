@@ -1,3 +1,9 @@
+---
+permalink: vault/卡片/readme
+title: README
+type: note
+---
+
 # 卡片笔记：三句话
 
 **一张卡片只放一个想法。** 想写第二个，就再建一张。

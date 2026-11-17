@@ -1,5 +1,6 @@
 ---
 audience: 人
+permalink: vault/03-research/readme
 ---
 
 # 03_Research —— 研究区

@@ -4,8 +4,12 @@ date: 2026-11-15
 type: report
 project: PROJ-2026-001
 author: Hermes
-tags: [核查, 资产, PWA]
+tags:
+- 核查
+- 资产
+- PWA
 audience: 机器
+permalink: vault/05-reports/2026-11-15-资产核查-sleep-radio-与-ximai-dashboard
 ---
 
 # 资产核查：`sleep-radio` / `ximai-dashboard`（BACKLOG A-7）

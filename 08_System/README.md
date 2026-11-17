@@ -1,5 +1,6 @@
 ---
 audience: 机器
+permalink: vault/08-system/readme
 ---
 
 # 08_System —— 系统区

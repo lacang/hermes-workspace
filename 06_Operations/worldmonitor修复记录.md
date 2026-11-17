@@ -1,5 +1,6 @@
 ---
 audience: 机器
+permalink: vault/06-operations/worldmonitor-修复记录
 ---
 
 # WorldMonitor 数据层修复记录（2026-11-16）

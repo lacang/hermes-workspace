@@ -6,10 +6,15 @@ priority: P2
 created: 2026-11-15
 updated: 2026-11-15
 owner: 用户
-tags: [论语, 经典阅读, 思想单元, 内容库]
+tags:
+- 论语
+- 经典阅读
+- 思想单元
+- 内容库
 repo: https://github.com/lacang/qintianjian（在钦天监仓库内）
 audience: 人
 next_action: 等主人确认是否启动
+permalink: vault/01-projects/active/proj-2026-003-观心思想体系/project
 ---
 
 # PROJ-2026-003 · 观心

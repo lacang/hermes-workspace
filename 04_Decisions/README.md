@@ -1,5 +1,6 @@
 ---
 audience: 机器
+permalink: vault/04-decisions/readme
 ---
 
 # 04_Decisions —— 决策记录（ADR）

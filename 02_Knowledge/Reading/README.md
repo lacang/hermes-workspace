@@ -1,8 +1,11 @@
 ---
 type: 入口
-tags: [阅读, 系统说明]
+tags:
+- 阅读
+- 系统说明
 updated: 2026-11-16
 audience: 人
+permalink: vault/02-knowledge/reading/readme
 ---
 
 # 每日阅读 · 入口

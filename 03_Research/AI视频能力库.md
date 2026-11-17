@@ -1,3 +1,9 @@
+---
+permalink: vault/03-research/ai-视频能力库
+title: AI视频能力库
+type: note
+---
+
 # AI 视频能力库
 
 只记实测过的，不抄宣传。每试一次记一条。

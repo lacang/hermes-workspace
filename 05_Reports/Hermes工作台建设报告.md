@@ -5,6 +5,7 @@ type: report
 project: PROJ-2026-001
 author: Hermes
 audience: 机器
+permalink: vault/05-reports/hermes-工作台建设报告
 ---
 
 # Hermes 工作台建设报告

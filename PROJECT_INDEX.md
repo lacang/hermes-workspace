@@ -1,5 +1,6 @@
 ---
 audience: 人
+permalink: vault/project-index
 ---
 
 # 项目总索引

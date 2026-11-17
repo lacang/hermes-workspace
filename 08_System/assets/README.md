@@ -1,5 +1,6 @@
 ---
 audience: 机器
+permalink: vault/08-system/assets/readme
 ---
 
 # 附件目录

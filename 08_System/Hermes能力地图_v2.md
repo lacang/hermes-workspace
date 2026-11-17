@@ -6,6 +6,7 @@ project: PROJ-2026-001
 author: Hermes
 status: v2
 audience: 机器
+permalink: vault/08-system/hermes-能力地图-v2
 ---
 
 # Hermes 缺口与验收标准 v2

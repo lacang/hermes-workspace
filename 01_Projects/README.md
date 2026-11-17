@@ -1,5 +1,6 @@
 ---
 audience: 人
+permalink: vault/01-projects/readme
 ---
 
 # 01_Projects —— 项目区

@@ -1,5 +1,6 @@
 ---
 audience: 机器
+permalink: vault/08-system/git-hub-接入准备
 ---
 
 # GitHub 接入准备

@@ -1,5 +1,6 @@
 ---
 audience: 人
+permalink: vault/02-knowledge/readme
 ---
 
 # 02_Knowledge —— 长期知识区

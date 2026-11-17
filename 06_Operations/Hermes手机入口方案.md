@@ -1,5 +1,6 @@
 ---
 audience: 机器
+permalink: vault/06-operations/hermes-手机入口方案
 ---
 
 # Hermes 手机入口方案（2026-11-16 02:15 CST）

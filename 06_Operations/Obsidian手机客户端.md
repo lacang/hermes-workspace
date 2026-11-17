@@ -1,5 +1,6 @@
 ---
 audience: 机器
+permalink: vault/06-operations/obsidian-手机客户端
 ---
 
 # Obsidian 手机客户端（iPhone 可编辑）— 2026-11-16 落地

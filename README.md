@@ -1,5 +1,6 @@
 ---
 audience: 人
+permalink: vault/readme
 ---
 
 # Hermes 个人工作台

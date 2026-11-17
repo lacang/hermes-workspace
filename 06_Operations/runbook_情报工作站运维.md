@@ -2,8 +2,13 @@
 title: 创作者情报工作站 · 运维手册
 date: 2026-11-15
 type: runbook
-tags: [运维, 情报工作站, cron, runbook]
+tags:
+- 运维
+- 情报工作站
+- cron
+- runbook
 audience: 机器
+permalink: vault/06-operations/runbook-情报工作站运维
 ---
 
 # 创作者情报工作站 · 运维手册

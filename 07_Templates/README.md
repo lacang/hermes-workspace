@@ -1,5 +1,6 @@
 ---
 audience: 机器
+permalink: vault/07-templates/readme
 ---
 
 # 07_Templates —— 模板区

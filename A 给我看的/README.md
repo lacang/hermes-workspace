@@ -1,5 +1,6 @@
 ---
 audience: 人
+permalink: vault/a-给我看的/readme
 ---
 
 # A 给我看的

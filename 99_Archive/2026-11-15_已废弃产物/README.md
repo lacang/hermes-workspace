@@ -1,5 +1,6 @@
 ---
 audience: 机器
+permalink: vault/99-archive/2026-11-15-已废弃产物/readme
 ---
 
 # 已废弃产物（2026-11-15）

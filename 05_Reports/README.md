@@ -1,5 +1,6 @@
 ---
 audience: 机器
+permalink: vault/05-reports/readme
 ---
 
 # 05_Reports —— 报告区

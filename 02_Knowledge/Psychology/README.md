@@ -1,5 +1,6 @@
 ---
 audience: 人
+permalink: vault/02-knowledge/psychology/readme
 ---
 
 # 02_Knowledge/Psychology

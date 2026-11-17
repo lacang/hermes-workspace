@@ -1,5 +1,6 @@
 ---
 audience: 机器
+permalink: vault/02-knowledge/technology/readme
 ---
 
 # 02_Knowledge/Technology

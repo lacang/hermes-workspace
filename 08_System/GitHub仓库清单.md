@@ -2,8 +2,12 @@
 title: GitHub 仓库清单
 date: 2026-11-15
 type: knowledge
-tags: [github, 仓库, 资产盘点]
+tags:
+- github
+- 仓库
+- 资产盘点
 audience: 机器
+permalink: vault/08-system/git-hub-仓库清单
 ---
 
 # GitHub 仓库清单（账号 `lacang`）

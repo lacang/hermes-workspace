@@ -2,7 +2,11 @@
 title: ADR-006 AI 视频只做能力储备，不做产线
 date: 2026-11-17
 status: 已定
-tags: [决策, AI视频, 内容战略]
+tags:
+- 决策
+- AI视频
+- 内容战略
+permalink: vault/04-decisions/adr-006-ai-视频只做能力储备
 ---
 
 # AI 视频只做能力储备，不做产线

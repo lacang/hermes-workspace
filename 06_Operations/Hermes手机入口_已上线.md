@@ -114,7 +114,14 @@ sudo nginx -t && sudo systemctl reload nginx
 #    确认 http://120.53.91.20/hermes/ 变 404 即可
 ```
 
-## 六、风险与后续
+## 六、2026-11-18 03:2x 故障与恢复（已修复）
+
+现象：手机打开 `http://120.53.91.20/hermes/` 返回 **502**；容器内 `127.0.0.1:9119` 连不上。
+原因：dashboard 进程在约 01:51 被 SIGTERM 杀掉后没被拉回来，s6 槽位一直 `down … normally up`（不是 nginx 问题）。
+处置：宿主机 `docker exec hermes-gateway /command/s6-svc -u /run/service/dashboard`。注意 `s6-svc -r` 对该槽位无效（返回 0 但时间戳不变），且 `s6-svc` 不认识 `-v`。
+复验：`s6-svstat` → `up (pid …)`；公网 `/hermes/` → 302 登录页；登录（JSON + `provider: basic`）→ `{"ok":true}`；`/hermes/chat` → 200；`/api/sessions` 返回会话列表；`/vault/` 仍 200。
+
+## 七、风险与后续
 
 1. **明文 HTTP**：口令在公网以明文传输，只靠 48 位随机口令守卫；dashboard 等于容器内的管理面。若要更安全，下一步上 HTTPS（域名 + Cloudflare 隧道）或 Tailscale。
 2. 密码存在**容器 env**里（`HERMES_DASHBOARD_BASIC_AUTH_PASSWORD`），容器重建若换了值，以新 env 为准；`config.yaml` 的哈希是同一口令的兜底。

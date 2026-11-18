@@ -65,7 +65,8 @@ permalink: vault/backlog
 | A-17 | **自检脚本三处口径误判**（探活 / 投递 / 报错） | ✅ 完成（2026-11-17 05:10）：`probe()` 改返回 `(可达, HTTP码)`，`attempts=3` 退避 0.8/1.6s，任何 HTTP 响应都算可达，5xx 不再报「不通」而是单列「服务在但后端不健康」；`check_jobs()` 改三元组，`delivery_failed` 单次只算 soft（汇总成「N 个任务投递待恢复」），连续 ≥2 次才升级；`check_logs()` 只统计 `ERROR/CRITICAL` 级别，WARNING 里的 "error" 字样不再计入。实测：4 个探测点全 `(True, 200/401)`、死端口 `(False, None)`、公网 401 `(True, 401)`、网关 503 `(True, 503)`、`check_jobs=([], 19, 1)`；实跑输出「🩺 自检 11-17｜1 项要处理｜1 个任务投递待恢复 / · 服务在但后端不健康：世界监控 返回 503」；`py_compile` rc=0。证据见 `05_Reports/2026-11-17_自检脚本三处误判修复.md` | P1 |
 | A-18 | **静默任务旁证**：4 个 watchdog 式 cron（控制台探活 / mihomo 看门狗 / PWA 冒烟 / 死链检查）输出恒空，事后无法区分「检查过且正常」与「根本没跑」 | ✅ 完成（2026-11-17 11:55）：新增 `/opt/data/scripts/probe_log.py`，每次运行写一行到 `/opt/data/state/probe_state.jsonl`，并按任务汇总到 `probe_last.json`（超 3000 行自动截到末 1500）；四个脚本已接入。顺带修 `dashboard_probe.py` 的状态文件从 `cache/scratch/`（会被清道夫清空）挪到 `state/`。实跑四个脚本 rc 全对，`probe_last.json` 四任务齐、含 detail。原件备份在 `/opt/data/backups/probe-20261117/` | P1 |
 | A-19 | 常驻记忆容量告警：`USER.md` 1373/1375 字符（99.9%）已写不进新条目，模型看不到还剩多少格子 | 待办（拟：`scripts/memory_usage.py` 输出两份文件占用率，>85% 时并入 08:00 日报一行） | P1 |
-| A-21 | 四站导出包（`/chat/`、`/wb/`、情报看板、素材库）+ 港机部署脚本（nginx、Cloudflare、Access、单向 rsync），依据 [[../04_Decisions/ADR-007-北京工作机-香港展示机-双机分工.md\|ADR-007]] | 待办（北京侧导出包可先做，港机部分等域名与服务器到手） | P1 |
+| A-21 | 香港部署包（导出/部署/同步/回滚 + 今日页），依据 [[../04_Decisions/ADR-007-北京工作机-香港展示机-双机分工.md\|ADR-007]] | ✅ 北京侧完成（`/opt/data/deploy/hk/`，`hk-sites-20261118-1158.tar.gz` 1.3M，sha256 本地校验 OK；港机步骤待服务器到手） | P1 |
+| A-22 | 网页收敛成三页（今天 / 池子 / 素材）：今日页已出原型，池子页卡在选题质量、素材页卡在清单接口。依据 [[../04_Decisions/ADR-008-网页只回答一个问题-今天拍什么.md\|ADR-008]] | 进行中 | P1 |
 | A-20 | 情报库备份保留策略：`/opt/data/apps/ciw/08_数据库备份/` 922M（`workstation_20261117.db` 455M + `workstation-before-prune-20261117-0206.db` 467M 同日两份），全盘 7.0G | 待办（拟：保留最新 2 份，before-prune 只留当日） | P2 |
 
 > **2026-11-16 02:00 核对**：二表内 P0/P1 原已全部 ✅，本晚新踩到的是自己 cron 的假故障（A-14）。仅剩 A-6（P2 知识条目）、A-13（P2 卡宿主机）。

@@ -79,6 +79,7 @@ permalink: vault/01-projects/active/proj-2026-001-hermes-工作台建设/project
 ## 6. 关键决策记录
 
 - [[04_Decisions/ADR-001-Hermes个人工作台架构.md|ADR-001 Hermes 个人工作台架构]] —— 选 Markdown + Git，不引数据库、不连 GitHub、不装同步服务
+- [[04_Decisions/ADR-007-北京工作机-香港展示机-双机分工.md|ADR-007 北京工作机 / 香港展示机]] —— 域名走香港 + Cloudflare，Hermes 本体留大陆机，数据单向 
 
 ## 7. 风险
 

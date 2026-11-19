@@ -79,6 +79,7 @@ permalink: vault/project-index
 | 知识 | `02_Knowledge/Technology/在容器里跑别人仓库的测试.md` | 不 clone 全量也能跑测试的方法 |
 | 个人 | `02_Knowledge/Personal/用户画像.md` | 我是谁、怎么配合、忌讳什么（**每次接任务先看**） |
 | 个人 | `02_Knowledge/Personal/命盘多系统合参.md` | 八字/紫微/西占/印占/梅花 五盘交叉（标记：高敏感） |
+| 知识 | `02_Knowledge/大雅培训课/大雅培训课-完整讲义.md` | 主播训练营六集全程讲义，3.8 万字、106 节，按老师讲课顺序编；工作主技能来源 |
 
 ## 决策索引
 

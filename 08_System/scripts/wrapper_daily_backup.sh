@@ -57,9 +57,22 @@ if [ -d "$WS/.git" ]; then
     fi
   fi
   # 只在确有提交待推时才 push，避免每天一次空网络往返
+  # 2026-11-21：GitHub 的 TLS 偶发断流（GnuTLS recv error -110），
+  # 11-19~11-21 连续三天推送失败，异地副本静默落后。改为 3 次重试，
+  # 第 3 次走本地代理（若在跑），仍失败才报。
   if [ -n "$(git log origin/main..HEAD --oneline 2>/dev/null)" ]; then
-    if ! PUSHOUT="$(git push -q 2>&1)"; then
-      PROBLEMS="${PROBLEMS}git 推送失败（远程不可达或凭据失效）"$'\n'"$(printf '%s' "$PUSHOUT" | tail -5)"$'\n'
+    PUSHOUT=""
+    for i in 1 2 3; do
+      if [ "$i" = "3" ] && curl -s -m 3 -x http://127.0.0.1:7890 -o /dev/null https://github.com 2>/dev/null; then
+        PUSHOUT="$(HTTPS_PROXY=http://127.0.0.1:7890 git push -q 2>&1)" || true
+      else
+        PUSHOUT="$(git push -q 2>&1)" || true
+      fi
+      [ -z "$(git log origin/main..HEAD --oneline 2>/dev/null)" ] && break
+      sleep $((i * 15))
+    done
+    if [ -n "$(git log origin/main..HEAD --oneline 2>/dev/null)" ]; then
+      PROBLEMS="${PROBLEMS}git 推送失败 3 次（远程不可达或凭据失效），异地副本已落后 $(git rev-list --count origin/main..HEAD) 个提交"$'\n'"$(printf '%s' "$PUSHOUT" | tail -5)"$'\n'
     fi
   fi
 else

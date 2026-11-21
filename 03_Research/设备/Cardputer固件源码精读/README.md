@@ -1,3 +1,9 @@
+---
+permalink: vault/03-research/设备/cardputer-固件源码精读/readme
+title: README
+type: note
+---
+
 # Cardputer 固件源码精读（10 个仓库）
 
 配套总纲：`../Cardputer固件开发方法论.md`　外部规范：`../外部方法论摘录.md`

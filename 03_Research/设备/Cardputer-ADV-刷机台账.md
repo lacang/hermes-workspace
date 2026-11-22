@@ -79,6 +79,48 @@ v0.1 用了 `board = esp32s3box` + M5Unified **0.2.29**。0.2.29 根本不认识
 
 **M5Unified 0.3.0 才带 `board_M5StopWatch`**（枚举、面板、电源、震动全在）。恢复固件在 `/opt/data/firmware/sw_wake`，0.3.0 + 16MB qio_opi 编的整包 1,385,744 字节，sha256 `1afcb98ff2945addf383ef2e29a18446b0928aa114deea14927a4be03e3301fe`，包在 `/srv/www/fw/files/E-StopWatch-恢复包-v0.1-mac.zip`。**未真机验证**。
 
+## 整合固件 v0.2（十二页，七个模块已并入，2026-11-22 19:47）
+
+工程 `/opt/data/firmware/adv_ui`，基线副本 `/opt/data/firmware/base`，模块工作区 `/opt/data/firmware/work/<name>/`。
+
+**整包** `.pio/build/cardputer_adv/adv_full.bin`，1,587,760 字节，从 `0x0` 一次写完。编译 RAM 24.3%、Flash 44.3%。
+
+十二页：无线扫描（列表+雷达双视图）、去认证、抓握手包、钓鱼门户、蓝牙扫描（列表+雷达）、蓝牙广播（占位）、模拟键盘、红外遥控、文件管理、设置、自检、工具（计算器/时钟/秒表）。
+
+**集成踩的坑，改造新模块前先看这里：**
+1. 框架**没有** `registerPage`/`Page` 这套注册机制，页面全在 `main.cpp` 的 `PageId` + `drawPage()` + `handleKey()` + 主循环 tick 四处手工分派。写规范时臆造接口，导致七个子任务各造一套注册表，全部推翻重接。
+2. 给模块 .cpp 补 `#include "ui.h"` 时不能塞进 `extern "C" {}` 块内，否则 C++ 符号按 C 名查找，链接期一片 undefined reference。
+3. `USBHIDKeyboard.h` 会带进 USB 库，`CFG_TUH_MSC` 打开时要 `FS.h`，而 framework 的 FS 库不在搜索路径 —— platformio.ini 要加 `-I$PROJECT_PACKAGES_DIR/framework-arduinoespressif32/libraries/FS/src`，并置 `-DARDUINO_USB_MODE=1`。
+4. 键盘层原本只有 7 个导航键（左右上下 OK ESC R），计算器和重命名要字符输入，已补 `kbdPollChars()` 走 `keysState().word` 做边沿去重。
+5. 字母热键只有 `K_R` 一个，模块里不要用 `K_S` 之类不存在的键。
+
+**PC 模拟器** `/opt/data/firmware/adv_sim`：`bash sim/run_sim.sh` 出 12 页 PNG + 越界报告，只覆盖 UI 骨架。七个模块的真实代码依赖 esp_wifi / DNSServer / USBHIDKeyboard / IRremote / SD File 五个硬件头，模拟器里用 `sim/app_stub.cpp` 顶替，那七页是占位图，版式以真机为准。
+
+**未验证**：真机启动、中文字库上屏、按键映射、七个模块实际行为（去认证发包、握手包落盘、门户起热点、HID 打字、红外发射、SD 文件操作）。
+
+## 整合固件 v0.4（十七页 + 中文输入法 + 透视五页，2026-11-22）
+
+包：`adv_cred_full.bin` 1,914,576 字节，md5 `b7dc275e176ab2ff8af82c5de05e9cfb`，Flash 54.0%、RAM 25.6%，私用（含 WiFi 密码与混元 Key），已传 FW 页。
+
+新增五个「透视」页，都是把板载射频与传感器用起来看肉眼看不到的东西：
+
+- **探测嗅探**（`app_probe.cpp`）：promiscuous 抓管理帧 subtype 4，解析源 MAC + SSID IE。手机后台广播的探测请求会把连过的网络名漏出来。OUI 表内置约 35 个常见厂商。只收不发。
+- **人体感知**（`app_csi.cpp`）：`esp_wifi_set_csi(true)` + `esp_wifi_set_csi_rx_cb`，回调里把 IQ 交错数据取绝对值和成标量，主循环算相对偏差当运动强度。只认动不认静，这是物理限制不是 bug。
+- **蓝牙真身**（`app_btdev.cpp`）：解析厂商数据 `0x004C` 的苹果广播类型（`0x10` 按类别位判手机/电脑/手表/平板、`0x07` 耳机、`0x12` 查找器），服务 `0x180D` 标心率、`0x180F` 标电量。
+- **听声**（`app_sound.cpp`）：Mic 采 512 点 @48kHz → Hann 窗 → 手写 radix-2 FFT。频谱视图 0–24kHz，超声视图专看 16–24kHz。
+- **微震仪**（`app_motion.cpp`）：BMI270 加速度，一阶低通估重力后取残差模长当振动量，另给横滚/俯仰与摇一摇计数。
+
+**中文输入法**（`app_ime.cpp` + `tools/genpinyin.py` + `include/pinyin.h`）：拼音索引来自 Unihan `kMandarin` 去声调 + GB2312 前 4000 字，396 音节。字库由 `tools/genfont.py` 并入这 4000 字（`CN_COUNT = 4000`，数据区 136KB）。已接进文件管理重命名，取代原来的纯 ASCII 逐字输入。
+
+**红外收窄**：只留格力、小米电视、志高三个品牌，美的与长虹删除。
+
+**踩过的坑（照抄复用）**：
+- `genfont.py` 里往 `collect_chars` 加常用字时，插入点必须放在 `return sorted(chars)` 之前，否则是死代码，字库还是 401 字。
+- 工程用的是 framework 自带的 `BLEDevice.h` 那套 BLE，不是 NimBLE；`BLEAdvertisedDevice` 回调是**值传递**、`getManufacturerData()` 返 `String`（用 `length()` 不是 `size()`）。
+- `esp_wifi_types_native.h` 里 `wifi_csi_info_t.buf` 是 int8 交错 I/Q，长度按字节算，取子载波数要除以 2。
+
+**仍未验证**：v0.4 全部内容在真机零运行。CSI 灵敏度、超声频响、OUI 命中率、输入法字库上屏，都要上机实测再调参。
+
 ## 教训
 
 1. 社区 8MB 整包不等于适配你的机器——分区布局、flash 模式、PSRAM 配置任一处不同就是黑屏或蓝屏。刷陌生包之前先确认还能进下载模式。

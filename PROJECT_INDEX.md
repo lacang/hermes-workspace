@@ -57,6 +57,7 @@ permalink: vault/project-index
 | 视频画面分析实测（第三层/成本/边界） | `03_Research/视频画面分析实测.md` | PROJ-2026-004（dycap 链路） |
 | 素材库方案与部署（Immich/PhotoPrism/静态 对比 + 上线） | `03_Research/素材库方案与部署.md` | PROJ-2026-005（内容生产底座） |
 | 抖音二创授权片单与合规手册（片单/红线/判例/替代素材） | `03_Research/抖音二创授权片单与合规手册.md` | PROJ-2026-005（内容合规） |
+| Hypit 视频编译系统可用性验证（能渲/缺生成模型/WhisperX 未通） | `03_Research/工具/Hypit-可用性验证.md` | PROJ-2026-005（内容生产底座） |
 
 ## 知识与手册索引
 

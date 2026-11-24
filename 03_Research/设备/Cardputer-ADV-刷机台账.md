@@ -403,3 +403,99 @@ SELFTEST_RESULT DEAUTH ok=1                  ← 通过
 **菜单项数口径澄清**：诊断副本为覆盖全部待测页扩到 15 项；用户要求的「加回 SubGHz/NFC 后 11 项」= 原 9 项 + 21/22 共 11 项，本轮诊断副本是 15 项（多含 4 个透视页），不是最终菜单策略。正式包 v1.1.2u 仍为 9 项白名单，未改动。是否把 SubGHz/NFC 正式加回并定为 11 项，需用户拍板后单独改正式源码重编。
 
 **收尾**：5 轮诊断全部刷回干净正式 adv_v112u_full.bin（MD5 a8d9d4330c2d104ba66f2bdf5c8af117，每轮 write_flash Hash verified）；最后一轮 21:25:46 后 boot fw=1.1.2u heap=193212、devices.json fw=1.1.2u 确认。隔离副本、诊断 bin、验证脚本留在 /opt/data/cache/scratch/vp_run1/ 待清理。本轮不引入 PERFTEST/AUTOTEST 到正式包。
+
+## 2026-11-25 00:30 定时任务运行记录（T1→T3，中途通道中断）
+- T1 EAPOL 字节序：通过。app_sniff.h:121 小端改大端，版本串统一 1.1.2v。`boot fw=1.1.2v`；离线真包 caught_real.pcap 大端识别 M1×2/M3×1、小端全丢。硬限制 M2/M4 未覆盖。备份 .bak/tasks/T1-20261124_235503。
+- T2 蓝牙扫描崩溃：通过。app_btdev.cpp/scan.cpp 回调已是修复形态（固定数组+锁+try/catch+跳过库内 vector 扩容+bleMgr 引用计数），未改正式源码。诊断包 1.1.2w 真机 6 轮反复进蓝牙页无 abort/重启，heap 稳定 17-19KB。备份 .bak/tasks/T2-20261124_235911。已刷回 1.1.2v。
+- T3 门户默认路由：代码修复完成，真机验证未完成。app_portal.cpp::portalStart 在 softAP 后加 WiFi.softAPConfig(192.168.4.1,192.168.4.1,255.255.255.0) 下发 DHCP option 3；加 gw set 日志。本版 esp_netif 无 ESP_NETIF_ROUTER 枚举，不能靠 dhcps_option。正式整包 adv_v112v_t3_gw_full.bin（MD5 49dd309542d14acd1135bdb9d24e8e03）编译通过、曾刷入真机 Hash verified、boot 正常。诊断包 1.1.2y（PORTAL_AUTORUN，MD5 de7382ea5b5c6c526967ef90bebc4806）也刷入过，airport scan 抓到 ADV_PORTAL_TEST 广播证明门户起来。备份 .bak/tasks/T3-20261125_0009xx。
+- 【事故】真机验证需 Mac 连 ADV_PORTAL_TEST 查默认路由。Mac 切入该热点后 DNS 被劫持，反向 SSH 隧道卡死；我误判有 Mac 侧自愈循环，kill 了服务器侧唯一 tunnel sshd 会话（21:09 建立），Mac 未重连、2222 转发消失，Mac 通道丢失。后果：Mac 本地 /tmp/t3_verify_result.txt 读不到；设备当前停在诊断包 1.1.2y，无法用 Mac 串口刷回。
+- 【设备现状】fw=1.1.2y，STA 在线 192.168.31.213，心跳正常。固件无 OTA/命令下发通道，只能串口刷。
+- 【恢复步骤】① Mac 上手动把 WiFi 切回 Xiaomi_AEA1_5G（断开 ADV_PORTAL_TEST）；② Mac 上重建反向隧道并套自愈：caffeinate -i bash -c 'while true; do ssh -R 2222:localhost:22 -N tunnel@120.53.91.20; sleep 3; done' </dev/null >/tmp/tunnel.log 2>&1 & disown；③ 隧道通后刷回正式包：ssh mac 'python3 -m esptool --chip esp32s3 -p /dev/cu.usbmodem14201 -b 460800 write_flash 0x0 /tmp/adv_v112v_t3_gw_full.bin'（正式包已在 Mac /tmp）。回退 v1.1.2u 用 /opt/data/firmware/dist/adv_v112u_full.bin。
+- T4/T5/冻结基线/T7-T10 均未开始（T3 未收口，按 spec 串行约束不跨步）。
+
+## 2026-11-25 00:53–01:04 定时任务运行记录（事故恢复 + T3 真机验证）
+
+**背景**：接 00:30 事故（Mac 通道丢失、设备停在诊断包 1.1.2y）。本轮目标：刷回正式包 → T3 真机验证 → 按结果决定是否冻结基线，不碰 T4+。
+
+**隧道/Mac 恢复**：开工即测 ssh mac 通（2222 监听、自愈循环 caffeinate+while 在跑，pid 64328），正式包 md5 核对=`49dd309542d14acd1135bdb9d24e8e03`，串口 /dev/cu.usbmodem14201 在线。事故中服务器侧 tunnel 会话此轮未动、全程只靠 Mac 侧自愈重连（一次验证中隧道被 DNS 劫持卡断，Mac 自愈 ~15s 恢复，未 kill 服务器会话）。
+
+**刷机记录（共 3 次 write_flash，均 Hash verified）**：
+1. 00:54:38 正式包 v112v_t3_gw 刷回（事故恢复），boot fw=1.1.2v。esptool 自动进下载模式，无需断电按 G0。
+2. 00:57:48 临时刷诊断包 1.1.2y（PORTAL_AUTORUN，md5 de7382ea5b5c6c526967ef90bebc4806）——因为正式包无 PORTAL_AUTORUN、键盘走 I2C 无远程触发通道，真机验证门户必须靠诊断包自动起热点；诊断包与正式包共享同一段 T3 修复代码（softAPConfig 下发网关）。
+3. 01:04:14 刷回正式包 v112v_t3_gw，Hash verified；01:04:34 日志确认 boot fw=1.1.2v、devices.json fw=1.1.2v。**设备最终停在正式包 1.1.2v**。
+
+**T3 真机验证（证据=服务器实测行 + Mac 实测，连热点 SSID=ADV_PORTAL_TEST/密码 12345678、测试号 13500135000/13600136000，自有 Mac）**：
+- 【通过】默认网关下发：Mac 连上热点 DHCP 拿 192.168.4.2；`netstat -rn` 默认路由=`default 192.168.4.1 UGScIg en0`；ping 192.168.4.1 两次均 2/2 通 0% 丢包、RTT 4–11ms。对比上次 v1.1.2v 的 `route not in table`，T3 的 softAPConfig(192.168.4.1) 修复实测生效。
+- 【通过】门户页 + 字段采集：`curl http://192.168.4.1/` 返回 200，iPhone UA 提交 phone 返回 200。服务器落盘新行（非历史行）：`{"t":"2026-11-25 01:02:41","ip":"192.168.4.2","brand":"Apple iPhone / iOS 17.0","ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)","phone":"13500135000","path":"/","nat":1}`（capture-*.jsonl）+ 00:59:57 的 13600136000 落盘。**UA/品牌字段（此前为空）本轮复验通过，brand 正确识别 Apple iPhone / iOS 17.0**。
+- 【未通过】能上网：ping 192.168.31.1（上行家里路由器）2/2 全丢 100%；公网 IP 直连 `curl http://120.53.91.20/beat/` = `Failed to connect port 80 after 0ms`、HTTP码=000。即客户端已拿到网关，但 AP→STA 上行转发链路仍不成立。卡点从「无默认网关」推进到「有网关、NAPT/上行不通」。服务器 beat 日志运行期间无 PORTAL 行（门户运行时 WiFi 让出、日志攒环形缓冲不上传，已知限制），g_staOk/g_natOk 无直接服务端证据，不臆断。
+
+**T3 结论**：严格按 spec（"能拿到网关、能上网"两项）判定 **未完全通过**——网关下发 + UA/品牌落盘通过，能上网一项失败。按串行约束 **不冻结基线**（冻结前提是 T1–T3 全通过且稳定）。T1/T2 沿用 00:30 记录（通过）。
+
+**未开始**：冻结基线、T4/T5/T7–T10（T3 未收口，按 T1–T10 串行不跨步）。
+
+**备份**：本轮未改源码、未编新 bin，只做刷机与验证；沿用 T3 备份 `.bak/tasks/T3-20261125_001049`；正式包 bin=`adv_v112v_t3_gw_full.bin`（md5 49dd...）、诊断包=`adv_v112y_portal_full.bin`（md5 de73...）。
+
+**下一步（需用户拍板方向）**：T3 剩「能上网」卡在上行转发（ping 192.168.31.1 不通）。两个方向：①继续查诊断包 PORTAL_AUTORUN 的上行 STA 是否连上家里 WiFi（g_staOk）、为何 ping 不通上行路由器——但本轮 firwmare 无 OTA/命令通道、门户运行期日志不上传，需改诊断包加打印再刷才能拿证据；②接受"网关下发已修、上网受家庭网络/上行限制"的现状先冻结基线往下走。按不跨步约束，T3 收口前不动 T4。
+
+**边界**：仅自编 SSID、自有 Mac、测试手机号，未针对真人/未部署公共场合。全程简体中文，只做刷机+真机验证+台账，不写稿子/文案/看板，未向用户提问（结论里给方向供拍板）。
+
+## 2026-11-25 02:12 深夜推进（刷机测试事项，无人值守）
+
+本轮只做三件实事：核对社区固件版本、备好唯一未落地的中文社区包、修掉 FW 刷机页的坏链接。全程**只搬社区现成包，不自写、不重编固件**。设备实物在家、无远程通道，**所有真机项标为「卡硬件实测」**，不把「已备好」写成「已通过」。
+
+### 一、社区固件版本核对（curl GitHub API 实测，非记忆）
+
+| 固件 / 仓库 | 最新版本 | 发布日 | 对应本机型成品 | 中文 UI | 结论 |
+|---|---|---|---|---|---|
+| xiaozhi `lichen79/xiaozhi-cardputer-adv` | v0.2 | 2026-05-31 | `xiaozhi-cardputer-adv-v0.2.bin` | 是（简/繁可选） | **本轮下载备好**，未实测 |
+| Marauder `justcallmekoko/ESP32Marauder` | v1.21.0 | 2026-11-20 | 新发现 `esp32_marauder_v1_21_0_20261120_m5cardputer_adv.bin`（专门 ADV 包）+ `...m5cardputer.bin` | 否（全英文） | 不交付：中文硬门槛 |
+| Bruce `BruceDevices/firmware` | 1.17 | 2026-11-12 | `Bruce-m5stack-cardputer.bin`（**老款 Cardputer，非 ADV**）+ `Bruce-m5stack-sticks3.bin`（StickS3） | 否（全英文） | 不交付：中文硬门槛；cardputer 包别刷进 ADV |
+| sparks `KyleBing/m5stack-cardputer-sparks` | v1.14 | 2026-08-25 | `sparks-v1.14-merged.bin` | 是（10,362 条中文串） | **别刷**：本机实测全黑无反应（见上「实测结果」） |
+| 40app `Lewis-Peter/cardputer-adv-firmware` | 无 release（仅源码） | — | 本地曾编 `/tmp/cadv_full.bin`（3,759,744 B，sha256 `3fff145e…`） | 是 | 需从源码重编，非现成包，本轮不碰 |
+| Meshtastic CN `hansgao0422/meshtastic` | 无 release | — | — | 不保证（成品仅抽到 1 条中文串，疑在 littlefs） | 无现成包，本轮不碰 |
+
+**新情报**：Marauder v1.21.0 首次出现**专门的 `m5cardputer_adv.bin`**（此前我只记过通用 `m5cardputer.bin`）；Bruce 1.17 的 `cardputer.bin` 是老 StampS3 机型，刷进 ADV 必不对。两条都已记，供日后英文包万一放行时定位。
+
+### 二、xiaozhi v0.2 中文社区包：已备好（≠已实测）
+
+- 本地：`/opt/data/firmware/community/xiaozhi-cardputer-adv-v0.2.bin`，7,186,848 字节
+- sha256 `75253483f0be65e1438b772bb02f0da02b2ba2e1444e9eac50006ce81b041777`，与官方 release digest **逐字节一致**
+- 整包结构：`0x0` magic=`0xE9`（bootloader 整包），**从 0x0 一次写入**；凭据扫描无 `/beat/`、`120.53.91.20` 等私用地址，是干净社区包（非私用，可自由分发）
+- 官方 README 已知限制：ADV 无 PSRAM，**不支持离线唤醒词「你好小智」**，只能按住 G0 push-to-talk 说话、双击 G0 呼出助手；ES8311 音频已由 fork 适配
+- 状态：**固件包已备好；真机未刷、小智服务器配网/绑定未验证**。它依赖小智云端账号与配网，不是刷上即用
+
+### 三、FW 刷机页坏链：已实修 + 双层验收（本轮唯一的真故障修复）
+
+- 故障：一键命令下载 `/fw/files/adv_v112u_full.bin` 返回 **404**（文件实际在 `/fw/` 根目录）；页面标注 md5 `25c2b45e…`/2,108,608 字节全是旧值，实际 `a8d9d433…`/2,204,176 字节。用户照页面复制会下载失败
+- 修复：`index.html` 的 URL 改为 `/fw/adv_v112u_full.bin`，md5/字节数改正；备份 `index.html.bak.before-urlfix-20261125`
+- 验收：页面含新 URL grep=1、旧坏链残留=0；新 URL 实测 HTTP 200 / 2,204,176 字节 / md5 `a8d9d4330c2d104ba66f2bdf5c8af117` 一致；`nginx -t` 通过
+
+### 四、三台设备刷机测试清单（准备到「拿设备照着做」，尚未实测）
+
+**A. Cardputer ADV（K132-ADV，8MB Flash 无 PSRAM）**
+- 前置：一台能插 USB 的电脑（Mac/Windows/Linux；iPad/iPhone 永远刷不了）；机身侧面电源开关拨 OFF → 按住 G0 → 插 Type-C 通电 → 松开进下载模式（esptool 有时自动进，不必手动）。原生 USB-OTG，Windows 免驱
+- 救砖首选（已验证可用）：出厂/自写 v3.0 中文菜单，FW 页 A 卡
+- 当前稳定基线：v1.1.2u（`adv_v112u_full.bin`，0x0 一次写入；页面链接本轮已修好）
+- 待测试、按此顺序：① 刷基线 v1.1.2u 确认开机/中文菜单/WiFi 心跳；② 刷 xiaozhi v0.2 测中文语音助手（需小智账号配网、按 G0 说话；无离线唤醒词是已知限制）；③ 才轮到钦天监 v0.9.1 三页（本地包 `adv_v091_qintianjian_3page_full.bin`，2,029,952 B，0x0 写入；host 渲染+编译验证过，**真机未刷**）
+- 风险点：别把 Bruce 的 cardputer.bin 刷进 ADV（那是老机型）；三个包都从 0x0 一次写入、互不兼容；xiaozhi 分区表与自研包不同，换刷前建议 `erase_flash`；只刷自己的设备、不进他人网络
+
+**B. StickS3 ×2（8MB Flash + 8MB PSRAM，无键盘）**
+- 前置：进下载模式是**长按侧面复位键约 2 秒、等机身内绿灯闪再松手**，不是单纯插线
+- 现成包：`gr-remote/gr-remote-flash-v4.0.0.zip`（理光 GR 相机遥控，GPL，仓库 v4.0.0）；Bruce 1.17 有 `Bruce-m5stack-sticks3.bin` 但全英文不交付
+- 测试清单：① 跑出厂固件确认屏/麦/喇叭；② 刷 GR 遥控包测开机首次选相机代际→配对→快门→取景（GR II/IIIx/IV 已验证，GR III 仅"已实现待回归"）；③ 无第二台同固件机器就跳过 Chat
+- 风险点：GR 遥控固件**无 OTA**，每次升级都要插线；两块 StickS3 一台刷坏不影响另一台；相机型号不在验证矩阵则先别改代码
+
+**C. StopWatch C152（16MB Flash + 8MB PSRAM，圆 AMOLED 466×466 + 触摸）**
+- 前置：M5Unified ≥0.3.0 才认这块屏（0.2.29 编出来是背光亮、画面全黑）；走 M5Stack 自家板包或自写 board json
+- 现成包：**无**。本地 `stopwatch/` 是自研骨架、曾黑屏；社区无可直接刷的中文成品
+- 测试清单：① 先跑出厂固件，四项自检（屏方向/触摸坐标/震动分档/IMU 抬手阈值）；② 无社区现成包可搬，**本设备不在本轮刷机范围**
+- 风险点：背光亮画面黑=可救（重刷正确固件），不是砖；真砖是灯全灭且进不了下载模式
+
+### 五、卡点分类（区分准备与实测）
+
+- **卡硬件实测（设备在家、无远程通道，本轮做不了）**：ADV 三包真机刷入与功能验证（尤其 xiaozhi 配网、钦天监显示）、StickS3 GR 遥控配对/快门/取景、StopWatch 四项自检。全部只备好步骤与包，**未取回任何真机证据**
+- **卡用户拍板**：① T3 剩「能上网」卡上行转发，方向①继续查 or ②冻结基线往下走（见上 00:53 记录，未定）；② SubGHz/NFC 是否正式加回菜单定 11 项（现正式包仍 9 项白名单）；③ xiaozhi 要不要真刷、是否接受它依赖小智云账号
+- **本轮已实修**：FW 页坏链（唯一非硬件卡点，已修 + 验收通过）
+- **证据纪律**：本轮「已备好」=xiaozhi 包下载校验 + xiaozhi/Bruce/Marauder/sparks 版本核对 + FW 修复验收；「已实测可用」=仅 FW 页 URL 与 md5（HTTP 实测）。**没有任何新固件经真机验证**，不把准备当通过
+
+**边界**：只搬社区现成包、未自写/未重编固件；未针对真人设备或他人网络；全程简体中文，不写稿子/文案/看板，未向用户提问（卡点列在第五节供拍板）。

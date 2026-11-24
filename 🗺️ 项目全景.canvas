@@ -1,0 +1,134 @@
+{
+  "nodes": [
+    {
+      "id": "n-title",
+      "type": "text",
+      "text": "# 项目全景 1.0\n\n六个项目按优先级排。**点方块打开项目文档**，点连线看谁跟谁有关。",
+      "x": 0,
+      "y": 0,
+      "width": 780,
+      "height": 150,
+      "color": "#7c3aed"
+    },
+    {
+      "id": "n-p0-head",
+      "type": "text",
+      "text": "## 🔴 P0 · 现在就得推",
+      "x": 0,
+      "y": 190,
+      "width": 780,
+      "height": 70,
+      "color": "#ef4444"
+    },
+    {
+      "id": "n-p005",
+      "type": "file",
+      "file": "01_Projects/Active/PROJ-2026-005-个人IP与一人公司/PROJECT.md",
+      "x": 0,
+      "y": 290,
+      "width": 375,
+      "height": 180
+    },
+    {
+      "id": "n-p006",
+      "type": "file",
+      "file": "01_Projects/Active/PROJ-2026-006-NIPO网络隐私暴露与行为可观测性研究平台/PROJECT.md",
+      "x": 405,
+      "y": 290,
+      "width": 375,
+      "height": 180
+    },
+    {
+      "id": "n-p12-head",
+      "type": "text",
+      "text": "## 🟢 P1 / P2 · 在跑",
+      "x": 0,
+      "y": 520,
+      "width": 780,
+      "height": 70,
+      "color": "#0ea5e9"
+    },
+    {
+      "id": "n-p001",
+      "type": "file",
+      "file": "01_Projects/Active/PROJ-2026-001-Hermes工作台建设/PROJECT.md",
+      "x": 0,
+      "y": 620,
+      "width": 245,
+      "height": 180
+    },
+    {
+      "id": "n-p002",
+      "type": "file",
+      "file": "01_Projects/Active/PROJ-2026-002-钦天监/PROJECT.md",
+      "x": 267,
+      "y": 620,
+      "width": 245,
+      "height": 180
+    },
+    {
+      "id": "n-p004",
+      "type": "file",
+      "file": "01_Projects/Active/PROJ-2026-004-创作者情报工作站/PROJECT.md",
+      "x": 535,
+      "y": 620,
+      "width": 245,
+      "height": 180
+    },
+    {
+      "id": "n-wait-head",
+      "type": "text",
+      "text": "## 🟠 待拍板",
+      "x": 0,
+      "y": 850,
+      "width": 780,
+      "height": 70,
+      "color": "#f59e0b"
+    },
+    {
+      "id": "n-p003",
+      "type": "file",
+      "file": "01_Projects/Active/PROJ-2026-003-观心思想体系/PROJECT.md",
+      "x": 0,
+      "y": 950,
+      "width": 375,
+      "height": 180
+    },
+    {
+      "id": "n-note",
+      "type": "text",
+      "text": "**NIPO 与工具箱、Portal 分开管**，不是任何现有项目的功能分支。\n\n观心只是钦天监里的一条产品线，等确认后才单独推进。",
+      "x": 405,
+      "y": 950,
+      "width": 375,
+      "height": 180,
+      "color": "#64748b"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-p004-p005",
+      "fromNode": "n-p004",
+      "fromSide": "top",
+      "toNode": "n-p005",
+      "toSide": "bottom",
+      "label": "供选题情报"
+    },
+    {
+      "id": "e-p002-p003",
+      "fromNode": "n-p002",
+      "fromSide": "bottom",
+      "toNode": "n-p003",
+      "toSide": "top",
+      "label": "内含模块"
+    },
+    {
+      "id": "e-p001-p005",
+      "fromNode": "n-p001",
+      "fromSide": "top",
+      "toNode": "n-p005",
+      "toSide": "left",
+      "label": "文档底座"
+    }
+  ]
+}

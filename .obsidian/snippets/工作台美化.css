@@ -1,0 +1,64 @@
+/* 可视化工作台 1.0：Dataview 表格与 callout 的美化。
+   作用范围是全库同类元素——旧的数据库视图表也会一起变好看。 */
+
+/* ---------- Dataview 表格 ---------- */
+.dataview.table-view-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
+  font-size: 14px;
+}
+
+.dataview.table-view-table thead th {
+  background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  padding: 11px 14px;
+  border: none;
+  white-space: nowrap;
+}
+
+.dataview.table-view-table tbody td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.16);
+  vertical-align: middle;
+}
+
+.dataview.table-view-table tbody tr:nth-child(even) {
+  background: rgba(124, 58, 237, 0.045);
+}
+
+.dataview.table-view-table tbody tr:hover {
+  background: rgba(79, 70, 229, 0.11);
+  transition: background 0.15s ease;
+}
+
+.dataview.table-view-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---------- Callout ---------- */
+.markdown-preview-view .callout,
+.markdown-source-view .callout {
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+  margin: 12px 0;
+  padding: 4px 12px;
+}
+
+.markdown-preview-view .callout-title,
+.markdown-source-view .callout-title {
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* ---------- 标题呼吸感 ---------- */
+.markdown-preview-view h1,
+.markdown-source-view h1 {
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}

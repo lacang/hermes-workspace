@@ -1,6 +1,6 @@
 ---
 title: 待办池
-updated: 2026-11-17
+updated: 2026-11-25
 type: system
 tags:
 - 待办
@@ -51,7 +51,7 @@ permalink: vault/backlog
 | A-3 | 四个项目实跑 + 修 bug | ✅ 已完成 | P0 |
 | A-4 | 能力边界自测脚本 | ✅ 已完成 | P0 |
 | A-5 | 给 `creator-intel-workstation` 补"首次运行的顺序"说明 | ✅ 完成（`aceb3e8`） | P1 |
-| A-6 | 把「原始/派生分离」的 DB 设计模式写成知识条目 | 待办 | P2 |
+| A-6 | 把「原始/派生分离」的 DB 设计模式写成知识条目 | ✅ 完成（2026-11-25，随工作台 commit）：新建 `02_Knowledge/Technology/原始与派生数据分离-数据库设计模式.md`，四段式，素材取自 ciw《数据库设计方案.md》含 V2 更正 | P2 |
 | A-7 | `sleep-radio` / `ximai-dashboard` 现状核查 | ✅ 完成（两站 Pages=built、线上 200、Actions 全 success；收音机 48 台探活 **45 活 3 死**；看板无定时=设计如此。证据见 `05_Reports/2026-11-15_资产核查_sleep-radio与ximai-dashboard.md`） | P2 |
 | A-8 | 工作台死链检查接入每周 cron | ✅ 完成（job `31cc1c94390e`，修了脚本自身两处误报） | P1 |
 | A-9 | 三个 PWA 冒烟测试（静态层，含 sw 版本一致性） | ✅ 完成（每日 08:00，负向测试验证过能抓错） | P2 |
@@ -64,10 +64,10 @@ permalink: vault/backlog
 | A-16 | **任务文档漂移自动化**：文档按 `jobs.json` 真值重写 + 每天自动比对 | ✅ 完成（2026-11-17 02:10）：实测 50 条 = 18 启用 + 32 停用（A-15 写的 18 条一天后偏了 32）；`978091ee867a` 名字「每 2 分钟」改对为「每 10 分钟」（实际调度 `*/10`）；`定时任务总览` §一 18 行改由真值生成并加 `cron expr` 列，§2.8 改写为现役「每小时聚合快照」；`PROJECT_INDEX` 同步。新增 `/opt/data/scripts/cron_doc_drift.py` + cron `72d159919d04`（每日 07:50，一致静默、漂了推微信）；负向测试 **5/5**（删行/改调度/多行/改名 均 rc=1，真文档 rc=0 零输出）；调度器实跑 02:04:02 `completed`、`delivery=suppressed`。证据见 `05_Reports/2026-11-17_夜间自动化核验与文档漂移.md` | P1 |
 | A-17 | **自检脚本三处口径误判**（探活 / 投递 / 报错） | ✅ 完成（2026-11-17 05:10）：`probe()` 改返回 `(可达, HTTP码)`，`attempts=3` 退避 0.8/1.6s，任何 HTTP 响应都算可达，5xx 不再报「不通」而是单列「服务在但后端不健康」；`check_jobs()` 改三元组，`delivery_failed` 单次只算 soft（汇总成「N 个任务投递待恢复」），连续 ≥2 次才升级；`check_logs()` 只统计 `ERROR/CRITICAL` 级别，WARNING 里的 "error" 字样不再计入。实测：4 个探测点全 `(True, 200/401)`、死端口 `(False, None)`、公网 401 `(True, 401)`、网关 503 `(True, 503)`、`check_jobs=([], 19, 1)`；实跑输出「🩺 自检 11-17｜1 项要处理｜1 个任务投递待恢复 / · 服务在但后端不健康：世界监控 返回 503」；`py_compile` rc=0。证据见 `05_Reports/2026-11-17_自检脚本三处误判修复.md` | P1 |
 | A-18 | **静默任务旁证**：4 个 watchdog 式 cron（控制台探活 / mihomo 看门狗 / PWA 冒烟 / 死链检查）输出恒空，事后无法区分「检查过且正常」与「根本没跑」 | ✅ 完成（2026-11-17 11:55）：新增 `/opt/data/scripts/probe_log.py`，每次运行写一行到 `/opt/data/state/probe_state.jsonl`，并按任务汇总到 `probe_last.json`（超 3000 行自动截到末 1500）；四个脚本已接入。顺带修 `dashboard_probe.py` 的状态文件从 `cache/scratch/`（会被清道夫清空）挪到 `state/`。实跑四个脚本 rc 全对，`probe_last.json` 四任务齐、含 detail。原件备份在 `/opt/data/backups/probe-20261117/` | P1 |
-| A-19 | 常驻记忆容量告警：`USER.md` 1373/1375 字符（99.9%）已写不进新条目，模型看不到还剩多少格子 | 待办（拟：`scripts/memory_usage.py` 输出两份文件占用率，>85% 时并入 08:00 日报一行） | P1 |
+| A-19 | 常驻记忆容量告警：两文件将满（实测 USER 1370/1375、MEMORY 2166/2200） | ✅ 完成（2026-11-25）：新增 `scripts/memory_usage.py`（上限 USER=1375/MEMORY=2200，>85% 输出一行，`MEMORY_ALERT_PCT` 可覆盖做负向测试）；接入 `scripts/night_summary.py`（08:00 日报）并入告警行，原件已 cp 备份。实测正向出告警行、阈值100负向静默。scripts 在工作区外，不走 workspace git | P1 |
 | A-21 | 香港部署包（导出/部署/同步/回滚 + 今日页），依据 [[../04_Decisions/ADR-007-北京工作机-香港展示机-双机分工.md\|ADR-007]] | ✅ 北京侧完成（`/opt/data/deploy/hk/`，`hk-sites-20261118-1158.tar.gz` 1.3M，sha256 本地校验 OK；港机步骤待服务器到手） | P1 |
 | A-22 | 网页收敛成三页（今天 / 池子 / 素材）：今日页已出原型，池子页卡在选题质量、素材页卡在清单接口。依据 [[../04_Decisions/ADR-008-网页只回答一个问题-今天拍什么.md\|ADR-008]] | 进行中 | P1 |
-| A-20 | 情报库备份保留策略：`/opt/data/apps/ciw/08_数据库备份/` 922M（`workstation_20261117.db` 455M + `workstation-before-prune-20261117-0206.db` 467M 同日两份），全盘 7.0G | 待办（拟：保留最新 2 份，before-prune 只留当日） | P2 |
+| A-20 | 情报库备份保留策略：`/opt/data/apps/ciw/08_数据库备份/`（实测 1.3G/5 份） | ✅ 完成（2026-11-25）：新增 `scripts/ciw_backup_retention.py`（默认 dry-run，`--apply` 用 mv 隔离而非物理删，可回滚）。核实活跃备份在 `/opt/data/backups/ciw/*.db.gz` 每日上传 release（11-15/17/18 asset 实测存在，脚本自身 KEEP=14），08 目录是被取代的孤儿目录。策略：日期库留最新 2 份、before-prune 留最新 1 份。dry-run 报 2 份待清、apply 后主目录 5→3 份，移走的 11-15(4K)/11-16(48M) 进 `.retired-20261125/`（49M，可移回）。**物理删除未做**（不可逆+before-prune 仅一份，留人工核对）。修了脚本一处元组 `.name` bug 并重跑 | P2 |
 
 > **2026-11-16 02:00 核对**：二表内 P0/P1 原已全部 ✅，本晚新踩到的是自己 cron 的假故障（A-14）。仅剩 A-6（P2 知识条目）、A-13（P2 卡宿主机）。
 > **2026-11-16 05:00 核对**：二表 P0/P1 仍全部 ✅（A-15 本轮补上文档对齐）。本轮不再新造任务，改为给 A-12 补「异地恢复」硬证据并核节奏：采集 12 个连续 tick 全 completed、rounds 200→212、15/15 源 ok、quality=100；看板发布 10 个连续 commit，最新 05:00:50 CST。剩下 A-6（P2）、A-13（P2 卡宿主机）；夜里投递断的问题归 D-13。
@@ -154,3 +154,8 @@ permalink: vault/backlog
 
 <!-- 自检 2026-11-23 08:00 -->
 | 自检 | 任务「任务文档漂移检查（每日 07:50）」error 连续7次 | 系统自查发现 | P1 |
+
+<!-- 自检 2026-11-24 08:00 -->
+| 自检 | 任务「工作台死链检查（每周一）」error 连续1次 | 系统自查发现 | P1 |
+| 自检 | 任务「任务文档漂移检查（每日 07:50）」error 连续8次 | 系统自查发现 | P1 |
+| 自检 | errors.log 新增 26 条报错 | 系统自查发现 | P1 |

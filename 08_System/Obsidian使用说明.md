@@ -169,9 +169,9 @@ tags: [hermes, 工作台]
 
 ---
 
-## 八、当前未做的事（如实记录）
+## 八、当前状态（如实记录）
 
 - ❌ 未安装 Obsidian 客户端（无 GUI，也没必要）
-- ❌ 未配置任何同步服务（按要求不擅自接入）
-- ❌ 未安装 Dataview 等插件（需客户端）
+- ✅ WebDAV + Remotely Save 已配（手机↔真实 Vault 目录，无第二份副本；2026-11-16 落地）
+- ✅ 已装 4 个插件：Dataview / Tasks / Excalidraw / Remotely Save（本机只验了文件存在，手机渲染未验证）
 - ✅ Vault 结构、双链、frontmatter、命名规范、互链关系 —— **已就绪，可直接被客户端打开**

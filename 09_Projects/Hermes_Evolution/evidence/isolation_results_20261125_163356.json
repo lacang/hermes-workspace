@@ -1,0 +1,131 @@
+{
+  "ts": "2026-11-25T16:33:56.378030+08:00",
+  "hermes_home": "/opt/data/workspace/09_Projects/Hermes_Evolution/.testhome",
+  "python": "/opt/hermes/.venv/bin/python",
+  "results": [
+    {
+      "id": "A1",
+      "desc": "隔离环境 quick snapshot 可创建且含关键文件",
+      "ok": true,
+      "value": {
+        "snap": "20261125-083354-TEST",
+        "dirs": [
+          "20261125-083354-TEST"
+        ],
+        "manifest": "[PosixPath('/opt/data/workspace/09_Projects/Hermes_Evolution/.testhome/state-snapshots/20261125-083354-TEST/config.yaml'), PosixPath('/opt/data/workspace/09_Projects/Hermes_Evolution/.testhome/state-snapshots/20261125-083354-TEST/cron'), PosixPath('/opt/data/workspace/09_Projects/Hermes_Evolution/.testhome/state-snapshots/20261125-083354-TEST/manifest.json')]"
+      }
+    },
+    {
+      "id": "A2",
+      "desc": "backup_keep=5 实际只保留 5 份",
+      "ok": true,
+      "value": {
+        "deleted": 2,
+        "remain": [
+          "20260101-000003",
+          "20260101-000004",
+          "20260101-000005",
+          "20260101-000006",
+          "20260101-000007"
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "B1",
+      "desc": "checkpoint_required 从隔离 config 正确读取为 true",
+      "ok": true,
+      "value": {
+        "armed_true": true
+      }
+    },
+    {
+      "id": "B2",
+      "desc": "无 provider 时压缩 checkpoint fail-closed 抛错",
+      "ok": true,
+      "value": {
+        "raised": true,
+        "message": "BLOCKED_MISSING_PREREQUISITE: required pre-compress checkpoint unavailable: no active provider implements checkpoint API v2. Recover by set compression.checkpoint_required: false, or switch to a memory provider that implements checkpoint API v2"
+      }
+    },
+    {
+      "id": "B3",
+      "desc": "v1/v2 checkpoint 能力探测",
+      "ok": true,
+      "value": {
+        "api_version": 2,
+        "none": false,
+        "legacy_only": false,
+        "v2": true
+      }
+    },
+    {
+      "id": "B4",
+      "desc": "codex_app_server 模式拒绝 checkpoint_required",
+      "ok": true,
+      "value": {
+        "codex_app_server": "BLOCKED_MISSING_PREREQUISITE: compression.checkpoint_required is incompatible with the codex_app_server API mode: the codex agent compacts its own thread without a truthful pre-compaction transcript boundary, so a required pre-compress checkpoint cannot be guaranteed. Disable compression.checkpoint_required or use a non-app-server API mode.",
+        "chat_completions": "未拒绝（符合预期）"
+      }
+    },
+    {
+      "id": "C1",
+      "desc": "delegation 后端清单与 model_map/profile_routes 可用性",
+      "ok": true,
+      "value": {
+        "backends": [
+          {
+            "name": "default",
+            "available": true,
+            "reason": ""
+          }
+        ],
+        "saved_model_map": "model_map",
+        "model_map": {
+          "registered": false,
+          "reason": "Delegation backend 'model_map' is not installed: no enabled plugin provides it. Install or enable the plugin that does (`hermes plugins list`), or switch back to the default backend (`hermes config set delegation.backend default`)."
+        },
+        "profile_routes": {
+          "registered": false,
+          "reason": "Delegation backend 'profile_routes' is not installed: no enabled plugin provides it. Install or enable the plugin that does (`hermes plugins list`), or switch back to the default backend (`hermes config set delegation.backend default`)."
+        }
+      }
+    },
+    {
+      "id": "D1",
+      "desc": "custom/tokenhub 路由 Hermes 不注入 cache 标记",
+      "ok": true,
+      "value": {
+        "custom_hy4": [
+          false,
+          false
+        ],
+        "custom_deepseek": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "D2",
+      "desc": "原生 Anthropic 路由注入 cache 标记（对照）",
+      "ok": true,
+      "value": {
+        "native_claude": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "D3",
+      "desc": "effective_cache_ttl 钳制行为",
+      "ok": true,
+      "value": {
+        "custom_1h": "1h",
+        "qwen_1h": "5m",
+        "none": "5m"
+      }
+    }
+  ]
+}

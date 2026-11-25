@@ -1,0 +1,785 @@
+[
+  {
+    "_index": "packets-2026-07-26",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame.number": [
+          "1"
+        ],
+        "frame.time_epoch": [
+          "1785000001.000000000"
+        ],
+        "ip.src": [
+          "10.99.0.10"
+        ],
+        "ip.dst": [
+          "10.99.0.53"
+        ],
+        "ip.proto": [
+          "17"
+        ],
+        "udp.srcport": [
+          "53200"
+        ],
+        "udp.dstport": [
+          "53"
+        ],
+        "dns.flags.response": [
+          "False"
+        ],
+        "dns.qry.name": [
+          "www.test-only.nipo.local"
+        ]
+      }
+    }
+  },
+  {
+    "_index": "packets-2026-07-26",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame.number": [
+          "2"
+        ],
+        "frame.time_epoch": [
+          "1785000001.050000000"
+        ],
+        "ip.src": [
+          "10.99.0.53"
+        ],
+        "ip.dst": [
+          "10.99.0.10"
+        ],
+        "ip.proto": [
+          "17"
+        ],
+        "udp.srcport": [
+          "53"
+        ],
+        "udp.dstport": [
+          "53200"
+        ],
+        "dns.flags.response": [
+          "True"
+        ],
+        "dns.qry.name": [
+          "www.test-only.nipo.local"
+        ],
+        "dns.a": [
+          "10.99.0.80"
+        ]
+      }
+    }
+  },
+  {
+    "_index": "packets-2026-07-26",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame.number": [
+          "3"
+        ],
+        "frame.time_epoch": [
+          "1785000002.000000000"
+        ],
+        "ip.src": [
+          "10.99.0.10"
+        ],
+        "ip.dst": [
+          "10.99.0.80"
+        ],
+        "ip.proto": [
+          "6"
+        ],
+        "tcp.srcport": [
+          "51000"
+        ],
+        "tcp.dstport": [
+          "80"
+        ],
+        "tcp.stream": [
+          "0"
+        ],
+        "tcp.len": [
+          "0"
+        ]
+      }
+    }
+  },
+  {
+    "_index": "packets-2026-07-26",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame.number": [
+          "4"
+        ],
+        "frame.time_epoch": [
+          "1785000002.010000000"
+        ],
+        "ip.src": [
+          "10.99.0.80"
+        ],
+        "ip.dst": [
+          "10.99.0.10"
+        ],
+        "ip.proto": [
+          "6"
+        ],
+        "tcp.srcport": [
+          "80"
+        ],
+        "tcp.dstport": [
+          "51000"
+        ],
+        "tcp.stream": [
+          "0"
+        ],
+        "tcp.len": [
+          "0"
+        ]
+      }
+    }
+  },
+  {
+    "_index": "packets-2026-07-26",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame.number": [
+          "5"
+        ],
+        "frame.time_epoch": [
+          "1785000002.020000000"
+        ],
+        "ip.src": [
+          "10.99.0.10"
+        ],
+        "ip.dst": [
+          "10.99.0.80"
+        ],
+        "ip.proto": [
+          "6"
+        ],
+        "tcp.srcport": [
+          "51000"
+        ],
+        "tcp.dstport": [
+          "80"
+        ],
+        "tcp.stream": [
+          "0"
+        ],
+        "tcp.len": [
+          "0"
+        ]
+      }
+    }
+  },
+  {
+    "_index": "packets-2026-07-26",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame.number": [
+          "6"
+        ],
+        "frame.time_epoch": [
+          "1785000002.030000000"
+        ],
+        "ip.src": [
+          "10.99.0.10"
+        ],
+        "ip.dst": [
+          "10.99.0.80"
+        ],
+        "ip.proto": [
+          "6"
+        ],
+        "tcp.srcport": [
+          "51000"
+        ],
+        "tcp.dstport": [
+          "80"
+        ],
+        "tcp.stream": [
+          "0"
+        ],
+        "tcp.len": [
+          "113"
+        ],
+        "http.request.method": [
+          "GET"
+        ],
+        "http.request.uri": [
+          "/health?probe=1"
+        ],
+        "http.host": [
+          "portal.test-only.nipo.local"
+        ],
+        "http.user_agent": [
+          "NIPO-Test-Agent/1.0"
+        ]
+      }
+    }
+  },
+  {
+    "_index": "packets-2026-07-26",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame.number": [
+          "7"
+        ],
+        "frame.time_epoch": [
+          "1785000002.090000000"
+        ],
+        "ip.src": [
+          "10.99.0.80"
+        ],
+        "ip.dst": [
+          "10.99.0.10"
+        ],
+        "ip.proto": [
+          "6"
+        ],
+        "tcp.srcport": [
+          "80"
+        ],
+        "tcp.dstport": [
+          "51000"
+        ],
+        "tcp.stream": [
+          "0"
+        ],
+        "tcp.len": [
+          "109"
+        ],
+        "http.request.uri": [
+          "/health?probe=1"
+        ],
+        "http.response.code": [
+          "200"
+        ]
+      }
+    }
+  },
+  {
+    "_index": "packets-2026-07-26",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame.number": [
+          "8"
+        ],
+        "frame.time_epoch": [
+          "1785000002.100000000"
+        ],
+        "ip.src": [
+          "10.99.0.10"
+        ],
+        "ip.dst": [
+          "10.99.0.80"
+        ],
+        "ip.proto": [
+          "6"
+        ],
+        "tcp.srcport": [
+          "51000"
+        ],
+        "tcp.dstport": [
+          "80"
+        ],
+        "tcp.stream": [
+          "0"
+        ],
+        "tcp.len": [
+          "0"
+        ]
+      }
+    }
+  },
+  {
+    "_index": "packets-2026-07-26",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame.number": [
+          "9"
+        ],
+        "frame.time_epoch": [
+          "1785000003.000000000"
+        ],
+        "ip.src": [
+          "10.99.0.10"
+        ],
+        "ip.dst": [
+          "10.99.0.44"
+        ],
+        "ip.proto": [
+          "6"
+        ],
+        "tcp.srcport": [
+          "51001"
+        ],
+        "tcp.dstport": [
+          "443"
+        ],
+        "tcp.stream": [
+          "1"
+        ],
+        "tcp.len": [
+          "0"
+        ]
+      }
+    }
+  },
+  {
+    "_index": "packets-2026-07-26",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame.number": [
+          "10"
+        ],
+        "frame.time_epoch": [
+          "1785000003.010000000"
+        ],
+        "ip.src": [
+          "10.99.0.44"
+        ],
+        "ip.dst": [
+          "10.99.0.10"
+        ],
+        "ip.proto": [
+          "6"
+        ],
+        "tcp.srcport": [
+          "443"
+        ],
+        "tcp.dstport": [
+          "51001"
+        ],
+        "tcp.stream": [
+          "1"
+        ],
+        "tcp.len": [
+          "0"
+        ]
+      }
+    }
+  },
+  {
+    "_index": "packets-2026-07-26",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame.number": [
+          "11"
+        ],
+        "frame.time_epoch": [
+          "1785000003.020000000"
+        ],
+        "ip.src": [
+          "10.99.0.10"
+        ],
+        "ip.dst": [
+          "10.99.0.44"
+        ],
+        "ip.proto": [
+          "6"
+        ],
+        "tcp.srcport": [
+          "51001"
+        ],
+        "tcp.dstport": [
+          "443"
+        ],
+        "tcp.stream": [
+          "1"
+        ],
+        "tcp.len": [
+          "0"
+        ]
+      }
+    }
+  },
+  {
+    "_index": "packets-2026-07-26",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame.number": [
+          "12"
+        ],
+        "frame.time_epoch": [
+          "1785000003.030000000"
+        ],
+        "ip.src": [
+          "10.99.0.10"
+        ],
+        "ip.dst": [
+          "10.99.0.44"
+        ],
+        "ip.proto": [
+          "6"
+        ],
+        "tcp.srcport": [
+          "51001"
+        ],
+        "tcp.dstport": [
+          "443"
+        ],
+        "tcp.stream": [
+          "1"
+        ],
+        "tcp.len": [
+          "88"
+        ],
+        "tls.handshake.type": [
+          "1"
+        ],
+        "tls.handshake.extensions_server_name": [
+          "secure.test-only.nipo.local"
+        ]
+      }
+    }
+  },
+  {
+    "_index": "packets-2026-07-26",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame.number": [
+          "13"
+        ],
+        "frame.time_epoch": [
+          "1785000003.080000000"
+        ],
+        "ip.src": [
+          "10.99.0.44"
+        ],
+        "ip.dst": [
+          "10.99.0.10"
+        ],
+        "ip.proto": [
+          "6"
+        ],
+        "tcp.srcport": [
+          "443"
+        ],
+        "tcp.dstport": [
+          "51001"
+        ],
+        "tcp.stream": [
+          "1"
+        ],
+        "tcp.len": [
+          "0"
+        ]
+      }
+    }
+  },
+  {
+    "_index": "packets-2026-07-26",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame.number": [
+          "14"
+        ],
+        "frame.time_epoch": [
+          "1785000004.000000000"
+        ],
+        "ip.src": [
+          "10.99.0.10"
+        ],
+        "ip.dst": [
+          "10.99.0.82"
+        ],
+        "ip.proto": [
+          "6"
+        ],
+        "tcp.srcport": [
+          "51002"
+        ],
+        "tcp.dstport": [
+          "8080"
+        ],
+        "tcp.stream": [
+          "2"
+        ],
+        "tcp.len": [
+          "0"
+        ]
+      }
+    }
+  },
+  {
+    "_index": "packets-2026-07-26",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame.number": [
+          "15"
+        ],
+        "frame.time_epoch": [
+          "1785000004.010000000"
+        ],
+        "ip.src": [
+          "10.99.0.82"
+        ],
+        "ip.dst": [
+          "10.99.0.10"
+        ],
+        "ip.proto": [
+          "6"
+        ],
+        "tcp.srcport": [
+          "8080"
+        ],
+        "tcp.dstport": [
+          "51002"
+        ],
+        "tcp.stream": [
+          "2"
+        ],
+        "tcp.len": [
+          "0"
+        ]
+      }
+    }
+  },
+  {
+    "_index": "packets-2026-07-26",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame.number": [
+          "16"
+        ],
+        "frame.time_epoch": [
+          "1785000004.020000000"
+        ],
+        "ip.src": [
+          "10.99.0.10"
+        ],
+        "ip.dst": [
+          "10.99.0.82"
+        ],
+        "ip.proto": [
+          "6"
+        ],
+        "tcp.srcport": [
+          "51002"
+        ],
+        "tcp.dstport": [
+          "8080"
+        ],
+        "tcp.stream": [
+          "2"
+        ],
+        "tcp.len": [
+          "0"
+        ]
+      }
+    }
+  },
+  {
+    "_index": "packets-2026-07-26",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame.number": [
+          "17"
+        ],
+        "frame.time_epoch": [
+          "1785000004.030000000"
+        ],
+        "ip.src": [
+          "10.99.0.10"
+        ],
+        "ip.dst": [
+          "10.99.0.82"
+        ],
+        "ip.proto": [
+          "6"
+        ],
+        "tcp.srcport": [
+          "51002"
+        ],
+        "tcp.dstport": [
+          "8080"
+        ],
+        "tcp.stream": [
+          "2"
+        ],
+        "tcp.len": [
+          "21"
+        ]
+      }
+    }
+  },
+  {
+    "_index": "packets-2026-07-26",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame.number": [
+          "18"
+        ],
+        "frame.time_epoch": [
+          "1785000004.050000000"
+        ],
+        "ip.src": [
+          "10.99.0.10"
+        ],
+        "ip.dst": [
+          "10.99.0.82"
+        ],
+        "ip.proto": [
+          "6"
+        ],
+        "tcp.srcport": [
+          "51002"
+        ],
+        "tcp.dstport": [
+          "8080"
+        ],
+        "tcp.stream": [
+          "2"
+        ],
+        "tcp.len": [
+          "32"
+        ]
+      }
+    }
+  },
+  {
+    "_index": "packets-2026-07-26",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame.number": [
+          "19"
+        ],
+        "frame.time_epoch": [
+          "1785000004.070000000"
+        ],
+        "ip.src": [
+          "10.99.0.10"
+        ],
+        "ip.dst": [
+          "10.99.0.82"
+        ],
+        "ip.proto": [
+          "6"
+        ],
+        "tcp.srcport": [
+          "51002"
+        ],
+        "tcp.dstport": [
+          "8080"
+        ],
+        "tcp.stream": [
+          "2"
+        ],
+        "tcp.len": [
+          "32"
+        ]
+      }
+    }
+  },
+  {
+    "_index": "packets-2026-07-26",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame.number": [
+          "20"
+        ],
+        "frame.time_epoch": [
+          "1785000004.090000000"
+        ],
+        "ip.src": [
+          "10.99.0.10"
+        ],
+        "ip.dst": [
+          "10.99.0.82"
+        ],
+        "ip.proto": [
+          "6"
+        ],
+        "tcp.srcport": [
+          "51002"
+        ],
+        "tcp.dstport": [
+          "8080"
+        ],
+        "tcp.stream": [
+          "2"
+        ],
+        "tcp.len": [
+          "32"
+        ]
+      }
+    }
+  },
+  {
+    "_index": "packets-2026-07-26",
+    "_type": "doc",
+    "_score": null,
+    "_source": {
+      "layers": {
+        "frame.number": [
+          "21"
+        ],
+        "frame.time_epoch": [
+          "1785000004.120000000"
+        ],
+        "ip.src": [
+          "10.99.0.82"
+        ],
+        "ip.dst": [
+          "10.99.0.10"
+        ],
+        "ip.proto": [
+          "6"
+        ],
+        "tcp.srcport": [
+          "8080"
+        ],
+        "tcp.dstport": [
+          "51002"
+        ],
+        "tcp.stream": [
+          "2"
+        ],
+        "tcp.len": [
+          "3"
+        ]
+      }
+    }
+  }
+]

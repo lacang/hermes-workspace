@@ -1,0 +1,35 @@
+=== 判据1：从 Inference 下钻到 PCAP 会话（随机抽 3 条，实跑命令）===
+
+--- INF-0003  帧=[17, 18, 19, 20] ---
+TEST-TERM-01 在 1785000004.030000000 向 10.99.0.82:8080 发起了持续上行传输（4 包 / 上行 117 字节）
+$ LD_LIBRARY_PATH=/opt/data/cache/scratch/nipo_tools2/root/usr/lib/x86_64-linux-gnu /opt/data/cache/scratch/nipo_tools2/root/usr/bin/tshark -r /opt/data/cache/scratch/nipo_p1/evidence.pcap -Y 'frame.number==17 || frame.number==18 || frame.number==19 || frame.number==20' -T fields -e frame.number -e frame.time_epoch -e ip.src -e ip.dst -e tcp.srcport -e tcp.dstport -e dns.qry.name -e http.request.uri -e tls.handshake.extensions_server_name
+17	1785000004.030000000	10.99.0.10	10.99.0.82	51002	8080			
+18	1785000004.050000000	10.99.0.10	10.99.0.82	51002	8080			
+19	1785000004.070000000	10.99.0.10	10.99.0.82	51002	8080			
+20	1785000004.090000000	10.99.0.10	10.99.0.82	51002	8080
+
+--- INF-0001  帧=[6, 7] ---
+TEST-TERM-01 在 1785000002.030000000 向 portal.test-only.nipo.local 发起 HTTP GET /health?probe=1
+$ LD_LIBRARY_PATH=/opt/data/cache/scratch/nipo_tools2/root/usr/lib/x86_64-linux-gnu /opt/data/cache/scratch/nipo_tools2/root/usr/bin/tshark -r /opt/data/cache/scratch/nipo_p1/evidence.pcap -Y 'frame.number==6 || frame.number==7' -T fields -e frame.number -e frame.time_epoch -e ip.src -e ip.dst -e tcp.srcport -e tcp.dstport -e dns.qry.name -e http.request.uri -e tls.handshake.extensions_server_name
+6	1785000002.030000000	10.99.0.10	10.99.0.80	51000	80		/health?probe=1	
+7	1785000002.090000000	10.99.0.80	10.99.0.10	80	51000		/health?probe=1
+
+--- INF-0002  帧=[12] ---
+TEST-TERM-01 在 1785000003.030000000 与 SNI=secure.test-only.nipo.local 的服务器建立了 TLS 连接
+$ LD_LIBRARY_PATH=/opt/data/cache/scratch/nipo_tools2/root/usr/lib/x86_64-linux-gnu /opt/data/cache/scratch/nipo_tools2/root/usr/bin/tshark -r /opt/data/cache/scratch/nipo_p1/evidence.pcap -Y 'frame.number==12' -T fields -e frame.number -e frame.time_epoch -e ip.src -e ip.dst -e tcp.srcport -e tcp.dstport -e dns.qry.name -e http.request.uri -e tls.handshake.extensions_server_name
+12	1785000003.030000000	10.99.0.10	10.99.0.44	51001	443			secure.test-only.nipo.local
+
+=== 判据5：同一 PCAP 重跑输出一致性 ===
+首次  observations.jsonl   c4e7ab6c867ad02f32cda3327f143d74c2f900de82a1cb8d2d13d469449c3fba
+首次  events.jsonl         a141c8288118ed3ace8c042ca10b3a11d5ae3e763f9eb5434e5a1ce2adf3a76d
+首次  inferences.jsonl     b5ddc02ce28165af8fe8963ffd85aaee185122d1b7a3e8b1b81d60f7d8598cf5
+首次  limitations.jsonl    3dbdbdf05484b4d13a6da3d8b2b387addc2788d8133299605cd782114aa0416d
+第2次重跑: 输出全一致=True  rc=0
+第3次重跑: 输出全一致=True  rc=0
+PCAP 重生成 sha256 一致=True  ee5cfa560c72cb28b39ba8ee... / ee5cfa560c72cb28b39ba8ee...
+
+=== 判定汇总 ===
+C1_chain: {'ok': 4, 'pass': True, 'total': 4}
+C2_limitation: {'ok': 4, 'pass': True, 'total': 4}
+C3_truth: {'pass': True, 'rate': 1.0, 'supported': 4, 'threshold': 0.8, 'total': 4}
+C4_boundary: {'level_separated': True, 'pass': True, 'tls_has_encrypted_content_limitation': True, 'tls_no_body_in_obs': True}

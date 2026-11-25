@@ -1,0 +1,33 @@
+{
+  "C1_chain": {
+    "ok": 4,
+    "pass": true,
+    "total": 4
+  },
+  "C2_limitation": {
+    "ok": 4,
+    "pass": true,
+    "total": 4
+  },
+  "C3_truth": {
+    "pass": true,
+    "rate": 1.0,
+    "supported": 4,
+    "threshold": 0.8,
+    "total": 4
+  },
+  "C4_boundary": {
+    "level_separated": true,
+    "pass": true,
+    "tls_has_encrypted_content_limitation": true,
+    "tls_no_body_in_obs": true
+  },
+  "counts": {
+    "events": 4,
+    "inferences": 4,
+    "limitations": 6,
+    "marks": 4,
+    "observations": 9
+  },
+  "pcap_sha256": "ee5cfa560c72cb28b39ba8ee2b6a09421a986dadde895adb6c6fefdd4f41f1ce"
+}

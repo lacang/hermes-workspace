@@ -553,3 +553,35 @@ T3DIAG ap=1 sta=1 nat=0 wifi=3 naptRet=0 naptErr=0xffffffff wait=2100ms staIp=19
 **设备最终状态（已验证，停在稳定基线）**：刷回正式包 1.1.2v（md5 49dd3095...），服务器日志 `boot fw=1.1.2v heap=193108` → `beat=200 heap=101032` → `tick page=0 heap=102652 logq=78` 正常；devices.json up=3、heap≈103772、fw=1.1.2v。未停在诊断包。
 
 **本轮未做**：未实施 T4/T5/T7–T10 修复（串行约束）；`/diag` 端点未直读到数据（Mac 未扫到热点，独立 POST 已足够判定，未深挖）；未改主工程源码、未改正式包、未改生产配置、无采购付费。备份 `Cardputer-ADV-刷机台账.md.bak.before-t3diag-20261125_163338`。
+
+## 真机 bug 一次性全修 → 正式包 v1.1.3（2026-11-25 17:17–17:40，cron）
+
+**触发**：用户"第一次报的一批 bug 一个都没修好，全都在，别挤牙膏"。要求先列全清单、逐条对源码判断真没修/修了没生效、定位行号直接改、全量编译整包上传更新下载页台账。
+
+**总病根（关键）**：用户截图是"输入法设置页（候选词数量5/全键盘拼音/回车选字）"——**本工程根本没有这个页面**。用户真机刷的固件与当前源码严重脱节。下载页原指向 `adv_v112u_full.bin`，而宿主机 `/srv/www/fw/files/` 里根本没有这个文件（实测 URL 404）；files 目录里最新只有 1.1.2t。即：源码里的修复从未进到用户能刷到的包，这才是"全都没修"的根因——不是没修，是**修了没生效（刷不到）**。
+
+**问题清单 × 源码核对 × 处置**：
+| # | 用户反馈 | 源码现状 | 判定 | 处置 |
+|---|---------|---------|------|------|
+| 1 | 中文输入法候选字重叠、按一下弹三张卡 | 候选网格 COLS=8×CELL_W=26=208<240 不重叠；kbd.cpp:127-141 isBound 已排除 R/方向键/ESC 叠发 K_ANY | 修了没生效（刷不到包）+ 截图非本工程页面 | 随整包重编带上；本轮不动布局源码 |
+| 2 | 红外码库页进不去、点不动、发不出码 | main.cpp:369 `i==7 → irEnter()` 在；irEnter 1035 完整、topSelectKey 1093 两级选择、IR_TX_PIN=44 | 修了没生效 | 随整包重编带上 |
+| 3 | 蓝牙（第一次报的全部） | app_btdev.cpp:34 固定 s_list[BT_MAX]、166 setAdvertisedDeviceCallbacks 原始载荷绕开崩溃，均已改 | 修了没生效 | 随整包重编带上 |
+| 4 | 探测页对准人流几十秒没反应 | **probeEnter 138-156 开了 promiscuous 却从不设信道**；对比抓包页有 esp_wifi_set_channel | **真没修** | 本轮改 app_probe.cpp：加 s_ch/s_hopAt/probeSetChannel，probeEnter 先锁信道再开监听，probeTick 轮询 1/6/11（每信道1.2s），draw 底部显示当前信道 |
+| 5 | 抓包 2000 多包没一个有效 | app_sniff.h:121 已是大端 `p[off+5]<<8\|p[off+6]` | 修了没生效 | 随整包重编带上 |
+
+**本轮实际代码改动**（主工程 /opt/data/firmware/adv_ui/src/，改前备份 `/opt/data/cache/scratch/before_realbug_fix_*/`）：
+- `app_probe.cpp`：+s_ch/s_hopAt/probeSetChannel（38-52）；probeEnter 加 `probeSetChannel(s_ch)`（158）；probeTick 改 1/6/11 轮询（183-195）；draw 底部加信道显示（238-239）。
+- 版本号 1.1.2v → **1.1.3**：main.cpp 542/570、netup.cpp 55/171、pages.cpp 139、app_deauth.cpp 342、app_portal.cpp 1（让用户刷完看版本号确认生效）。
+- 键盘双发/EAPOL/BLE/门户路由为源码已修项，本轮未重复改动，随整包重编带入。
+
+**编译**：`platformio run -e cardputer_adv` → SUCCESS（21.55s，RAM 37.5%，Flash 63.3%）。
+**整包**：esptool merge_bin 4 层（bootloader@0x0 + partitions@0x8000 + boot_app0@0xe000 + firmware@0x10000）→ `adv_v113_full.bin`，2,223,024 字节，md5 `fe288b0cb969d5a9280b56d6b97deff2`（本地与宿主机一致）。
+**上传**：已传 `/srv/www/fw/files/adv_v113_full.bin`（644）；URL `http://120.53.91.20/fw/files/adv_v113_full.bin` 实测 200。
+**下载页**：`/srv/www/fw/index.html` 三处更新（标题/命令URL/md5字节），备份 `index.html.bak_v112u`。原指向的 `/fw/adv_v112u_full.bin` 实测 404（文件不存在），本轮一并修正为可达路径。
+**回滚点**：源码备份 `/opt/data/cache/scratch/before_realbug_fix_*/` + 台账 `.bak.before-v113-*` + 下载页 `index.html.bak_v112u`；上一正式包基线 1.1.2v（md5 49dd3095...）。
+
+**待用户刷机验证（容器无串口，未真机验证，禁止声称已验证）**：
+1. 刷后设置页版本号应显示 v1.1.3（这是确认刷到新包的唯一标志，旧包显示 1.1.2v/或用户截图那样没有此页）。
+2. 探测页应对着人流几十秒陆续出现设备；底部显示"信道1/6/11"在跳。
+3. 输入法候选字不重叠、按一下只弹一个卡；红外码库可进可发；蓝牙扫描正常；抓包能解析出有效 EAPOL。
+4. 若用户截图那个"输入法设置页"仍出现，说明刷的不是本工程包，需确认刷机来源。

@@ -1,0 +1,251 @@
+{
+  "generated_at": "2026-11-25T16:55:53+08:00",
+  "counts": {
+    "cron_tasks": 23,
+    "approvables": 7
+  },
+  "approvables": [
+    {
+      "id": "task-c5ca4a2a",
+      "title": "依赖：用户批准（P3）。",
+      "status": "待批准",
+      "source": "TASKS.md · A · 升级前置检查（目标 v0.23.4）— 状态：已验证待批",
+      "detail": "",
+      "approvable": true
+    },
+    {
+      "id": "ledger-6572c51f",
+      "title": "PROJ-2026-002 钦天监（PWA）",
+      "status": "需用户拍板",
+      "source": "B-项目总台账.md",
+      "detail": "待用户选 A 改码发 v129 / B 只改文档说明现状（BACKLOG D-1）",
+      "approvable": true
+    },
+    {
+      "id": "ledger-08608b6d",
+      "title": "PROJ-2026-003 观心思想体系",
+      "status": "需用户拍板",
+      "source": "B-项目总台账.md",
+      "detail": "待用户确认合并",
+      "approvable": true
+    },
+    {
+      "id": "ledger-9fc52ee0",
+      "title": "PROJ-2026-004 创作者情报工作站",
+      "status": "需用户拍板",
+      "source": "B-项目总台账.md",
+      "detail": "待用户给 docker 通道或自行改",
+      "approvable": true
+    },
+    {
+      "id": "ledger-fe5f839b",
+      "title": "PROJ-2026-005 个人 IP 与一人公司",
+      "status": "需用户拍板",
+      "source": "B-项目总台账.md",
+      "detail": "",
+      "approvable": true
+    },
+    {
+      "id": "ledger-80e3c2ad",
+      "title": "ADV 固件 v1.1.2v",
+      "status": "需用户拍板",
+      "source": "B-项目总台账.md",
+      "detail": "卡点收窄到「NAT/转发层未生效」；未坐实是 STA 未连还是 naptSet 失败（门户运行期日志不上传，坐实需改诊断包加上报，属授权外）",
+      "approvable": true
+    },
+    {
+      "id": "ledger-44628937",
+      "title": "设备采购（硬件线）",
+      "status": "需用户拍板",
+      "source": "B-项目总台账.md",
+      "detail": "",
+      "approvable": true
+    }
+  ],
+  "cron_tasks": [
+    {
+      "id": "cron-2265a314",
+      "title": "每日备份工作台",
+      "status": "ok",
+      "source": "jobs.json",
+      "detail": "",
+      "approvable": false
+    },
+    {
+      "id": "cron-2043a938",
+      "title": "工作台死链检查（每周一）",
+      "status": "error",
+      "source": "jobs.json",
+      "detail": "Script exited with code 1 stdout: 死链 3 条（共检查 123 条）：   BACKLOG.md → ../04_Decisions/ADR-007-北京工作机-香港…",
+      "approvable": false
+    },
+    {
+      "id": "cron-a63a051f",
+      "title": "情报工作站数据库异地备份（每日）",
+      "status": "ok",
+      "source": "jobs.json",
+      "detail": "",
+      "approvable": false
+    },
+    {
+      "id": "cron-b7dee5d7",
+      "title": "三个 PWA 冒烟测试（每日）",
+      "status": "ok",
+      "source": "jobs.json",
+      "detail": "",
+      "approvable": false
+    },
+    {
+      "id": "cron-7a4723c1",
+      "title": "mihomo 看门狗（每 10 分钟）",
+      "status": "ok",
+      "source": "jobs.json",
+      "detail": "",
+      "approvable": false
+    },
+    {
+      "id": "cron-577b1c32",
+      "title": "mihomo 订阅刷新（每日）",
+      "status": "ok",
+      "source": "jobs.json",
+      "detail": "",
+      "approvable": false
+    },
+    {
+      "id": "cron-5dfa690b",
+      "title": "工作台手机页同步（每 15 分钟）",
+      "status": "ok",
+      "source": "jobs.json",
+      "detail": "",
+      "approvable": false
+    },
+    {
+      "id": "cron-994a7017",
+      "title": "复刻产线夜间跑批（5 账号）",
+      "status": "ok",
+      "source": "jobs.json",
+      "detail": "",
+      "approvable": false
+    },
+    {
+      "id": "cron-30ec90af",
+      "title": "夜间告警早间汇总",
+      "status": "ok",
+      "source": "jobs.json",
+      "detail": "",
+      "approvable": false
+    },
+    {
+      "id": "cron-94c1c836",
+      "title": "清道夫（每30分钟）",
+      "status": "ok",
+      "source": "jobs.json",
+      "detail": "",
+      "approvable": false
+    },
+    {
+      "id": "cron-4e678ebc",
+      "title": "任务文档漂移检查（每日 07:50）",
+      "status": "error",
+      "source": "jobs.json",
+      "detail": "Script exited with code 1 stdout: 定时任务文档漂移 14 处（实际启用 20 个，文档 18 行）：  - 缺行：`c425a3ec9edb` 架构同步巡检（0 9 …",
+      "approvable": false
+    },
+    {
+      "id": "cron-b88eadbb",
+      "title": "每日自检日报",
+      "status": "ok",
+      "source": "jobs.json",
+      "detail": "",
+      "approvable": false
+    },
+    {
+      "id": "cron-4322a1f4",
+      "title": "工作台索引同步",
+      "status": "ok",
+      "source": "jobs.json",
+      "detail": "",
+      "approvable": false
+    },
+    {
+      "id": "cron-e1efcb7e",
+      "title": "api_relay 看门狗",
+      "status": "ok",
+      "source": "jobs.json",
+      "detail": "",
+      "approvable": false
+    },
+    {
+      "id": "cron-c1c40c68",
+      "title": "工作台每日网盘备份",
+      "status": "ok",
+      "source": "jobs.json",
+      "detail": "",
+      "approvable": false
+    },
+    {
+      "id": "cron-11e3c1fd",
+      "title": "服务器总册每日刷新",
+      "status": "ok",
+      "source": "jobs.json",
+      "detail": "",
+      "approvable": false
+    },
+    {
+      "id": "cron-6a938add",
+      "title": "全服务器备份（每周日）",
+      "status": "ok",
+      "source": "jobs.json",
+      "detail": "",
+      "approvable": false
+    },
+    {
+      "id": "cron-24898501",
+      "title": "游泳课程定稿：注释校订 + 教材/上课卡",
+      "status": "停用",
+      "source": "jobs.json",
+      "detail": "",
+      "approvable": false
+    },
+    {
+      "id": "cron-14bf5534",
+      "title": "语音通路看护",
+      "status": "ok",
+      "source": "jobs.json",
+      "detail": "",
+      "approvable": false
+    },
+    {
+      "id": "cron-c5e454bd",
+      "title": "架构同步巡检",
+      "status": "delivery_failed",
+      "source": "jobs.json",
+      "detail": "",
+      "approvable": false
+    },
+    {
+      "id": "cron-21ed833a",
+      "title": "S3固件从零建",
+      "status": "停用",
+      "source": "jobs.json",
+      "detail": "",
+      "approvable": false
+    },
+    {
+      "id": "cron-6ff9b03d",
+      "title": "主动追问台账-到点追问未决事项",
+      "status": "ok",
+      "source": "jobs.json",
+      "detail": "",
+      "approvable": false
+    },
+    {
+      "id": "cron-ab70b078",
+      "title": "审批交互-调研原生能力并做可点选原型",
+      "status": "启用/无近期状态",
+      "source": "jobs.json",
+      "detail": "",
+      "approvable": false
+    }
+  ]
+}

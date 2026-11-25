@@ -1,0 +1,20 @@
+{
+  "decisions": [
+    {
+      "id": "ledger-6572c51f",
+      "title": "PROJ-2026-002 钦天监（PWA）",
+      "source": "B-项目总台账.md",
+      "decision": "approve",
+      "note": "原型链路实测批准",
+      "timestamp": "2026-11-25T16:56:39+08:00"
+    },
+    {
+      "id": "ledger-08608b6d",
+      "title": "PROJ-2026-003 观心思想体系",
+      "source": "B-项目总台账.md",
+      "decision": "reject",
+      "note": "原型链路实测拒绝",
+      "timestamp": "2026-11-25T16:56:39+08:00"
+    }
+  ]
+}

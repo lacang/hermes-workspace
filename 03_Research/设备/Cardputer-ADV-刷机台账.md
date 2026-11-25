@@ -585,3 +585,20 @@ T3DIAG ap=1 sta=1 nat=0 wifi=3 naptRet=0 naptErr=0xffffffff wait=2100ms staIp=19
 2. 探测页应对着人流几十秒陆续出现设备；底部显示"信道1/6/11"在跳。
 3. 输入法候选字不重叠、按一下只弹一个卡；红外码库可进可发；蓝牙扫描正常；抓包能解析出有效 EAPOL。
 4. 若用户截图那个"输入法设置页"仍出现，说明刷的不是本工程包，需确认刷机来源。
+
+## 2026-11-25 18:5x 自检接管 + 抓包核查 + 刷回正式包
+
+- 旧自检 job 13062181d2e7：卡住约 40 分钟无 output，已通过 cron API 取消（status=cancelled, finished 18:46:25），串口无争用。
+- 板上固件：接管前已是干净 1.1.3（boot fw=1.1.3，无 AUTOTEST/BEGIN/ALL DONE 等诊断标记）。生产包 local/host/Mac 三处 md5 一致 fe288b0cb969d5a9280b56d6b97deff2，0x0 与 0x10000 均 0xE9，无 AUTOTEST 状态机签名。
+- 抓包「写空文件」核查结论：当前 v1.1.3 源码已含全部修复（app_sniff.cpp:121 大端 `ki=(p[off+5]<<8)|p[off+6]`；storage.cpp 4MHz SD + LittleFS 对称回退 + mapPath 剥 /sd /fs + storeMkdir）。host 单测 sniff_hs_test 全例通过。真机 hr 证据 /srv/cap/hs000-5.pcap：56854 字节、magic d4c3b2a1、v2.4、linktype 105、321 条记录、对齐到 EOF。ZMONRES/WSRESULT: m1=38 m3=12 pcapframes=144 capcode=200 —— 抓→存→传链路真机可用。日志里 `size=0 valid=0 total=1782` 出现在无握手段（只有 beacon/probe），非写盘 bug。故未改源码、无需重编。
+- 刷回：esptool 写 fe288b0c… 整包到 0x0，`Hash of data verified.`；复位后新 boot fw=1.1.3（日志 14477/14480 行），尾部 30 行诊断标记数=0。板上无诊断包残留。
+- 五项结论证据路径：/srv/beat/logs/{ZMONRES.log,WSRESULT.log,T3DIAG.log}，主日志 /srv/beat/logs/00:00:00:00:00:00.log；本地副本 /opt/data/cache/scratch/{ZMONRES,WSRESULT,T3DIAG}.log 与 hs000-5.pcap。
+- 红外、输入法：AUTO RESULT 仅有 DEAUTH/SNIFF/PROBE/MOTION/SOUND/BLEADV 六类，红外只作菜单标签、输入法零日志，本次无真机动作证据，标「待验」，不虚报通过。
+- 边界：未改生产服务配置、未断电、未做不可逆删除、未动私密文件。
+
+## 2026-11-25 刷 Bruce 官方 1.17（两块板）
+
+- **Cardputer ADV**（MAC b8:1f:3f:70:c4:68）：刷 `Bruce-m5stack-cardputer.bin`，4,564,256 字节，MD5 d5eb9d28…，写入 Hash of data verified、回读逐字节一致，重启稳定在线。
+- **M5StickS3**（MAC 1c:e4:cb:65:e0:98）：刷 `Bruce-m5stack-sticks3.bin`，4,801,984 字节，MD5 89c24685…，写入 Hash verified、回读逐字节一致。
+- 固件源：BruceDevices/firmware release 1.17，经 ghfast.top 镜像下载（GitHub 直连限速）；包存 Mac `~/bruce_*.bin`。
+- 边界：Bruce 运行时不吐串口日志，写入/回读可证，屏幕显示需真机目视；未验证功能层。

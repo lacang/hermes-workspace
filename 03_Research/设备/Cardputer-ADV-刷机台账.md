@@ -523,3 +523,33 @@ SELFTEST_RESULT DEAUTH ok=1                  ← 通过
 **T3 结论**：严格按 spec「能拿到网关、能上网」两项仍 **未完全通过**（网关通过、上网失败），但卡点从上一轮「上行转发不明」推进到本轮「NAT 层未生效、已排除上游/DNS/防火墙」。按串行约束 **不冻结基线、不跨步 T4/T5/T7–T10、不刷 xiaozhi/钦天监**。T1/T2 沿用前轮通过结论。
 
 **本轮未做**：未改源码、未编新 bin、未做破坏性操作；未新增预算/付费/重启服务器/改生产配置（无需请示项）。备份 `Cardputer-ADV-刷机台账.md.bak.before-t3layer-20261125_103305`。
+
+## T3 根因坐实（2026-11-25 16:29–16:45，cron 自主推进）
+
+**授权与边界**：用户批评"我不推你不动"，本轮授权设备自测——改诊断包、加运行期上报、刷自测 ADV、坐实后刷回正式包；不碰生产/他人网络/付费，有刷回 1.1.2v 的回退流程。按串行约束不跨步 T4/T5/T7–T10、不冻结基线、不刷 xiaozhi/钦天监。
+
+**通道自救（关键前置）**：开始时 `ssh mac` 四次全 `Connection timed out during banner exchange`，服务器 2222 有 LISTEN 但到 Mac 的连接 7 条 CLOSE-WAIT——半死隧道（Mac 侧 ssh 僵死、转发端还在）。服务器侧 kill 僵死 tunnel 会话（pid 2968157/2968228）触发 Mac 侧 caffeinate+while 自愈重连（新会话 3151182，25s 内），串口 `/dev/cu.usbmodem14201` 恢复，chip_id 读到 MAC b8:1f:3f:70:c4:68。设备全程在线：devices.json fw=1.1.2v、heap 99680、日志实时。
+
+**诊断包 1.1.2z 最小改动**：隔离副本 `/opt/data/cache/scratch/t3diag_20261125_163338`（主工程未动，留 `app_portal.cpp.orig`），只改 `src/app_portal.cpp` 六处 + src 版本号 7 处：
+- 加 `g_naptRet`（-1 未调用/0 失败/1 成功）、`g_naptErr`、`g_wifiStatus`、`g_staWaitMs`、`g_staIp` 五个诊断量；
+- `naptSet()` 记录 esp_err_t；`ifap==NULL` 分支记 `g_naptErr=0xffffffff`（专属标记）；
+- 加 AP 侧 `web.on("/diag", portalDiag)` 端点直读状态（不依赖 STA、不受 logbuf 门控，覆盖强制门户重定向）；
+- `portalStart()` 记录 STA 原始状态；STA 已连时 `netupLogPost("T3DIAG")` 独立落盘 `/srv/beat/logs/T3DIAG.log` 双保险。
+
+编译：`PLATFORMIO_BUILD_FLAGS="-DPORTAL_AUTORUN=1" PLATFORMIO_CORE_DIR=/opt/data/home/.platformio platformio run -e cardputer_adv` → SUCCESS 202s，flash 63.4%；merge_bin 整包 md5 `2b8693c1bdef30eab76969427ce430ca`（Mac 侧 md5 一致）。
+
+**运行（16:38:48–16:41:00，原始输出见 `T3根因诊断运行证据-20261125.txt`）**：刷诊断包 Hash verified（RC=0）；25s 后 Mac `networksetup -setairportnetwork en0 ADV_PORTAL_TEST` 报 `Could not find network`，三次 curl /diag 全空、root_http=000——AP 侧直读通道没打通（诊断包内 ap=1 说明 AP 已起，但 Mac 未扫到热点，原因未查清，不影响根因判定）；切回家 WiFi 后 ping 网关 2/2 通；刷回正式包 Hash verified（RC=0）。
+
+**根因证据（服务端独立落盘，不受日志门控）**：
+```
+T3DIAG ap=1 sta=1 nat=0 wifi=3 naptRet=0 naptErr=0xffffffff wait=2100ms staIp=192.168.31.213 fw=1.1.2z
+```
+- `sta=1`、`wifi=3`(WL_CONNECTED)、`staIp=192.168.31.213`、`wait=2100ms` → **STA 连上了**（2.1 秒拿到 IP），排除"STA 未连"假设；
+- `nat=0`、`naptRet=0`、`naptErr=0xffffffff` → **naptSet(true) 失败**，0xffffffff 是 `esp_netif_get_handle_from_ifkey("WIFI_AP_DEF")==NULL` 专属标记 → AP netif 句柄取不到，`esp_netif_napt_enable()` 根本没被调用；
+- 与上一轮 L3 `No route to host`、L4/L6 `Network is unreachable` 完全吻合：客户端有网关有 DNS，但 NAPT 从未启用，转发链路不成立。
+
+**结论：T3 卡点根因坐实 = naptSet(true) 失败（AP netif 句柄为 NULL），不是 STA 没连。** 框架里 "WIFI_AP_DEF" ifkey 字符串确实存在（framework-arduinoespressif32/libraries/AsyncUDP/src/AsyncUDP.cpp:56 兼容表），但本工程 WIFI_AP_STA 模式下取不到 handle——T4 修复方向：确认 softAP() 后 netif 注册状态，或改用能拿到 AP netif 的方式再调 napt_enable（本轮按串行约束不实施）。
+
+**设备最终状态（已验证，停在稳定基线）**：刷回正式包 1.1.2v（md5 49dd3095...），服务器日志 `boot fw=1.1.2v heap=193108` → `beat=200 heap=101032` → `tick page=0 heap=102652 logq=78` 正常；devices.json up=3、heap≈103772、fw=1.1.2v。未停在诊断包。
+
+**本轮未做**：未实施 T4/T5/T7–T10 修复（串行约束）；`/diag` 端点未直读到数据（Mac 未扫到热点，独立 POST 已足够判定，未深挖）；未改主工程源码、未改正式包、未改生产配置、无采购付费。备份 `Cardputer-ADV-刷机台账.md.bak.before-t3diag-20261125_163338`。

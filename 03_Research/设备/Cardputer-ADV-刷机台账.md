@@ -499,3 +499,27 @@ SELFTEST_RESULT DEAUTH ok=1                  ← 通过
 - **证据纪律**：本轮「已备好」=xiaozhi 包下载校验 + xiaozhi/Bruce/Marauder/sparks 版本核对 + FW 修复验收；「已实测可用」=仅 FW 页 URL 与 md5（HTTP 实测）。**没有任何新固件经真机验证**，不把准备当通过
 
 **边界**：只搬社区现成包、未自写/未重编固件；未针对真人设备或他人网络；全程简体中文，不写稿子/文案/看板，未向用户提问（卡点列在第五节供拍板）。
+
+## 2026-11-25 10:26–10:33 自动化验收运行记录（T3 分层测试收口）
+
+**背景**：用户「继续。我没时间验收，自动化」。目标设备可达即自动跑完，设备物理不可达才回报一个具体动作。本轮设备全程可达，未向用户提问。
+
+**通道核实（先核实未照抄）**：首轮 `ls /dev/cu.usbmodem*` 报 NO_SERIAL 是 zsh glob 无匹配导致整条 `ls` 不执行，非真实掉线——改用 `find` 重查得 `/dev/cu.usbmodem14201`（system_profiler 显示 USB JTAG/serial debug unit）；Mac ping 192.168.31.213 三发三中（RTT 33–323ms）；esptool chip_id 读到 MAC b8:1f:3f:70:c4:68、stub 正常；服务器侧隧道被 DNS 劫持卡断后由 Mac 侧自愈循环（caffeinate+while，pid 64328）约 15s 恢复。家 WiFi=`Xiaomi_AEA1_5G`（Mac 连 5G），设备固件写死连 `Xiaomi_AEA1`（2.4G，信道4，扫描 -41dBm 存在；ESP32 只支持 2.4G，两者同路由桥接不冲突）。
+
+**方法**：Mac 本地自执行脚本（`T3分层测试脚本-20261125.sh`，全程不依赖 ssh 隧道存活，避免历史上「Mac 切热点失联」事故）——刷诊断包 1.1.2y → 连 ADV_PORTAL_TEST → 分层测 → 切回家 WiFi → 刷回正式包 1.1.2v。原始输出 283 行见 `T3分层测试证据-20261125.txt`。
+
+**T3 分层结果（连热点拿 192.168.4.2，默认路由 default 192.168.4.1 UGScIg en0）**：
+- 【通过】L2 网关下发：ping 192.168.4.1 三发三中 0% 丢包（RTT 12–189ms）。
+- 【通过】DNS 劫持：nslookup example.com 经 192.168.4.1 返回 192.168.4.1（门户强制弹窗正常）。
+- 【未通过】L3 上游 NAPT：ping 192.168.31.1 = `No route to host`，3 发 0 中 100% 丢包。
+- 【未通过】L4 TCP 公网 IP（绕开 DNS）：nc 120.53.91.20:80 / :443 均 `Network is unreachable`。
+- 【未通过】L5a DNS 经 NAT：nslookup example.com 223.5.5.5 超时无服务器。
+- 【未通过】L6 HTTPS（curl --resolve 绕 DNS 直连公网 IP）：http=000、connect=0s。
+
+**根因定位（区分四类）**：四类里 **排除「上游限制」**（设备自身正式包心跳 beat=200 持续上公网，STA→上游链路通）、**排除「DNS」**（L4/L6 绕开 DNS 用公网 IP 仍不通，L5b 劫持本身正常）、**排除「防火墙」**（不通发生在内网 192.168.31.1 与 ARP 层 `No route to host`，非公网端口拦截）；**锁定「NAT/转发层未生效」**——客户端拿到网关和劫持 DNS，但 AP→STA 转发链路不成立。源码口径 `g_natOk = g_staOk && naptSet(true)`（app_portal.cpp:253）：STA 未连上时 NAPT 不开。门户运行期日志不上传（让出射频、攒环形缓冲，已知限制），本轮无 g_staOk/g_natOk 直接服务端证据，不臆断究竟是 STA 未连还是 naptSet 失败——要坐实需改诊断包加运行期上报再刷，属授权外（本次不刷 xiaozhi、不重编固件），保留为待现场。
+
+**设备最终状态（已验证）**：刷回正式包 1.1.2v（`adv_v112v_t3_gw_full.bin` md5 49dd3095...，write_flash Hash verified），服务器日志确认 `boot fw=1.1.2v heap=192680` → `beat=200` → `tick page=0` 正常，未停在诊断包；Mac 已切回 Xiaomi_AEA1_5G、ping 网关 2/2 通，隧道自愈恢复。
+
+**T3 结论**：严格按 spec「能拿到网关、能上网」两项仍 **未完全通过**（网关通过、上网失败），但卡点从上一轮「上行转发不明」推进到本轮「NAT 层未生效、已排除上游/DNS/防火墙」。按串行约束 **不冻结基线、不跨步 T4/T5/T7–T10、不刷 xiaozhi/钦天监**。T1/T2 沿用前轮通过结论。
+
+**本轮未做**：未改源码、未编新 bin、未做破坏性操作；未新增预算/付费/重启服务器/改生产配置（无需请示项）。备份 `Cardputer-ADV-刷机台账.md.bak.before-t3layer-20261125_103305`。

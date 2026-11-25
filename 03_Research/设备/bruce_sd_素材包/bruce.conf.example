@@ -1,0 +1,10 @@
+{
+  "_说明": "这是模板，不是设备当前配置。确认要覆盖设备设置时再改名为 bruce.conf 拷入根目录；拷贝前先从设备备份原文件。",
+  "dimmerSet": 10,
+  "bright": 80,
+  "soundEnabled": 1,
+  "soundVolume": 50,
+  "clock24hr": true,
+  "tmz": 8,
+  "automaticTimeUpdateViaNTP": true
+}

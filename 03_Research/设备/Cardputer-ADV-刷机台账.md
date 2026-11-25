@@ -609,3 +609,11 @@ T3DIAG ap=1 sta=1 nat=0 wifi=3 naptRet=0 naptErr=0xffffffff wait=2100ms staIp=19
 - SHA256 两端校验一致：`6eea3be2518fcaea17900695961ce90d4d549cb914f5321cdafd9986255037b1`（与仓库发布页一致）。
 - 写入 Hash of data verified，回读逐字节一致。汉化内容：翻译表 413 条、内嵌 GB2312 12/16px 字库、主菜单/设置/WiFi/BLE/RFID/红外/文件等汉化。
 - 包存 Mac `~/bruce_zh.bin`；经 ghfast.top 镜像下载（GitHub 直连限速）。
+
+## 2026-11-25 S3 重刷中文包
+
+- **M5StickS3**（MAC 1c:e4:cb:65:e0:98）：刷 `Bruce-CN-m5stack-sticks3.bin`（CNDDVP/Bruce-CN v1.16.1-cn，第三方汉化，基于官方 1.16.1），4,384,720 字节。
+- 汉化覆盖 1205 处/117 个源文件，文泉驿 14pt GB2312 字库；发布页称真机 35 项自测通过。
+- 芯片 flash 实测 8MB（Device 4017）；按发布页要求 erase_flash 后带 `--flash_mode dio --flash_size 8MB --flash_freq 80m` 写入。
+- 写入 Hash of data verified，回读逐字节一致。SHA256 8a689ae19523638d8a6bea1915f369ba233b3d65029cb757c0d877fdcd6b3708（仓库未提供官方校验值，仅大小吻合）。
+- 包存 Mac `~/bruce_s3_zh.bin`；经 ghfast.top 镜像下载。

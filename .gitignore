@@ -88,3 +88,6 @@ desktop.ini
 # 私人形象素材（不进公开仓库）
 02_Knowledge/Personal/assets/
 .basic-memory/
+
+# 整理时从活跃区收拢的备份残片：只留本地磁盘与 tar 备份，不进 git
+99_Archive/*/_bak残片/*.bak*

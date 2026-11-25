@@ -617,3 +617,10 @@ T3DIAG ap=1 sta=1 nat=0 wifi=3 naptRet=0 naptErr=0xffffffff wait=2100ms staIp=19
 - 芯片 flash 实测 8MB（Device 4017）；按发布页要求 erase_flash 后带 `--flash_mode dio --flash_size 8MB --flash_freq 80m` 写入。
 - 写入 Hash of data verified，回读逐字节一致。SHA256 8a689ae19523638d8a6bea1915f369ba233b3d65029cb757c0d877fdcd6b3708（仓库未提供官方校验值，仅大小吻合）。
 - 包存 Mac `~/bruce_s3_zh.bin`；经 ghfast.top 镜像下载。
+
+## 2026-11-26 重刷ADV中文包（用户删卡配置后）
+- 原因：用户担心改坏SD卡配置，删除卡内 brucePins.conf，要求重刷。
+- 芯片：ESP32-S3 MAC b8:1f:3f:70:c4:68（ADV），串口 /dev/cu.usbmodem14201。
+- 包：Bruce-m5stack-cardputer-1.17-zh.bin，5,007,376 字节，MD5 63d3df45ec95ba41b8a985c3e4d17de9。
+- 结果：write_flash Hash of data verified；回读前64字节与本地包一致（6866986d4d3d1ca269d488fa65dec91c）。
+- 串口读日志：读到0字节，Bruce正常运行默认不吐串口日志，属预期，非故障。

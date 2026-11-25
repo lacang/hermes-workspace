@@ -602,3 +602,10 @@ T3DIAG ap=1 sta=1 nat=0 wifi=3 naptRet=0 naptErr=0xffffffff wait=2100ms staIp=19
 - **M5StickS3**（MAC 1c:e4:cb:65:e0:98）：刷 `Bruce-m5stack-sticks3.bin`，4,801,984 字节，MD5 89c24685…，写入 Hash verified、回读逐字节一致。
 - 固件源：BruceDevices/firmware release 1.17，经 ghfast.top 镜像下载（GitHub 直连限速）；包存 Mac `~/bruce_*.bin`。
 - 边界：Bruce 运行时不吐串口日志，写入/回读可证，屏幕显示需真机目视；未验证功能层。
+
+## 2026-11-25 ADV 重刷中文版
+
+- **Cardputer ADV**（MAC b8:1f:3f:70:c4:68）：刷 `Bruce-m5stack-cardputer-1.17-zh.bin`（sunshinexk 第三方汉化，基于官方 1.17），5,007,376 字节。
+- SHA256 两端校验一致：`6eea3be2518fcaea17900695961ce90d4d549cb914f5321cdafd9986255037b1`（与仓库发布页一致）。
+- 写入 Hash of data verified，回读逐字节一致。汉化内容：翻译表 413 条、内嵌 GB2312 12/16px 字库、主菜单/设置/WiFi/BLE/RFID/红外/文件等汉化。
+- 包存 Mac `~/bruce_zh.bin`；经 ghfast.top 镜像下载（GitHub 直连限速）。

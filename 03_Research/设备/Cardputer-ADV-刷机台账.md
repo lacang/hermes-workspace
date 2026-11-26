@@ -642,3 +642,13 @@ T3DIAG ap=1 sta=1 nat=0 wifi=3 naptRet=0 naptErr=0xffffffff wait=2100ms staIp=19
   - 双 0xE9 头、分区表正常，pio run SUCCESS
 - 写入：Hash of data verified，27.4 秒；回读前 64 字节 e903023f… 一致 MATCH True
 - 真机验证：已刷入并回读通过，补上原报告"未做真机验证"缺口；屏幕排版/溢出仍需下次拍照确认
+
+## 2026-11-26 11:53 刷回深度汉化补全版（job d117c892b2af，完整实测）
+- 原因：中间曾被刷入带 VERIFY-WEBUI 强制自启的错误私改包，按要求刷回干净的深度汉化补全版。
+- 包：`Bruce-汉化补全-v1.17-zh-full.bin`，5,014,576 字节，MD5 `810cbaeb40fe94eb86301ba9189f95da`，SHA256 `708159b3d8546a80888c37fc02c4ca5935bcc463b55a19bb5e7277455a09c850`（本地实测三项全中）。错误包 `/opt/data/cache/scratch/bruce_src/zhm/Bruce-Cardputer-zh-main/Bruce-m5stack-cardputer.bin` 实测 5,014,976 字节，未使用。
+- 设备：ADV，MAC b8:1f:3f:70:c4:68（chip_id 实测），串口 /dev/cu.usbmodem14201。scp 到 Mac ~/bruce_zh_full_restore.bin，两端 size/md5 一致。
+- 写入：`Wrote 5014576 bytes ... in 27.4 seconds` + `Hash of data verified.`（flash.log 205 行），rc=0，`--after hard_reset`。
+- 回读：前 64 字节回读 md5 `6866986d4d3d1ca269d488fa65dec91c` = 本地包前 64 字节，逐字节一致；全量回读两次因 USB-CDC 串口丢字节/超时失败（19% 处 Corrupt data、460800 超时），已 kill 残留 esptool PID 6238 释放串口——写入侧整包 Hash verified 已覆盖同等校验，不视为刷机失败。
+- 固件确认：包内中文菜单词（设置/文件/应用/蓝牙/红外等）命中，未检出 VERIFY-WEBUI 串；刷后 chip_id 正常读 MAC、芯片在线。未开串口读日志（避免 DTR/RTS 拉进 ROM 下载模式）；airport 扫 AP 本环境无输出，Bruce 干净版本不广播 AP，不作失败判据。
+- 真机报告：`/opt/data/cron/output/d117c892b2af/真机报告.md`。屏幕中文排版的目视确认需下次接采集卡看图，本次未做物理看屏。
+- 边界：未改源码、未重编、未碰错误包、未动其他 cron、未改生产配置。

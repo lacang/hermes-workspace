@@ -1,0 +1,30 @@
+{
+  "experiment_id": "NIPO-P1-EXP-001",
+  "device_alias": "TEST-TERM-01",
+  "marks": [
+    {
+      "ts": 1785000001.0,
+      "action": "dns_lookup",
+      "label": "TEST-TERM-01 查询 www.test-only.nipo.local 的 A 记录",
+      "device": "TEST-TERM-01"
+    },
+    {
+      "ts": 1785000002.0,
+      "action": "http_get",
+      "label": "TEST-TERM-01 访问 http://portal.test-only.nipo.local/health?probe=1",
+      "device": "TEST-TERM-01"
+    },
+    {
+      "ts": 1785000003.0,
+      "action": "tls_connect",
+      "label": "TEST-TERM-01 与 secure.test-only.nipo.local:443 建立加密连接",
+      "device": "TEST-TERM-01"
+    },
+    {
+      "ts": 1785000004.0,
+      "action": "file_upload",
+      "label": "TEST-TERM-01 向 10.99.0.82:8080 上传虚构文件 report.txt",
+      "device": "TEST-TERM-01"
+    }
+  ]
+}

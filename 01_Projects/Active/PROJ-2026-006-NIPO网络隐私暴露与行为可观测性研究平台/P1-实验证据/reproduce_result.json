@@ -1,0 +1,160 @@
+{
+  "pcap_sha256": "ee5cfa560c72cb28b39ba8ee2b6a09421a986dadde895adb6c6fefdd4f41f1ce",
+  "手工标记_条数": 4,
+  "脚本标记_条数": 4,
+  "标记规范化一致": true,
+  "标记原始文本字节一致": true,
+  "手工标记规范化sha256": "da434c3137b38bb4143976b8134b2fccd9bae50acb884b799479a91a7a97f8f1",
+  "脚本标记规范化sha256": "da434c3137b38bb4143976b8134b2fccd9bae50acb884b799479a91a7a97f8f1",
+  "逐条对比": [
+    {
+      "序号": 1,
+      "手工": {
+        "ts": 1785000001.0,
+        "action": "dns_lookup",
+        "label": "TEST-TERM-01 查询 www.test-only.nipo.local 的 A 记录",
+        "device": "TEST-TERM-01"
+      },
+      "脚本": {
+        "ts": 1785000001.0,
+        "action": "dns_lookup",
+        "label": "TEST-TERM-01 查询 www.test-only.nipo.local 的 A 记录",
+        "device": "TEST-TERM-01"
+      },
+      "差异": []
+    },
+    {
+      "序号": 2,
+      "手工": {
+        "ts": 1785000002.0,
+        "action": "http_get",
+        "label": "TEST-TERM-01 访问 http://portal.test-only.nipo.local/health?probe=1",
+        "device": "TEST-TERM-01"
+      },
+      "脚本": {
+        "ts": 1785000002.0,
+        "action": "http_get",
+        "label": "TEST-TERM-01 访问 http://portal.test-only.nipo.local/health?probe=1",
+        "device": "TEST-TERM-01"
+      },
+      "差异": []
+    },
+    {
+      "序号": 3,
+      "手工": {
+        "ts": 1785000003.0,
+        "action": "tls_connect",
+        "label": "TEST-TERM-01 与 secure.test-only.nipo.local:443 建立加密连接",
+        "device": "TEST-TERM-01"
+      },
+      "脚本": {
+        "ts": 1785000003.0,
+        "action": "tls_connect",
+        "label": "TEST-TERM-01 与 secure.test-only.nipo.local:443 建立加密连接",
+        "device": "TEST-TERM-01"
+      },
+      "差异": []
+    },
+    {
+      "序号": 4,
+      "手工": {
+        "ts": 1785000004.0,
+        "action": "file_upload",
+        "label": "TEST-TERM-01 向 10.99.0.82:8080 上传虚构文件 report.txt",
+        "device": "TEST-TERM-01"
+      },
+      "脚本": {
+        "ts": 1785000004.0,
+        "action": "file_upload",
+        "label": "TEST-TERM-01 向 10.99.0.82:8080 上传虚构文件 report.txt",
+        "device": "TEST-TERM-01"
+      },
+      "差异": []
+    }
+  ],
+  "下游流水线": {
+    "判决一致": true,
+    "四类JSONL哈希全一致": true,
+    "手工版判决": {
+      "C1_chain": {
+        "ok": 4,
+        "pass": true,
+        "total": 4
+      },
+      "C2_limitation": {
+        "ok": 4,
+        "pass": true,
+        "total": 4
+      },
+      "C3_truth": {
+        "pass": true,
+        "rate": 1.0,
+        "supported": 4,
+        "threshold": 0.8,
+        "total": 4
+      },
+      "C4_boundary": {
+        "level_separated": true,
+        "pass": true,
+        "tls_has_encrypted_content_limitation": true,
+        "tls_no_body_in_obs": true
+      },
+      "counts": {
+        "events": 4,
+        "inferences": 4,
+        "limitations": 6,
+        "marks": 4,
+        "observations": 9
+      },
+      "pcap_sha256": "ee5cfa560c72cb28b39ba8ee2b6a09421a986dadde895adb6c6fefdd4f41f1ce"
+    },
+    "脚本版判决": {
+      "C1_chain": {
+        "ok": 4,
+        "pass": true,
+        "total": 4
+      },
+      "C2_limitation": {
+        "ok": 4,
+        "pass": true,
+        "total": 4
+      },
+      "C3_truth": {
+        "pass": true,
+        "rate": 1.0,
+        "supported": 4,
+        "threshold": 0.8,
+        "total": 4
+      },
+      "C4_boundary": {
+        "level_separated": true,
+        "pass": true,
+        "tls_has_encrypted_content_limitation": true,
+        "tls_no_body_in_obs": true
+      },
+      "counts": {
+        "events": 4,
+        "inferences": 4,
+        "limitations": 6,
+        "marks": 4,
+        "observations": 9
+      },
+      "pcap_sha256": "ee5cfa560c72cb28b39ba8ee2b6a09421a986dadde895adb6c6fefdd4f41f1ce"
+    },
+    "JSONL哈希": {
+      "手工": {
+        "observations.jsonl": "c4e7ab6c867ad02f32cda3327f143d74c2f900de82a1cb8d2d13d469449c3fba",
+        "events.jsonl": "a141c8288118ed3ace8c042ca10b3a11d5ae3e763f9eb5434e5a1ce2adf3a76d",
+        "inferences.jsonl": "b5ddc02ce28165af8fe8963ffd85aaee185122d1b7a3e8b1b81d60f7d8598cf5",
+        "limitations.jsonl": "3dbdbdf05484b4d13a6da3d8b2b387addc2788d8133299605cd782114aa0416d"
+      },
+      "脚本": {
+        "observations.jsonl": "c4e7ab6c867ad02f32cda3327f143d74c2f900de82a1cb8d2d13d469449c3fba",
+        "events.jsonl": "a141c8288118ed3ace8c042ca10b3a11d5ae3e763f9eb5434e5a1ce2adf3a76d",
+        "inferences.jsonl": "b5ddc02ce28165af8fe8963ffd85aaee185122d1b7a3e8b1b81d60f7d8598cf5",
+        "limitations.jsonl": "3dbdbdf05484b4d13a6da3d8b2b387addc2788d8133299605cd782114aa0416d"
+      }
+    }
+  },
+  "脚本输出首段": "PCAP: /opt/data/workspace/01_Projects/Active/PROJ-2026-006-NIPO网络隐私暴露与行为可观测性研究平台/P1-实验证据/scripts/../evidence.pcap\n真值标记重建完成: 4 条 -> /opt/data/workspace/01_Projects/Active/PROJ-2026-006-NIPO网络隐私暴露与行为可观测性研究平台/P1-实验证据/scripts/../marks.reproduced.json\n  1785000001.00  dns_lookup   TEST-TERM-01 查询 www.test-only.nipo.local 的 A 记录\n  1785000002.00  http_get     TEST-TERM-01 访问 http://portal.test-only.nipo.local/health?probe=1\n  1785000003.00  tls_connect  TEST-TERM-01 与 secure.test-only.nipo.local:443 建立加密连接\n  1785000004.00  file_upload  TEST-TERM-01 向 10.99.0.82:8080 上传虚构文件 report.txt"
+}

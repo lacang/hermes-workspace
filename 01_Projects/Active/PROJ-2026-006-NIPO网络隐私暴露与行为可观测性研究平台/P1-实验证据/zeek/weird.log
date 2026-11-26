@@ -1,0 +1,13 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	weird
+#open	2026-11-26-05-43-43
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	name	addl	notice	peer	source
+#types	time	string	addr	port	addr	port	string	string	bool	string	string
+1785000002.030000	C4GxkJ3As7SdZ74Tdb	10.99.0.10	51000	10.99.0.80	80	TCP_ack_underflow_or_misorder	-	F	zeek	TCP
+1785000003.030000	C3Dhuk4FGcZmuAGWyl	10.99.0.10	51001	10.99.0.44	443	TCP_ack_underflow_or_misorder	-	F	zeek	TCP
+1785000004.030000	C194MG1eIcbHKhDNJ7	10.99.0.10	51002	10.99.0.82	8080	TCP_ack_underflow_or_misorder	-	F	zeek	TCP
+1785000004.030000	C194MG1eIcbHKhDNJ7	10.99.0.10	51002	10.99.0.82	8080	bad_HTTP_request	-	F	zeek	HTTP
+#close	2026-11-26-05-43-43

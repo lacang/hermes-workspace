@@ -1,0 +1,13 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	conn
+#open	2026-11-26-05-43-43
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	proto	service	duration	orig_bytes	resp_bytes	conn_state	local_orig	local_resp	missed_bytes	history	orig_pkts	orig_ip_bytes	resp_pkts	resp_ip_bytes	tunnel_parents	ip_proto
+#types	time	string	addr	port	addr	port	enum	string	interval	count	count	string	bool	bool	count	string	count	count	count	count	set[string]	count
+1785000001.000000	CT6Jfa1uQCih8bXFZ7	10.99.0.10	53200	10.99.0.53	53	udp	dns	0.050000	42	82	SF	T	T	0	Dd	1	70	1	110	-	17
+1785000003.000000	C3Dhuk4FGcZmuAGWyl	10.99.0.10	51001	10.99.0.44	443	tcp	ssl	0.080000	88	0	S1	T	T	0	ShADa	3	208	2	80	-	6
+1785000002.000000	C4GxkJ3As7SdZ74Tdb	10.99.0.10	51000	10.99.0.80	80	tcp	http	0.100000	113	109	S1	T	T	0	ShADd	4	273	2	189	-	6
+1785000004.000000	C194MG1eIcbHKhDNJ7	10.99.0.10	51002	10.99.0.82	8080	tcp	-	0.120000	117	3	S1	T	T	0	ShADd	6	357	2	83	-	6
+#close	2026-11-26-05-43-43

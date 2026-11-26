@@ -1,0 +1,10 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	dns
+#open	2026-11-26-05-43-43
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	proto	trans_id	rtt	query	qclass	qclass_name	qtype	qtype_name	rcode	rcode_name	AA	TC	RD	RA	Z	answers	TTLs	rejected	opcode	opcode_name
+#types	time	string	addr	port	addr	port	enum	count	interval	string	count	string	count	string	count	string	bool	bool	bool	bool	count	vector[string]	vector[interval]	bool	count	string
+1785000001.000000	CT6Jfa1uQCih8bXFZ7	10.99.0.10	53200	10.99.0.53	53	udp	6699	0.050000	www.test-only.nipo.local	1	C_INTERNET	1	A	0	NOERROR	F	F	T	T	0	10.99.0.80	60.000000	F	0	query
+#close	2026-11-26-05-43-43

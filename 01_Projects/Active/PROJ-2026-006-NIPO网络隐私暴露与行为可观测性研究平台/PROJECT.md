@@ -2,9 +2,9 @@
 audience: 人
 permalink: vault/project-nipo
 编号: PROJ-2026-006
-状态: P1 执行中（最小闭环实跑通过）
+状态: P1 已推进（真值标记脚本化 + 规模实测；Zeek 补装见报告）
 优先级: P0
-最近更新: 2026-11-25
+最近更新: 2026-11-26
 建立: 2026-11-24
 ---
 
@@ -84,3 +84,5 @@ permalink: vault/project-nipo
 ## 待办
 
 P0 八项调研 8/8 完成。P1 最小闭环于 2026-11-25 真跑通过，报告见同目录 `P1-最小可运行实验报告.md`，命令输出证据在 `P1-实验证据/`。五判据全过（证据链 4/4、Limitation 4/4、一致率 4/4＝100%、边界通过、重跑哈希一致）；解析层用 tshark 4.4.19 等价替代未装成的 Zeek。P1 剩余缺口见报告第五节：Zeek 实测、真实标记通道、存储选型、规模与扩样标定。
+
+2026-11-26 回推后推进：真值标记改为可复现脚本 `P1-实验证据/scripts/make_truth_marks.py`（从同一 PCAP 重建，与手工 marks.json 字节级一致），复现对比驱动 `scripts/reproduce_check.py`，证据 `marks.reproduced.json`、`reproduce_result.json`、`真值标记复现对比.md`；下游流水线判决与四类 JSONL 哈希在换用脚本标记后完全不变。规模实测 `scripts/scale_probe.py` + `scale_result.json`：21/2100/21000 包三档。Zeek 在宿主机一次性容器补装成功（9.0.1）并重跑同一 PCAP，日志与对比见 `P1-实验证据/zeek/` 与 `zeek_vs_tshark.md`。下一轮缺口：真实终端标记通道、Zeek 事件接入自研 Observation/Event 模型、存储选型定稿、GB 级/线速扩样。

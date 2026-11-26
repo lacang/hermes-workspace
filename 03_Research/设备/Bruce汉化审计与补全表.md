@@ -412,5 +412,19 @@ type: note
 - **字典**：`lang/zh_CN.json` 676→742 条（净增 66），`tools/gen_zh_lang.py` 重生成 `zh_strings.cpp`（ZH_STRINGS_COUNT=742）。
 - **字节级校验**：66 条新增译文逐条在新包搜 UTF-8 字节，**命中 66/66，旧包对照 0/66**（证明都是本次新增）；SIRC/SIRC15/SIRC20 等因互为子串出现多次命中，属正常。
 - **源码 hygiene**：本次构建前发现源码 `main.cpp` 残留 `[VERIFY-WEBUI]` 强制 WebUI 自启两行测试私改，已回退（备份 `/opt/data/cache/scratch/main.cpp.before_zh_enhance`）；新包全包 grep 未检出 `VERIFY-WEBUI` 字面串。只改语言字典 + 回退该测试私改，未动任何功能逻辑。
-- **新包**：`Bruce-汉化增强-v1.17-zh-full.bin`，5,016,304 字节，MD5 `4658fdea0d79e3a1e86b49851d246620`，SHA256 `c8f549c887dbdc307628b275f18ebb5a61de23689a6fb8a8fa6fad860f4ef28d`；编译 `pio run -e m5stack-cardputer` SUCCESS（195.8 秒）。
+- **新包**：`Bruce-汉化增强-v1.17-zh-full.bin`，5,016,304 字节，MD5 `4658fdea0d79e3a1e86b49851d246620`，SHA256 `c8f549c887dbdc307628b275f18ebb5a61de23689a6fb8a8fa6fad860f4ef28d`（本地/Mac 两端 md5 一致）；编译 `pio run -e m5stack-cardputer` SUCCESS（195.8 秒）。
+
+## 七、BLE Spam CONFIG 页与 RF 射频页漏译补全（2026-11-26，用户实机截图核对）
+
+用户 11-26 发两张昨天拍的实机截图，这两页仍有一批英文。机制前提：`bruceLookup` 是 `strcmp` 整串精确匹配，只去尾部空格/换行、不切词；截图肉眼词与源码绘制串不完全一致（如截图写 `Waiting for pulse`，源码实为 `Waiting for a pulse`）。故按源码真实绘制串设主 key，截图词另配兼容 key 双保险。
+
+- **源码定位**：`ble_spam.cpp` 动态标签函数（`bleSpamMacRandLabel` 等）逐分支 return 值 + CONFIG 页渲染段、`rf_listen.cpp` 的 `Waiting for a pulse`、`rf_scan.cpp` 状态行。绘制层静态串共抽 132 条，逐条比对字典后定 38 条决策（35 全新 key + 3 覆盖旧值），另 9 条判为保留类不动。
+- **用户点名 8 条全部补上**：`Waiting for pulse`→等待脉冲 Waiting for pulse、`Radio Frequency`→射频 Radio Frequency（旧译成 `RF`，等于没配）、`GAP`→间隔 GAP、`CONFIG`→配置 CONFIG、`MAC Rand`→MAC随机 MAC Rand、`C Start`→开始 C Start、`Click Select`→点击选择 Click Select、`ESC=Back`→返回 ESC=Back。源码精确命中的是 `Waiting for a pulse`、` > Config`、`[ Start ]`、`Click=Select  ESC=Back` 等，兼容 key 已一并配入。
+- **覆盖旧值 3 条**：`Radio Frequency` (RF)→射频 Radio Frequency、`iBeacon`→苹果信标 iBeacon、`ProtoPirate`→协议盗版 ProtoPirate。旧值等于没配中文或英文残留，本次改正。
+- **保留未动（用户明确不用动）**：TX Power→发射功率 TX Power、MAX→最高、Every Packet→每个数据包、Random MAC→随机MAC —— 上轮已配，本次抽样确认未回退。
+- **动态拼接串如实保留**：`rf_scan.cpp` 的 `Scanning: `+变量名、`Freq: `+数值等是前缀+变量运行时拼接，整串查表无法命中，补前缀无效，不补字典。
+- **字库覆盖**：新增译文非 ASCII 字符全部落在原 7445 码点内，无豆腐块，无需重生成字库。
+- **字典**：`lang/zh_CN.json` 742→777 条（净增 35，覆盖 3），`tools/gen_zh_lang.py` 重生成 `zh_strings.cpp`（ZH_STRINGS_COUNT=777）。只改语言字典，未动功能逻辑。
+- **字节级校验**：38 条译文逐条在新包搜 UTF-8 字节，命中 38/38，旧包对照 0/38。
+- **新包**：`Bruce-汉化增强-v1.17-zh-full2.bin`，5,017,392 字节，MD5 `447f6a0de6bb6c5cb89f5b79f35d2e62`，SHA256 `65739d1898ffdeeffa713902716f4c6ff5c5d2bc525e69344aec948336518a1d`；`pio run -e m5stack-cardputer` SUCCESS（213.74 秒）。刷机与回读证据见 `/opt/data/cron/output/f49ae573feda/真机报告.md`。
 - **真机**：已刷入 ADV（MAC b8:1f:3f:70:c4:68），Hash of data verified、rc=0、`--after hard_reset` 正常启动；回读前 64 字节与本地包逐字节一致。详见真机报告与刷机台账。

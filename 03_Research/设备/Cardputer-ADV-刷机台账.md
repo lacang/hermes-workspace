@@ -663,3 +663,14 @@ T3DIAG ap=1 sta=1 nat=0 wifi=3 naptRet=0 naptErr=0xffffffff wait=2100ms staIp=19
 - 设备当前固件：Bruce 深度汉化增强版 v1.17（技术代号已配中文）。
 - 真机报告：`/opt/data/cron/output/<本次jobid>/真机报告.md`。屏幕中文排版的目视确认需下次接采集卡看图，本次未做物理看屏。
 - 边界：只改语言字典 + 回退测试私改，未动功能逻辑；未碰生产配置、未碰其他 cron。
+
+## 2026-11-26 12:41 刷 BLE Spam CONFIG / RF 两页漏译补全版（job f49ae573feda，完整实测）
+- 原因：用户 11-26 发两张昨天拍的实机截图，BLE Spam CONFIG 页与 RF 射频页仍有一批英文；本次按源码真实绘制串补字典、重编刷入。
+- 包：`Bruce-汉化增强-v1.17-zh-full2.bin`，5,017,392 字节，MD5 `447f6a0de6bb6c5cb89f5b79f35d2e62`，SHA256 `65739d1898ffdeeffa713902716f4c6ff5c5d2bc525e69344aec948336518a1d`（本地与 Mac 两端一致）。
+- 来源：`sunshinexk/Bruce-Cardputer-zh` 1.17-zh 源码，在深度汉化增强版（字典 742 条）基础上补两页漏译 38 条决策（35 全新 + 3 覆盖旧值），字典 742→777；字节级命中 38/38、旧包对照 0/38。详见 `Bruce汉化审计与补全表.md` 第七节。
+- 设备：Cardputer ADV，MAC b8:1f:3f:70:c4:68（chip_id 实测，与台账一致），串口 /dev/cu.usbmodem14201。刷前确认无其他 esptool 进程占用（d117c892b2af 已完成）、设备节点在线。
+- 写入：scp 到 Mac ~/bruce_zh_full2.bin（两端 size/md5/sha256 一致），`write_flash 0x0` + `Hash of data verified.`，rc=0，`--after hard_reset`。
+- 回读：前 64 字节 scp 回本地逐字节比对 MATCH True；回读后再 `--after hard_reset chip_id` 确认芯片在线、MAC 不变、正常启动。未开串口读日志（避免 DTR/RTS 拉进 ROM 下载模式）。
+- 设备当前固件：Bruce 深度汉化增强版 v1.17（BLE Spam CONFIG 页与 RF 射频页漏译已补，字典 777 条）。
+- 真机报告：`/opt/data/cron/output/f49ae573feda/真机报告.md`。屏幕排版的目视确认需下次接采集卡看图，本次未做物理看屏。
+- 边界：只改语言字典，未动功能逻辑；未碰生产配置、未碰其他 cron。

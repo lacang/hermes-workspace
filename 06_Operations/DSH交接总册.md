@@ -99,7 +99,12 @@ type: note
 
 ## 8. 当前在推项目（接手时从这里续）
 
-- **手表 StopWatch C152（第一优先级，已实质突破）**：soRound_os 成熟圆屏表盘引擎移植。镜像已编译成功（`GeekTool.bin` 6.55MB，7 段校验合法），16MB 分区改双 OTA 各 7MB，编译用 IDF v5.5.1 + 编译器 esp-14.2.0_20241119。刷机脚本 `soround_flash_v6.py`（动态分块避开 esptool 把首字节 `0x3a` 误判 HEX 的坑），已整包刷入成功、自检 PASS。启动日志确认：屏幕 CO5300、LVGL 表盘、PSRAM 8MB 都起来。**剩余 bug（根因已定位）**：I2C 上的 QMI8658 和 CST9217 触摸没 respond（I2C transaction failed / QMI8658 not found），屏幕走 QSPI 所以正常。根因：soRound 源码 `main/board_config.h` 是给**小智 ESP32-S3-Touch-AMOLED-1.75C 板**写的（I2C SDA=15/SCL=14、触摸复位直连 GPIO2），而 C152 用 M5Unified 框架（I2C SDA=2/SCL=1）、屏幕/触摸复位走 IOExpander M5IOE1（触摸复位=IOE1 G4、CO5300 复位=IOE1 G5）。两者硬件不同，不是改引脚号就行——需给 soRound 补 IOExpander 初始化 + 改 I2C 总线/复位方式。官方 C152 底座 `stopwatch-src/codex-micro-stopwatch/src/main.cpp` 是正确参照。自检脚本 `soround_selftest.py`，判活标签 `CO5300 panel ready`/`CST9217 touch ready`/`QMI8658 ready`/`GeekTwin`。设备端口 `/dev/cu.usbmodem14201`（Mac 上）。刷机脚本 `soround_flash_v6.py`（动态分块避开 esptool 把首字节 0x3a 误判 HEX 的坑）。
+- **手表 StopWatch C152（第一优先级，第一版表盘已稳定跑，触摸/IMU 待适配）**：soRound_os 成熟圆屏表盘引擎移植。镜像编译成功（`GeekTool.bin` 6.55MB，7 段合法），16MB 分区双 OTA 各 7MB，IDF v5.5.1 + 编译器 esp-14.2.0_20241119。刷机脚本 `soround_flash_v6.py`（动态分块避开 esptool 把首字节 `0x3a` 误判 HEX 的坑），已整包刷入并 verify OK。启动日志确认：**屏幕 CO5300 + LVGL 表盘 + PSRAM 8MB 稳定显示，不再重启**。
+  - **2026-11-27 深夜进展**：原触摸初始化用 `ESP_ERROR_CHECK`，C152 上触摸探测失败就 assert→abort→无限重启。已把 `main/display.c` 的 `touch_init()` 两处 `ESP_ERROR_CHECK` 改成非致命（失败仅 `ESP_LOGW` 并返回 false），重编译重刷后 abort/backtrace 归零，`startup check=TOUCH err=ESP_ERR_NO_MEM` 走非致命分支——**第一版表盘稳定，核心目标达成**。
+  - **I2C 引脚尝试**：`main/board_config.h` 的 `I2C_SDA/SCL` 已从 15/14 改成 **47/48**（依据 M5Unified 引脚表 board_M5StopWatch 行：内部 I2C SCL=GPIO48/SDA=GPIO47）。改后 I2C 从"完全无响应(timeout)"变成"有设备但地址对不上(NACK)"，方向有依据，但触摸 CST9217、IMU QMI8658 仍未通。
+  - **剩余 bug（根因已定位，属硬件适配深水区）**：C152 的触摸/IMU 供电与复位走 IOExpander M5IOE1（官方底座 `codex-micro-stopwatch/src/main.cpp` 注释：面板复位=IOE1 G4/物理 G5、共享 L3B 电源轨=G8，触摸控制器靠这条轨供电），而 soRound 是为**小智 ESP32-S3-Touch-AMOLED-1.75C** 写的（触摸复位直连 GPIO2、无 IO 扩展器）。两套硬件抽象不同——**需给 soRound 补 M5IOE1 IO 扩展器初始化 + 触摸/IMU 地址适配 + 供电轨控制**，不是改引脚号能解决。IMU 读取任务在触摸失败后仍周期性轮询（I2C NACK 刷屏、费电但表盘不崩），彻底修需一并停掉或适配。
+  - 勘误：早前记录"C152 I2C SDA=2/SCL=1"不准，那是外部 PortA；**内部 I2C 实为 SDA=47/SCL=48**（已按此改）。
+  - 参照/脚本：官方底座 `stopwatch-src/codex-micro-stopwatch/src/main.cpp`；自检 `soround_selftest.py`，判活标签 `CO5300 panel ready`/`CST9217 touch ready`/`QMI8658 ready`/`GeekTwin`；一条龙脚本 `cache/compile_flash_verify_all.sh`（编译→刷机→验证）；设备端口 `/dev/cu.usbmodem14201`（Mac 上）。
 - **DSH 平权交接**：本册即交付物；配套更新 `灾后重建手册.md` 增量节 E。
 - **旧线保留**：Cardputer ADV 应用机（SD 卡存包 + M5Launcher，GhostESP 是包之一，只刷自家测试卡）、路由器 5G ch36/40MHz 已优化、对讲走现有 `/talk`（设备令牌见凭据）。
 

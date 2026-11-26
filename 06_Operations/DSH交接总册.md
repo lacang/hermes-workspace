@@ -99,7 +99,7 @@ type: note
 
 ## 8. 当前在推项目（接手时从这里续）
 
-- **手表 StopWatch C152（第一优先级，已实质突破）**：soRound_os 成熟圆屏表盘引擎移植。镜像已编译成功（`GeekTool.bin` 6.55MB，7 段校验合法），16MB 分区改双 OTA 各 7MB，编译用 IDF v5.5.1 + 编译器 esp-14.2.0_20241119。刷机脚本 `soround_flash_v6.py`（动态分块避开 esptool 把首字节 `0x3a` 误判 HEX 的坑），已整包刷入成功、自检 PASS。启动日志确认：屏幕 CO5300、LVGL 表盘、PSRAM 8MB 都起来。**剩余 bug**：I2C 上的 QMI8658 姿态传感器和 CST9217 触摸没 respond（I2C transaction failed / QMI8658 not found），屏幕走 SPI 所以正常——是 soRound 源码 I2C 引脚/地址与 C152 硬件不匹配，下一步改源码 I2C 配置重编译。自检脚本 `soround_selftest.py`，判活标签 `CO5300 panel ready`/`CST9217 touch ready`/`QMI8658 ready`/`GeekTwin`。设备端口 `/dev/cu.usbmodem14201`（Mac 上）。
+- **手表 StopWatch C152（第一优先级，已实质突破）**：soRound_os 成熟圆屏表盘引擎移植。镜像已编译成功（`GeekTool.bin` 6.55MB，7 段校验合法），16MB 分区改双 OTA 各 7MB，编译用 IDF v5.5.1 + 编译器 esp-14.2.0_20241119。刷机脚本 `soround_flash_v6.py`（动态分块避开 esptool 把首字节 `0x3a` 误判 HEX 的坑），已整包刷入成功、自检 PASS。启动日志确认：屏幕 CO5300、LVGL 表盘、PSRAM 8MB 都起来。**剩余 bug（根因已定位）**：I2C 上的 QMI8658 和 CST9217 触摸没 respond（I2C transaction failed / QMI8658 not found），屏幕走 QSPI 所以正常。根因：soRound 源码 `main/board_config.h` 是给**小智 ESP32-S3-Touch-AMOLED-1.75C 板**写的（I2C SDA=15/SCL=14、触摸复位直连 GPIO2），而 C152 用 M5Unified 框架（I2C SDA=2/SCL=1）、屏幕/触摸复位走 IOExpander M5IOE1（触摸复位=IOE1 G4、CO5300 复位=IOE1 G5）。两者硬件不同，不是改引脚号就行——需给 soRound 补 IOExpander 初始化 + 改 I2C 总线/复位方式。官方 C152 底座 `stopwatch-src/codex-micro-stopwatch/src/main.cpp` 是正确参照。自检脚本 `soround_selftest.py`，判活标签 `CO5300 panel ready`/`CST9217 touch ready`/`QMI8658 ready`/`GeekTwin`。设备端口 `/dev/cu.usbmodem14201`（Mac 上）。刷机脚本 `soround_flash_v6.py`（动态分块避开 esptool 把首字节 0x3a 误判 HEX 的坑）。
 - **DSH 平权交接**：本册即交付物；配套更新 `灾后重建手册.md` 增量节 E。
 - **旧线保留**：Cardputer ADV 应用机（SD 卡存包 + M5Launcher，GhostESP 是包之一，只刷自家测试卡）、路由器 5G ch36/40MHz 已优化、对讲走现有 `/talk`（设备令牌见凭据）。
 

@@ -684,3 +684,14 @@ T3DIAG ap=1 sta=1 nat=0 wifi=3 naptRet=0 naptErr=0xffffffff wait=2100ms staIp=19
 - 回读：前 64 字节 md5 `6866986d4d3d1ca269d488fa65dec91c` = 本地包前 64 字节，逐字节一致；重启后 chip_id 正常、MAC 不变，未开串口读日志。
 - 验证：1231 条译文 UTF-8 字节命中 1231/1231；字库码点缺失 0。
 - 真机报告：`/opt/data/cron/output/58c4e5b43323/真机报告.md`；逐条对照表：`Bruce全固件逐条汉化对照表.md`（705 行）。
+
+## 2026-11-26 14:22 STA 自动连网打通读屏（job 9a7f86b0cf95，未打通）
+- 凭据：`/opt/data/.wifi_home_pass`（SSID 11 字符，对应台账确认的 2.4G 热点；权限 644→600），值全程 [REDACTED]，未回显、未写入报告/台账。
+- 配置：`data/bruce.conf` 预置 `wifiAtStartup:1`、`startupApp:"WebUI"`、`wifi` 对象；`main.cpp` 在 `fromFile(checkFS)` 后用官方 setter（`setWifiAtStartup(1)`/`setStartupApp("WebUI")`/`addWifiCredential(...)`）覆盖，绕开 SD 优先导致的 LittleFS 配置不生效；编译后已恢复源码，`grep -c addWifiCredential`=0。
+- 包：`Bruce-汉化逐条全量-STA自启-v1.17-zh-full.bin`，5,028,832 字节，sha256 `58127082bbd88b0c0eb91c4480533c1cb2ad669a2adfdd93c2462746e411a278`，md5 `a992e8a652f96b471bca3e0efdc04f6a`；基于 1231 条逐条全量汉化源码，未回退任何译文；`pio run -e m5stack-cardputer` 195 秒 SUCCESS。
+- 刷机：三次 `write_flash --verify 0x0` 均 `Hash of data verified.` + `-- verify OK (digest matched)` + `Hard resetting via RTS pin...`，单轮 45.3 秒，两端 sha256 一致，MAC 每次都是 b8:1f:3f:70:c4:68；最后一次为最终 hard_reset 状态。
+- 配网验证失败（硬证据）：三次各等 30 秒以上、全程不碰串口；Mac `192.168.31.103` 全网段扫 80 端口仅 `192.168.31.1`（路由器）与 `192.168.31.148`（MAC `5c:e5:c:c5:72:43`，非设备），两者 `/systeminfo` 均 404；`airport -s` 未扫到 BruceNet；ARP 无 b8:1f:3f。设备 IP 与三个接口真回包均未拿到。
+- 边界：独立 `read_flash` 回读超时（运行态 USB-Serial-JTAG 不响应下载协议），但 `--verify` 自身已完成回读比对；Mac esptool 4.7 无 `watchdog-reset`、`soft_reset` 仅支持 ESP8266，未强行反复死磕。
+- 结论：卡在 WiFi 初始化层（既没连上热点也没回落 AP），不是配置未生效；与前两次强制 AP 未广播实测一致，这块无 PSRAM 的 ADV WiFi 层起不来。需要物理断电重启抓启动日志，或换有 PSRAM 的 StickS3 复测同一配置。
+- 其他：任务 `8b5d7825687c`（破第一下启动-BLE 开机自启）已禁用：`enabled=False`、`state=cancelled`、清除 run_claim/fire_claim，避免重复占串口。
+- 真机报告：`/opt/data/cron/output/9a7f86b0cf95/真机报告.md`。

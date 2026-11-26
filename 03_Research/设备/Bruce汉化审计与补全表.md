@@ -398,3 +398,19 @@ type: note
 - 保留英文的 83 条是技术代号（WPA2_PSK、NTAG213、CCMP、ERR 类错误码中的代号等），刻意不译；若用户要求「一个英文都不留」，需二次确认是否把代号也译成中文（有误导风险）。
 - 编译产物适用于 Cardputer/ADV 的 `m5stack-cardputer` 环境；刷机前仍需按台账核对板卡标识。
 - 上游同步：本补丁可直接作为 PR 提交 `sunshinexk/Bruce-Cardputer-zh` 的 `lang/zh_CN.json`。
+
+## 六、技术代号中文化增强（2026-11-26，用户要求"芯片型号/单位也尽量配中文"）
+
+在上版基础上，把 83 条技术代号（审计表 P3，对应 78 个唯一 key）逐条复核，能配中文且不损害识别的都配上，做成"中文在前、代号在后"的对照形式。重编新包 `Bruce-汉化增强-v1.17-zh-full.bin` 并刷入真机。
+
+- **配中文 66 条**（唯一 key；审计表 83 行里 5 个 key 重复出现，去重后 78＝66 配＋12 保留），分四类：
+  - 单位（10）：MHz→兆赫 MHz、dBm→分贝毫瓦 dBm、MS/s→兆样本每秒 MS/s、日志 `s `→` 秒 ` 等。
+  - 协议/模式名（22）：AP 类总线 `SYS `/`EXT `→系统/扩展总线、HT20/40±→高吞吐20/40MHz、RC6/SIRC/Samsung32→红外协议 X、AES/WPA/WEP/TKIP/CCMP→加密协议 X、ISO14443→近场通信标准、Telnet→远程终端、AVRCP→蓝牙音频遥控协议、HFP→免提协议、HID→人机接口、FastPair→快速配对、MS/MS*/LG/Windows/PIX 等也配了中文类别说明。
+  - 芯片型号/专有名词（34）：`NTAG213`→NFC卡 NTAG213、`MIFARE Classic 1K`→NFC卡 MIFARE Classic 1K、`AES_CMAC128`→加密认证算法 AES_CMAC128、`CVE-2025-36911`→漏洞编号 CVE-2025-36911 等——型号/算法名本身是产品标识，硬翻成生造中文反而认不出，故保留代号、在同一条里加中文类别。
+- **保留原样 12 条**（唯一 key），理由逐条见脚本决策表 `zh_enhance_decisions.json` 的 `keep` 字段：7 个是 C/C++ 头文件名/路径（`helpers.h`、`EthernetHelper.h`、`decoders/manchester_helpers.h` 等，改了认不出源码位置）；`help,?,halp` 是 CLI 命令别名表（翻译会破坏命令识别）；2 条 `GUI r DELAY 500 ...` 是 HID 注入脚本样例/Ducky Script（改字即无法执行）；`AA:BB:CC:DD:EE:FF` 是 MAC 地址占位示例；`/BruceRFID/` 是文件系统路径——这些都属"改了损害识别/功能"，按原则保留。
+- **字库**：新增译文用到 92 个非 ASCII 字符，原 7445 码点字库全覆盖，缺失 0，无需重生成字库。
+- **字典**：`lang/zh_CN.json` 676→742 条（净增 66），`tools/gen_zh_lang.py` 重生成 `zh_strings.cpp`（ZH_STRINGS_COUNT=742）。
+- **字节级校验**：66 条新增译文逐条在新包搜 UTF-8 字节，**命中 66/66，旧包对照 0/66**（证明都是本次新增）；SIRC/SIRC15/SIRC20 等因互为子串出现多次命中，属正常。
+- **源码 hygiene**：本次构建前发现源码 `main.cpp` 残留 `[VERIFY-WEBUI]` 强制 WebUI 自启两行测试私改，已回退（备份 `/opt/data/cache/scratch/main.cpp.before_zh_enhance`）；新包全包 grep 未检出 `VERIFY-WEBUI` 字面串。只改语言字典 + 回退该测试私改，未动任何功能逻辑。
+- **新包**：`Bruce-汉化增强-v1.17-zh-full.bin`，5,016,304 字节，MD5 `4658fdea0d79e3a1e86b49851d246620`，SHA256 `c8f549c887dbdc307628b275f18ebb5a61de23689a6fb8a8fa6fad860f4ef28d`；编译 `pio run -e m5stack-cardputer` SUCCESS（195.8 秒）。
+- **真机**：已刷入 ADV（MAC b8:1f:3f:70:c4:68），Hash of data verified、rc=0、`--after hard_reset` 正常启动；回读前 64 字节与本地包逐字节一致。详见真机报告与刷机台账。

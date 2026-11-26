@@ -652,3 +652,14 @@ T3DIAG ap=1 sta=1 nat=0 wifi=3 naptRet=0 naptErr=0xffffffff wait=2100ms staIp=19
 - 固件确认：包内中文菜单词（设置/文件/应用/蓝牙/红外等）命中，未检出 VERIFY-WEBUI 串；刷后 chip_id 正常读 MAC、芯片在线。未开串口读日志（避免 DTR/RTS 拉进 ROM 下载模式）；airport 扫 AP 本环境无输出，Bruce 干净版本不广播 AP，不作失败判据。
 - 真机报告：`/opt/data/cron/output/d117c892b2af/真机报告.md`。屏幕中文排版的目视确认需下次接采集卡看图，本次未做物理看屏。
 - 边界：未改源码、未重编、未碰错误包、未动其他 cron、未改生产配置。
+
+## 2026-11-26 12:11 刷技术代号中文化增强版（本次 job，完整实测）
+- 包：`Bruce-汉化增强-v1.17-zh-full.bin`，5,016,304 字节，MD5 `4658fdea0d79e3a1e86b49851d246620`，SHA256 `c8f549c887dbdc307628b275f18ebb5a61de23689a6fb8a8fa6fad860f4ef28d`（本地/Mac 两端 md5 一致）。
+- 来源：`sunshinexk/Bruce-Cardputer-zh` 1.17-zh 源码，在补全版基础上把 83 条技术代号（78 唯一 key）逐条配中文——66 条配中文、12 条保留（头文件名/命令别名/HID 脚本样例/MAC 占位/路径）；字典 676→742；字节级命中 66/66。详见 `Bruce汉化审计与补全表.md` 第六节。
+- 源码 hygiene：构建前回退了 `main.cpp` 残留的 `[VERIFY-WEBUI]` 强制自启测试私改，新包未检出该字面串。
+- 设备：Cardputer ADV，MAC b8:1f:3f:70:c4:68（chip_id 实测，与台账一致），串口 /dev/cu.usbmodem14201。刷前确认无其他 esptool 进程占用（另一任务 d117c892b2af 已完成、报告已落地）、设备节点在线。
+- 写入：`Wrote 5016304 bytes (3085040 compressed)... in 27.4 seconds` + `Hash of data verified.`，rc=0，`--after hard_reset`（flash.log 完整保留）。
+- 回读：前 64 字节 `e903023fb8883c40ee00...` 与本地包逐字节一致（MATCH True）；回读后再次 `--after hard_reset chip_id` 确认芯片在线、恢复正常启动。未开串口读日志（避免 DTR/RTS 拉进 ROM 下载模式）；airport 扫 AP 正常。
+- 设备当前固件：Bruce 深度汉化增强版 v1.17（技术代号已配中文）。
+- 真机报告：`/opt/data/cron/output/<本次jobid>/真机报告.md`。屏幕中文排版的目视确认需下次接采集卡看图，本次未做物理看屏。
+- 边界：只改语言字典 + 回退测试私改，未动功能逻辑；未碰生产配置、未碰其他 cron。

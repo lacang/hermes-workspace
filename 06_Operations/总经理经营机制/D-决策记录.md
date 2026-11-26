@@ -54,3 +54,15 @@ permalink: vault/06-operations/总经理经营机制/d-决策记录
 - **授权内**：是。
 - **执行结果**：C 文件已落盘，与主动追问台账、BACKLOG 对齐。
 - **是否复盘**：否。
+
+## DEC-2026-11-26-01 · D-13 夜间投递坑按方案 B 改造（用户拍板）
+
+- **事项**：凌晨微信投递全灭（历史 86 次 `session not ready`），夜间告警/备份/追问发不出去，长期追问用户选 A/B/C。
+- **时间**：2026-11-26 用户拍板 B，本会话 12:27-12:38 完成改造与验证。
+- **依据**：【实测】`gateway.log` 86 条 `session not ready` 分布 00/03/04/05/06/07/08/09/21/22 时；根因是 11-25 nightshift 迁移误把早间汇总 `5737642e6199` 的 deliver 从 `weixin:` 翻成 `local`，汇总生成了却从不推微信。
+- **备选**：A 早上发消息临时重开窗口；B 夜间写文件+早间汇总；C 接受夜间静默。
+- **选择**：B（用户拍板，一劳永逸不再依赖夜间微信会话）。
+- **授权内**：是（用户明确授权系统/投递类改动自主完成）。
+- **执行结果**：【实测】夜间各任务 deliver=local + failure_deliver=local（含补修 `98ba4c6e5e29` 的 failure_deliver 从 weixin 改 local）；`5737642e6199` deliver 改 origin（解析为 `weixin:o9cq...`）；`night_summary.py` 空事项也发正常播报；D13 台账 done。端到端验证：临时同款 job `312e226affe4` 自然调度后日志 `... delivered to weixin:... via live adapter message_id=hermes-weixin-7d3b99c3ddcf4dbd925517954b1ffb24`，真发到手机。
+- **回滚**：`cp /opt/data/cron/jobs.json.bak.before-B-20261126 /opt/data/cron/jobs.json`，并还原 `night_summary.py` 与主动追问台账 D13 段。
+- **是否复盘**：待 2026-11-27 08:00 首个自然早间汇总送达后确认。

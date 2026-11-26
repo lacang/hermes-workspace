@@ -674,3 +674,13 @@ T3DIAG ap=1 sta=1 nat=0 wifi=3 naptRet=0 naptErr=0xffffffff wait=2100ms staIp=19
 - 设备当前固件：Bruce 深度汉化增强版 v1.17（BLE Spam CONFIG 页与 RF 射频页漏译已补，字典 777 条）。
 - 真机报告：`/opt/data/cron/output/f49ae573feda/真机报告.md`。屏幕排版的目视确认需下次接采集卡看图，本次未做物理看屏。
 - 边界：只改语言字典，未动功能逻辑；未碰生产配置、未碰其他 cron。
+
+## 2026-11-26 全量逐条汉化审计（job 58c4e5b43323）
+
+- 设备：Cardputer ADV，MAC b8:1f:3f:70:c4:68，串口 /dev/cu.usbmodem14201；前任务 f49ae573feda 已完成、串口空闲（刷前确认无 esptool 占用）。
+- 方法：改用显示层上下文抽取（tft.print/draw*、Option label、动态标签 return、变量赋值式 UI 文本），覆盖 705 条逐条核对，已译 444 / 保留 261；字典 777 → 1231 条。
+- 新包：`Bruce-汉化逐条全量-v1.17-zh-full.bin`，5,028,816 字节，md5 `fb303407cfd4e1f2c9d1cc43b9f9f122`，sha256 `7e316d88b92978d6db0b991c88a9a6a58c19ee5cf5c1935cf72de26af7693940`。
+- 写入：scp 到 Mac ~/bruce_zh_fullaudit.bin（两端 size/md5 一致），`esptool --after hard_reset write_flash 0x0` + `Hash of data verified.`，27.6s，硬重启。
+- 回读：前 64 字节 md5 `6866986d4d3d1ca269d488fa65dec91c` = 本地包前 64 字节，逐字节一致；重启后 chip_id 正常、MAC 不变，未开串口读日志。
+- 验证：1231 条译文 UTF-8 字节命中 1231/1231；字库码点缺失 0。
+- 真机报告：`/opt/data/cron/output/58c4e5b43323/真机报告.md`；逐条对照表：`Bruce全固件逐条汉化对照表.md`（705 行）。

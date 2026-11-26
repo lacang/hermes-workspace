@@ -624,3 +624,11 @@ T3DIAG ap=1 sta=1 nat=0 wifi=3 naptRet=0 naptErr=0xffffffff wait=2100ms staIp=19
 - 包：Bruce-m5stack-cardputer-1.17-zh.bin，5,007,376 字节，MD5 63d3df45ec95ba41b8a985c3e4d17de9。
 - 结果：write_flash Hash of data verified；回读前64字节与本地包一致（6866986d4d3d1ca269d488fa65dec91c）。
 - 串口读日志：读到0字节，Bruce正常运行默认不吐串口日志，属预期，非故障。
+
+## 2026-11-26 深夜重刷ADV中文包（用户指令"刷机然后给我PDF和MD"）
+- 设备：Cardputer ADV，MAC b8:1f:3f:70:c4:68
+- 包：Bruce-m5stack-cardputer-1.17-zh.bin，5,007,376 字节
+- MD5：63d3df45ec95ba41b8a985c3e4d17de9（本地与Mac两端一致）
+- 写入：Hash of data verified，27.4秒
+- 回读：前64字节 6866986d4d3d1ca2… 一致 MATCH True
+- 附带交付：Bruce官方功能中文手册 PDF(3.4MB)+MD(70KB)

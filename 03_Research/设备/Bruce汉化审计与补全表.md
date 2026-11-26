@@ -13,7 +13,7 @@ type: note
 - 字典原有 **413** 条译文，本次新增 **263** 条真实中文（新字典 **676** 条）；另有 **83** 条技术代号有意保留英文。
 - 缺失清单：**17** 个页标题 + **308** 个菜单行/状态 + **22** 条帮助提示，逐条见下表（共 347 行）。
 - 新译文用到 543 个汉字，字库 7445 码点 **全覆盖**，不会出现豆腐块。
-- 可刷固件：**5,007,376 字节（/opt/data/cache/scratch/bruce_src/zhm/Bruce-Cardputer-zh-main/releases/Bruce-m5stack-cardputer-1.17-zh.bin）**；SHA-256：`6eea3be2518fcaea17900695961ce90d4d549cb914f5321cdafd9986255037b1`。
+- 可刷固件：**5,014,576 字节（/opt/data/cache/scratch/bruce_src/zhm/Bruce-Cardputer-zh-main/Bruce-m5stack-cardputer.bin）**；SHA-256：`708159b3d8546a80888c37fc02c4ca5935bcc463b55a19bb5e7277455a09c850`。
 - 真机验证：**未做**（本次无串口/刷机链路），不把编译成功当成功能成功。
 
 ## 一、审计方法
@@ -381,12 +381,16 @@ type: note
 | P3 | 菜单行/状态 | `WPA3_PSK` | 技术代号，保留英文 | gps/wifi | ap_info.cpp:20 |
 | P3 | 菜单行/状态 | `WPA_PSK` | 技术代号，保留英文 | gps/wifi | ap_info.cpp:16 |
 | P3 | 菜单行/状态 | `WPA_WPA2_PSK` | 技术代号，保留英文 | gps/wifi | ap_info.cpp:18 |
+## 四、编译与校验证据
 
-## 四、产物与校验
-
-- 翻译补丁：`lang/zh_CN.json`（676 条）+ 生成的 `src/core/lang/zh_strings.cpp`（676 entries）。
-- 可刷整包：见上方 SHA-256；裸字节校验 `d[0]==0xE9`（bootloader）、`d[0x10000]==0xE9`（app）后方可刷 0x0。
-- 字库未重新生成（无需）：新增译文只用了 GB2312 常用字，原 7445 码点已覆盖。
+- **编译**：PlatformIO `pio run -e m5stack-cardputer`，`SUCCESS`，10 分 30 秒，1419 个编译单元，无 error。编译前从 ghfast 镜像补齐了 7 个 git 子模块（depth-1 clone 未拉取导致首次编译失败）。
+- **整包**：编译后由 `merge-bin` 自动合并（0x0 bootloader + 0x8000 partitions + 0x10000 app），5,014,576 字节，可直接写 0x0。
+- **magic 校验**：`d[0]==0xE9`（bootloader OK）、`d[0x10000]==0xE9`（app OK）。
+- **分区表**：factory @0x10000 大小 4992KB，spiffs 3072KB，nvs 24KB，coredump 64KB。
+- **中文串落盘校验**：263 条新增译文的 UTF-8 字节逐一在固件二进制中搜索，**命中 263/263，未命中 0**；标题类 `捕获模式 Capture Mode`、`发射功率`、`I2C 设备 I2C Devices`、`ARP 断网 NetCut ARP` 均确认在包内。这是「编译进去了」的字节级证据，不是推测。
+- **字库**：新增译文用到 543 个汉字，原 7445 码点字库全覆盖，无豆腐块风险。
+- **翻译补丁**：`Bruce汉化翻译补丁-新增263条.json`（可上报上游）、`lang/zh_CN.json`（676 条）。
+- **源码溯源**：工作基线是 `sunshinexk/Bruce-Cardputer-zh` main 分支的 zip 快照（ghfast 镜像下载，1733 文件，版本 1.17-zh），非 git clone，**无 commit hash 可取**；以来源 URL + 版本串 + 整包 SHA-256 作为可追溯标识。上游收录时以实际合并的 commit 为准。
 
 ## 五、风险与边界
 

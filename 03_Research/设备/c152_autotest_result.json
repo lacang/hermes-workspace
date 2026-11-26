@@ -1,0 +1,61 @@
+{
+  "port": "/dev/cu.usbmodem14201",
+  "duration_s": 12,
+  "log_lines": 22,
+  "subsystems": {
+    "BOOT": {
+      "name": "启动",
+      "hits": 3
+    },
+    "SELFTEST": {
+      "name": "上电自检",
+      "hits": 1
+    },
+    "DISPLAY": {
+      "name": "屏幕",
+      "hits": 0
+    },
+    "TOUCH": {
+      "name": "触摸",
+      "hits": 0
+    },
+    "POWER": {
+      "name": "电源/电池",
+      "hits": 8
+    },
+    "AGENT": {
+      "name": "对讲/助手",
+      "hits": 2
+    },
+    "SENSOR": {
+      "name": "传感器",
+      "hits": 0
+    }
+  },
+  "fail_lines": [],
+  "pass": true,
+  "raw_tail": [
+    "ESP-ROM:esp32s3-20210327",
+    "Build:Mar 27 2021",
+    "rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)",
+    "Saved PC:0x420cce06",
+    "SPIWP:0xee",
+    "mode:DIO, clock div:1",
+    "load:0x3fce3808,len:0x4bc",
+    "load:0x403c9700,len:0xbd8",
+    "load:0x403cc700,len:0x2a0c",
+    "entry 0x403c98d0",
+    "Codex Micro StopWatch port boot",
+    "[I][M5PM1_SYS] Device: ID=0x50 MODEL=0x20 HW=0x05 SW=0x54(T)",
+    "[I][M5PM1_I2C] I2C config set and verified: sleep=0, speed=100K",
+    "[I][M5PM1_I2C] M5PM1 initialized at address 0x6E (I2C: 100000 Hz)",
+    "POWER wake_source=0x00",
+    "[I][M5PM1_SYS] Single Reset: Disabled",
+    "[I][M5PM1_SYS] Double Off: Disabled",
+    "POWER red single=desk double=travel long=download",
+    "BLE vendor HID ready VID=303A PID=8360 usage=FF00 report=6",
+    "Quota GATT ready service=7f0d4e66-2ac2-4a71-bfbe-4ef61a0e5c01 write=7f0d4e66-2ac2-4a71-bfbe-4ef61a0e5c02",
+    "CODEX_MICRO_STOPWATCH_READY",
+    "POWER mode=dock"
+  ]
+}

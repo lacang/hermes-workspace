@@ -8,7 +8,7 @@ type: note
 
 > **内容来源 / Source**：Bruce 官方 wiki（https://wiki.bruce.computer/ ）逐页抓取翻译整理，非源码分析、非自行编写。抓取时间 2026-11-26，覆盖 30 个功能/配置页 + 首页。所有菜单项、标题、按钮、选项一律"中文 / English"并列，方便你对着屏幕找。官方没写的地方标"官方未详述 / Not documented upstream"，不臆造。
 >
-> **你的两块设备 / Your devices**：下文用两个代号标注可用性。**ADV** = Cardputer ADV（8MB 无 PSRAM，Bruce 中文 1.17-zh，配 CC1101 帽 cs=5 / io0=15；无 PSRAM + WiFi + SD 时内存不足，WebUI 基本起不来）。**S3** = M5StickS3（8MB，Bruce-CN 1.16.1-cn）。需外接模块的会写清楚买哪个。
+> **你的两块设备 / Your devices**：下文用两个代号标注可用性。**ADV** = Cardputer ADV（8MB 无 PSRAM，Bruce 中文 1.17-zh，配 **U219 帽＝M5 官方 Cap CC1101**，含 CC1101 433 射频 + ST25R3916 NFC，cs=5 / io0=15；无 PSRAM + WiFi + SD 时内存不足，WebUI 基本起不来）。**S3** = M5StickS3（8MB，Bruce-CN 1.16.1-cn）。设备全清单见 `03_Research/设备/我的设备清单.md`。需外接模块的会写清楚买哪个。
 >
 > **来源标注约定 / Citation convention**：每个功能末尾的"来源 / Source"指官方 wiki 页面。截图均来自该 wiki 的 assets/images 目录，已本地化到 `bruce_manual_img/`。
 

@@ -1,0 +1,41 @@
+{
+  "GhostESP": [
+    {
+      "full_name": "GhostESP-Revival/GhostESP",
+      "html_url": "https://github.com/GhostESP-Revival/GhostESP",
+      "desc": "The open-source wireless research platform for ESP32.",
+      "stars": 1191,
+      "updated": "2026-11-26T05:30:11Z"
+    },
+    {
+      "full_name": "Spooks4576/GhostESP_Legacy",
+      "html_url": "https://github.com/Spooks4576/GhostESP_Legacy",
+      "desc": "A Firmware for the ESP32 targeted for use with Flipper Devices.",
+      "stars": 38,
+      "updated": "2026-10-05T14:21:26Z"
+    },
+    {
+      "full_name": "LxveAce/cyber-controller",
+      "html_url": "https://github.com/LxveAce/cyber-controller",
+      "desc": "The all-in-one security hardware controller for cyberdecks & field deployments — flash, control & coordinate ESP32 (Marauder/Bruce/GhostESP), Flipper Zero, and Raspberry Pi security hardware from one ",
+      "stars": 102,
+      "updated": "2026-11-24T06:26:48Z"
+    },
+    {
+      "full_name": "GhostESP-Revival/GhostESP-Apps",
+      "html_url": "https://github.com/GhostESP-Revival/GhostESP-Apps",
+      "desc": "The GhostESP app store for native ESP32 tools, games, and experiments.",
+      "stars": 6,
+      "updated": "2026-11-02T18:51:32Z"
+    },
+    {
+      "full_name": "GhostESP-Revival/GhostESP-Chat",
+      "html_url": "https://github.com/GhostESP-Revival/GhostESP-Chat",
+      "desc": "Standalone, serverless, peer-to-peer, end-to-end encrypted chat system for the ESP32",
+      "stars": 6,
+      "updated": "2026-09-25T21:54:09Z"
+    }
+  ],
+  "unigeek": [],
+  "CypherOS": []
+}

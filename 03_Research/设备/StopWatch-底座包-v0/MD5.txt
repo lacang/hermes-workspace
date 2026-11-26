@@ -1,0 +1,3 @@
+56375b35ec88d866bcaf826644b86231  bootloader.bin
+e74ca22cfc8b254aba64465cb6e10453  firmware.bin
+118cbdbfce82eb12bbdeb7c59af2fce8  partitions.bin

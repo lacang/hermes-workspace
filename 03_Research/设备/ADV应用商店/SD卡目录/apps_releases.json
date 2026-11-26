@@ -1,0 +1,49 @@
+{
+  "GhostBeacon/takt": [
+    {
+      "name": "takt.bin",
+      "url": "https://github.com/GhostBeacon/takt/releases/download/v1.0.7/takt.bin",
+      "size": 582496
+    },
+    {
+      "name": "takt.bin.sha256",
+      "url": "https://github.com/GhostBeacon/takt/releases/download/v1.0.7/takt.bin.sha256",
+      "size": 79
+    }
+  ],
+  "NeXoDevLab/GameBoyCardputerADV": [
+    {
+      "name": "BUILD-INFO.txt",
+      "url": "https://github.com/NeXoDevLab/GameBoyCardputerADV/releases/download/v0.6/BUILD-INFO.txt",
+      "size": 657
+    },
+    {
+      "name": "GameBoy-CardputerADV-V0.6-app.bin",
+      "url": "https://github.com/NeXoDevLab/GameBoyCardputerADV/releases/download/v0.6/GameBoy-CardputerADV-V0.6-app.bin",
+      "size": 723200
+    },
+    {
+      "name": "GameBoy-CardputerADV-V0.6-SD.zip",
+      "url": "https://github.com/NeXoDevLab/GameBoyCardputerADV/releases/download/v0.6/GameBoy-CardputerADV-V0.6-SD.zip",
+      "size": 403449
+    },
+    {
+      "name": "SHA256SUMS",
+      "url": "https://github.com/NeXoDevLab/GameBoyCardputerADV/releases/download/v0.6/SHA256SUMS",
+      "size": 100
+    }
+  ],
+  "AFetisa/pocket-wui": [
+    {
+      "name": "PocketWUI-full-flash.bin",
+      "url": "https://github.com/AFetisa/pocket-wui/releases/download/v2.2.0/PocketWUI-full-flash.bin",
+      "size": 1556832
+    },
+    {
+      "name": "PocketWUI.bin",
+      "url": "https://github.com/AFetisa/pocket-wui/releases/download/v2.2.0/PocketWUI.bin",
+      "size": 1491296
+    }
+  ],
+  "tkaminski21-beep/-PHANTOM-OS-": []
+}

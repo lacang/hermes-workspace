@@ -1,0 +1,774 @@
+{
+  "系统状态": {
+    "dev": [
+      {
+        "mac": "30:95:87:CC:7B:53",
+        "maxdownloadspeed": "2914568",
+        "isap": 0,
+        "upload": "533155601",
+        "upspeed": "24",
+        "downspeed": "23",
+        "online": "22881",
+        "devname": "小米电视",
+        "maxuploadspeed": "852652",
+        "download": "1306071168"
+      },
+      {
+        "mac": "DA:5E:7B:02:6E:5A",
+        "maxdownloadspeed": "2366791",
+        "isap": 0,
+        "upload": "112794399",
+        "upspeed": "856",
+        "downspeed": "2268",
+        "online": "1147",
+        "devname": "DA:5E:7B:02:6E:5A",
+        "maxuploadspeed": "604906",
+        "download": "1092714734"
+      },
+      {
+        "mac": "68:E5:80:03:E7:ED",
+        "maxdownloadspeed": "5624781",
+        "isap": 0,
+        "upload": "3938472",
+        "upspeed": "0",
+        "downspeed": "0",
+        "online": "22881",
+        "devname": "woshi",
+        "maxuploadspeed": "29723",
+        "download": "82723942"
+      },
+      {
+        "mac": "86:F6:57:9C:8B:8E",
+        "maxdownloadspeed": "2438150",
+        "isap": 0,
+        "upload": "10718399",
+        "upspeed": "0",
+        "downspeed": "0",
+        "online": "22830",
+        "devname": "86:F6:57:9C:8B:8E",
+        "maxuploadspeed": "31055",
+        "download": "52890679"
+      },
+      {
+        "mac": "AC:BC:32:86:F5:3F",
+        "maxdownloadspeed": "2081885",
+        "isap": 0,
+        "upload": "8257545",
+        "upspeed": "46",
+        "downspeed": "179",
+        "online": "22881",
+        "devname": "sunxuanbodeMBP",
+        "maxuploadspeed": "99266",
+        "download": "19745149"
+      },
+      {
+        "mac": "EC:41:18:69:5D:4E",
+        "maxdownloadspeed": "6751",
+        "isap": 0,
+        "upload": "1631492",
+        "upspeed": "0",
+        "downspeed": "0",
+        "online": "22881",
+        "devname": "MiAiSoundbox-LX06",
+        "maxuploadspeed": "4603",
+        "download": "3249975"
+      },
+      {
+        "mac": "90:FB:5D:29:2D:EB",
+        "maxdownloadspeed": "52366",
+        "isap": 0,
+        "upload": "1544947",
+        "upspeed": "225",
+        "downspeed": "100",
+        "online": "2256",
+        "devname": "XiaoAiTongXueX6A",
+        "maxuploadspeed": "11440",
+        "download": "1875958"
+      },
+      {
+        "mac": "58:41:46:F3:1B:DA",
+        "maxdownloadspeed": "11524",
+        "isap": 0,
+        "upload": "23159353",
+        "upspeed": "23",
+        "downspeed": "15",
+        "online": "22888",
+        "devname": "mxiang_camera_c500ch",
+        "maxuploadspeed": "470665",
+        "download": "1374630"
+      },
+      {
+        "mac": "24:CF:24:9E:F1:CC",
+        "maxdownloadspeed": "5006",
+        "isap": 0,
+        "upload": "1266124",
+        "upspeed": "75",
+        "downspeed": "79",
+        "online": "22883",
+        "devname": "XiaoAiTongXueX6A",
+        "maxuploadspeed": "3244",
+        "download": "1141363"
+      },
+      {
+        "mac": "",
+        "maxdownloadspeed": "15",
+        "upload": 1354222,
+        "download": 1205870,
+        "ip": "",
+        "downspeed": 0,
+        "online": "0",
+        "devname": "Others",
+        "maxuploadspeed": "15",
+        "upspeed": 0
+      }
+    ],
+    "code": 0,
+    "mem": {
+      "usage": 0.52,
+      "total": "256MB",
+      "hz": "1333MHz",
+      "type": "DDR3"
+    },
+    "temperature": 0,
+    "count": {
+      "all_without_mash": 56,
+      "online": 17,
+      "all": 56,
+      "online_without_mash": 17
+    },
+    "hardware": {
+      "mac": "28:D1:27:9D:AE:A1",
+      "platform": "RM1800",
+      "version": "1.0.394",
+      "channel": "release",
+      "sn": "27450/F0PW91876"
+    },
+    "upTime": "22957.99",
+    "cpu": {
+      "core": 4,
+      "hz": "716MHz",
+      "load": 0
+    },
+    "wan": {
+      "downspeed": "12569",
+      "maxdownloadspeed": "5626326",
+      "devname": "nil",
+      "upload": "697934418",
+      "upspeed": "3863",
+      "maxuploadspeed": "1083229",
+      "download": "2563229923"
+    }
+  },
+  "设备列表": {
+    "mac": "AC:BC:32:86:F5:3F",
+    "list": [
+      {
+        "mac": "5C:E5:0C:0E:69:19",
+        "oname": "chuangmi-plug-m3_miap6919",
+        "isap": 0,
+        "parent": "",
+        "authority": {
+          "wan": 1,
+          "pridisk": 0,
+          "admin": 1,
+          "lan": 1
+        },
+        "push": 0,
+        "online": 1,
+        "name": "智能插座",
+        "times": 0,
+        "ip": [
+          {
+            "downspeed": "0",
+            "online": "22888",
+            "active": 1,
+            "upspeed": "0",
+            "ip": "192.168.31.96"
+          }
+        ],
+        "statistics": {
+          "downspeed": "0",
+          "online": "22888",
+          "upspeed": "0"
+        },
+        "icon": "device_list_intelligent_plugin.png",
+        "type": 1
+      },
+      {
+        "mac": "30:95:87:CC:7B:53",
+        "oname": "MITV",
+        "isap": 0,
+        "parent": "",
+        "authority": {
+          "wan": 1,
+          "pridisk": 0,
+          "admin": 1,
+          "lan": 1
+        },
+        "push": 0,
+        "online": 1,
+        "name": "小米电视",
+        "times": 0,
+        "ip": [
+          {
+            "downspeed": "0",
+            "online": "22883",
+            "active": 1,
+            "upspeed": "0",
+            "ip": "192.168.31.171"
+          }
+        ],
+        "statistics": {
+          "downspeed": "0",
+          "online": "22883",
+          "upspeed": "0"
+        },
+        "icon": "device_mitv.png",
+        "type": 1
+      },
+      {
+        "mac": "E8:4A:54:06:F7:76",
+        "oname": "cuco-plug-v3_mibtF776",
+        "isap": 0,
+        "parent": "",
+        "authority": {
+          "wan": 1,
+          "pridisk": 0,
+          "admin": 1,
+          "lan": 1
+        },
+        "push": 0,
+        "online": 1,
+        "name": "cuco-plug-v3_mibtF776",
+        "times": 0,
+        "ip": [
+          {
+            "downspeed": "0",
+            "online": "22888",
+            "active": 1,
+            "upspeed": "0",
+            "ip": "192.168.31.20"
+          }
+        ],
+        "statistics": {
+          "downspeed": "0",
+          "online": "22888",
+          "upspeed": "0"
+        },
+        "icon": "",
+        "type": 1
+      },
+      {
+        "mac": "2A:69:62:E6:E7:A8",
+        "oname": "Redmi-Pad-SE",
+        "isap": 0,
+        "parent": "",
+        "authority": {
+          "wan": 1,
+          "pridisk": 0,
+          "admin": 1,
+          "lan": 1
+        },
+        "push": 0,
+        "online": 1,
+        "name": "Redmi-Pad-SE",
+        "times": 0,
+        "ip": [
+          {
+            "downspeed": "0",
+            "online": "22802",
+            "active": 1,
+            "upspeed": "0",
+            "ip": "192.168.31.237"
+          }
+        ],
+        "statistics": {
+          "downspeed": "0",
+          "online": "22802",
+          "upspeed": "0"
+        },
+        "icon": "",
+        "type": 2
+      },
+      {
+        "mac": "5C:E5:0C:C5:72:43",
+        "oname": "yeelink-light-lamp2_mibt7243",
+        "isap": 0,
+        "parent": "",
+        "authority": {
+          "wan": 1,
+          "pridisk": 0,
+          "admin": 1,
+          "lan": 1
+        },
+        "push": 0,
+        "online": 1,
+        "name": "yeelink-light-lamp2_mibt7243",
+        "times": 0,
+        "ip": [
+          {
+            "downspeed": "0",
+            "online": "22884",
+            "active": 1,
+            "upspeed": "0",
+            "ip": "192.168.31.148"
+          }
+        ],
+        "statistics": {
+          "downspeed": "0",
+          "online": "22884",
+          "upspeed": "0"
+        },
+        "icon": "",
+        "type": 1
+      },
+      {
+        "mac": "68:E5:80:03:E7:ED",
+        "oname": "woshi",
+        "isap": 0,
+        "parent": "",
+        "authority": {
+          "wan": 1,
+          "pridisk": 0,
+          "admin": 1,
+          "lan": 1
+        },
+        "push": 0,
+        "online": 1,
+        "name": "woshi",
+        "times": 0,
+        "ip": [
+          {
+            "downspeed": "0",
+            "online": "22883",
+            "active": 1,
+            "upspeed": "0",
+            "ip": "192.168.31.25"
+          }
+        ],
+        "statistics": {
+          "downspeed": "0",
+          "online": "22883",
+          "upspeed": "0"
+        },
+        "icon": "",
+        "type": 2
+      },
+      {
+        "mac": "24:CF:24:9E:F1:CC",
+        "oname": "XiaoAiTongXueX6A",
+        "isap": 0,
+        "parent": "",
+        "authority": {
+          "wan": 1,
+          "pridisk": 0,
+          "admin": 1,
+          "lan": 1
+        },
+        "push": 0,
+        "online": 1,
+        "name": "XiaoAiTongXueX6A",
+        "times": 0,
+        "ip": [
+          {
+            "downspeed": "0",
+            "online": "22885",
+            "active": 1,
+            "upspeed": "0",
+            "ip": "192.168.31.217"
+          }
+        ],
+        "statistics": {
+          "downspeed": "0",
+          "online": "22885",
+          "upspeed": "0"
+        },
+        "icon": "",
+        "type": 1
+      },
+      {
+        "mac": "AC:BC:32:86:F5:3F",
+        "oname": "sunxuanbodeMBP",
+        "isap": 0,
+        "parent": "",
+        "authority": {
+          "wan": 1,
+          "pridisk": 0,
+          "admin": 1,
+          "lan": 1
+        },
+        "push": 0,
+        "online": 1,
+        "name": "sunxuanbodeMBP",
+        "times": 0,
+        "ip": [
+          {
+            "downspeed": "5968",
+            "online": "22883",
+            "active": 1,
+            "upspeed": "2050",
+            "ip": "192.168.31.103"
+          }
+        ],
+        "statistics": {
+          "downspeed": "5968",
+          "online": "22883",
+          "upspeed": "2050"
+        },
+        "icon": "device_list_apple.png",
+        "type": 2
+      },
+      {
+        "mac": "92:0B:00:C5:D9:61",
+        "oname": "",
+        "isap": 0,
+        "parent": "",
+        "authority": {
+          "wan": 1,
+          "pridisk": 0,
+          "admin": 1,
+          "lan": 1
+        },
+        "push": 0,
+        "online": 1,
+        "name": "92:0B:00:C5:D9:61",
+        "times": 0,
+        "ip": [
+          {
+            "downspeed": "0",
+            "online": "19277",
+            "active": 1,
+            "upspeed": "0",
+            "ip": "192.168.31.35"
+          }
+        ],
+        "statistics": {
+          "downspeed": "0",
+          "online": "19277",
+          "upspeed": "0"
+        },
+        "icon": "",
+        "type": 1
+      },
+      {
+        "mac": "90:FB:5D:29:2D:EB",
+        "oname": "XiaoAiTongXueX6A",
+        "isap": 0,
+        "parent": "",
+        "authority": {
+          "wan": 1,
+          "pridisk": 0,
+          "admin": 1,
+          "lan": 1
+        },
+        "push": 0,
+        "online": 1,
+        "name": "XiaoAiTongXueX6A",
+        "times": 0,
+        "ip": [
+          {
+            "downspeed": "23",
+            "online": "2257",
+            "active": 1,
+            "upspeed": "40",
+            "ip": "192.168.31.44"
+          }
+        ],
+        "statistics": {
+          "downspeed": "23",
+          "online": "2257",
+          "upspeed": "40"
+        },
+        "icon": "",
+        "type": 1
+      },
+      {
+        "mac": "C4:93:BB:AA:95:21",
+        "oname": "xiaomi-light-lamp33_mibt9521",
+        "isap": 0,
+        "parent": "",
+        "authority": {
+          "wan": 1,
+          "pridisk": 0,
+          "admin": 1,
+          "lan": 1
+        },
+        "push": 0,
+        "online": 1,
+        "name": "xiaomi-light-lamp33_mibt9521",
+        "times": 0,
+        "ip": [
+          {
+            "downspeed": "0",
+            "online": "22888",
+            "active": 1,
+            "upspeed": "0",
+            "ip": "192.168.31.221"
+          }
+        ],
+        "statistics": {
+          "downspeed": "0",
+          "online": "22888",
+          "upspeed": "0"
+        },
+        "icon": "",
+        "type": 1
+      },
+      {
+        "mac": "84:46:93:BC:EF:A3",
+        "oname": "philips-light-sread9_mibtEFA3",
+        "isap": 0,
+        "parent": "",
+        "authority": {
+          "wan": 1,
+          "pridisk": 0,
+          "admin": 1,
+          "lan": 1
+        },
+        "push": 0,
+        "online": 1,
+        "name": "philips-light-sread9_mibtEFA3",
+        "times": 0,
+        "ip": [
+          {
+            "downspeed": "0",
+            "online": "22888",
+            "active": 1,
+            "upspeed": "0",
+            "ip": "192.168.31.122"
+          }
+        ],
+        "statistics": {
+          "downspeed": "0",
+          "online": "22888",
+          "upspeed": "0"
+        },
+        "icon": "",
+        "type": 1
+      },
+      {
+        "mac": "86:F6:57:9C:8B:8E",
+        "oname": "",
+        "isap": 0,
+        "parent": "",
+        "authority": {
+          "wan": 1,
+          "pridisk": 0,
+          "admin": 1,
+          "lan": 1
+        },
+        "push": 0,
+        "online": 1,
+        "name": "86:F6:57:9C:8B:8E",
+        "times": 0,
+        "ip": [
+          {
+            "downspeed": "1071",
+            "online": "22832",
+            "active": 1,
+            "upspeed": "479",
+            "ip": "192.168.31.67"
+          }
+        ],
+        "statistics": {
+          "downspeed": "1071",
+          "online": "22832",
+          "upspeed": "479"
+        },
+        "icon": "",
+        "type": 1
+      },
+      {
+        "mac": "54:EF:44:53:CD:27",
+        "oname": "Mijia_Hub_V2-CD27",
+        "isap": 0,
+        "parent": "",
+        "authority": {
+          "wan": 1,
+          "pridisk": 0,
+          "admin": 1,
+          "lan": 1
+        },
+        "push": 0,
+        "online": 1,
+        "name": "Mijia_Hub_V2-CD27",
+        "times": 0,
+        "ip": [
+          {
+            "downspeed": "0",
+            "online": "22888",
+            "active": 1,
+            "upspeed": "0",
+            "ip": "192.168.31.193"
+          }
+        ],
+        "statistics": {
+          "downspeed": "0",
+          "online": "22888",
+          "upspeed": "0"
+        },
+        "icon": "",
+        "type": 2
+      },
+      {
+        "mac": "DA:5E:7B:02:6E:5A",
+        "oname": "",
+        "isap": 0,
+        "parent": "",
+        "authority": {
+          "wan": 1,
+          "pridisk": 0,
+          "admin": 1,
+          "lan": 1
+        },
+        "push": 0,
+        "online": 1,
+        "name": "DA:5E:7B:02:6E:5A",
+        "times": 0,
+        "ip": [
+          {
+            "downspeed": "5505",
+            "online": "1149",
+            "active": 1,
+            "upspeed": "1292",
+            "ip": "192.168.31.212"
+          }
+        ],
+        "statistics": {
+          "downspeed": "5505",
+          "online": "1149",
+          "upspeed": "1292"
+        },
+        "icon": "",
+        "type": 1
+      },
+      {
+        "mac": "58:41:46:F3:1B:DA",
+        "oname": "mxiang_camera_c500ch",
+        "isap": 0,
+        "parent": "",
+        "authority": {
+          "wan": 1,
+          "pridisk": 0,
+          "admin": 1,
+          "lan": 1
+        },
+        "push": 0,
+        "online": 1,
+        "name": "mxiang_camera_c500ch",
+        "times": 0,
+        "ip": [
+          {
+            "downspeed": "0",
+            "online": "22890",
+            "active": 1,
+            "upspeed": "0",
+            "ip": "192.168.31.156"
+          }
+        ],
+        "statistics": {
+          "downspeed": "0",
+          "online": "22890",
+          "upspeed": "0"
+        },
+        "icon": "",
+        "type": 2
+      },
+      {
+        "mac": "EC:41:18:69:5D:4E",
+        "oname": "MiAiSoundbox-LX06",
+        "isap": 0,
+        "parent": "",
+        "authority": {
+          "wan": 1,
+          "pridisk": 0,
+          "admin": 1,
+          "lan": 1
+        },
+        "push": 0,
+        "online": 1,
+        "name": "MiAiSoundbox-LX06",
+        "times": 0,
+        "ip": [
+          {
+            "downspeed": "0",
+            "online": "22883",
+            "active": 1,
+            "upspeed": "0",
+            "ip": "192.168.31.210"
+          }
+        ],
+        "statistics": {
+          "downspeed": "0",
+          "online": "22883",
+          "upspeed": "0"
+        },
+        "icon": "device_list_mi.png",
+        "type": 1
+      },
+      {
+        "mac": "98:E2:55:68:29:54",
+        "oname": "CLO_98e255682954",
+        "isap": 0,
+        "parent": "",
+        "authority": {
+          "wan": 1,
+          "pridisk": 0,
+          "admin": 1,
+          "lan": 1
+        },
+        "push": 0,
+        "online": 1,
+        "name": "CLO_98e255682954",
+        "times": 0,
+        "ip": [
+          {
+            "downspeed": "0",
+            "online": "22894",
+            "active": 1,
+            "upspeed": "0",
+            "ip": "192.168.31.211"
+          }
+        ],
+        "statistics": {
+          "downspeed": "0",
+          "online": "22894",
+          "upspeed": "0"
+        },
+        "icon": "",
+        "type": 1
+      }
+    ],
+    "code": 0
+  },
+  "网络信息": {
+    "_err": "<HTTPError 404: 'Not Found'>"
+  },
+  "WAN": {
+    "_err": "<HTTPError 404: 'Not Found'>"
+  },
+  "DHCP": {
+    "_err": "<HTTPError 404: 'Not Found'>"
+  },
+  "WiFi高级": {
+    "_err": "<HTTPError 404: 'Not Found'>"
+  },
+  "已连接设备": {
+    "_err": "<HTTPError 404: 'Not Found'>"
+  },
+  "QoS": {
+    "_err": "<HTTPError 404: 'Not Found'>"
+  },
+  "防火墙": {
+    "_err": "<HTTPError 404: 'Not Found'>"
+  },
+  "系统信息": {
+    "_err": "<HTTPError 404: 'Not Found'>"
+  },
+  "UPnP": {
+    "_err": "<HTTPError 404: 'Not Found'>"
+  },
+  "路由表": {
+    "_err": "<HTTPError 404: 'Not Found'>"
+  }
+}

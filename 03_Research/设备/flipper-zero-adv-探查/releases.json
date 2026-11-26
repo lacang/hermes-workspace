@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://api.github.com/repos/0xhalloween/Flipper-Zero-ESP32-ADV/releases/329693834",
+    "assets_url": "https://api.github.com/repos/0xhalloween/Flipper-Zero-ESP32-ADV/releases/329693834/assets",
+    "upload_url": "https://uploads.github.com/repos/0xhalloween/Flipper-Zero-ESP32-ADV/releases/329693834/assets{?name,label}",
+    "html_url": "https://github.com/0xhalloween/Flipper-Zero-ESP32-ADV/releases/tag/Latest",
+    "id": 329693834,
+    "author": {
+      "login": "0xhalloween",
+      "id": 262370229,
+      "node_id": "U_kgDOD6NztQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/262370229?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/0xhalloween",
+      "html_url": "https://github.com/0xhalloween",
+      "followers_url": "https://api.github.com/users/0xhalloween/followers",
+      "following_url": "https://api.github.com/users/0xhalloween/following{/other_user}",
+      "gists_url": "https://api.github.com/users/0xhalloween/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/0xhalloween/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/0xhalloween/subscriptions",
+      "organizations_url": "https://api.github.com/users/0xhalloween/orgs",
+      "repos_url": "https://api.github.com/users/0xhalloween/repos",
+      "events_url": "https://api.github.com/users/0xhalloween/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/0xhalloween/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "node_id": "RE_kwDOSby7nM4TprqK",
+    "tag_name": "Latest",
+    "target_commitish": "main",
+    "name": "Flipper Zero Meets ESP32 v0.5 beta",
+    "draft": false,
+    "immutable": false,
+    "prerelease": false,
+    "created_at": "2026-05-26T20:43:38Z",
+    "updated_at": "2026-05-26T20:52:57Z",
+    "published_at": "2026-05-26T20:52:57Z",
+    "assets": [
+
+    ],
+    "tarball_url": "https://api.github.com/repos/0xhalloween/Flipper-Zero-ESP32-ADV/tarball/Latest",
+    "zipball_url": "https://api.github.com/repos/0xhalloween/Flipper-Zero-ESP32-ADV/zipball/Latest",
+    "body": "Apps - not supported yet...\r\n\r\nSubGhz - supported (may or not some crashes or ram hiccups)\r\n\r\nNFC - RFID2, NFC and PN532\r\n\r\nIR - Internal and Infrared M5Unit\r\n\r\nNRF24 - WiFi\r\n\r\nBad USB\r\n\r\nImportant: Download the sdcard.zip and put the entire folder on the root directory of the micro sd card.\r\n\r\nBattery details are not accurate yet.\r\n\r\nGo support the Sor3nt ESP32 Port\r\n[sdcard.zip](https://github.com/user-attachments/files/28284015/sdcard.zip)\r\n\r\nFor the bin files go to /build_carpduter or /build_cardputer_adv and find the file name flipper-m5cardputer/adv.bin"
+  }
+]

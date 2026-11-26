@@ -1,0 +1,57 @@
+{
+  "bsd": 0,
+  "info": [
+    {
+      "ifname": "wl1",
+      "channelInfo": {
+        "bandwidth": "20",
+        "bandList": [
+          "20",
+          "40"
+        ],
+        "channel": 4
+      },
+      "encryption": "mixed-psk",
+      "bandwidth": "20",
+      "kickthreshold": "0",
+      "status": "1",
+      "mode": "Master",
+      "ssid": "Xiaomi_AEA1",
+      "weakthreshold": "0",
+      "device": "wifi1.network1",
+      "ax": "1",
+      "hidden": 0,
+      "password": "mmmmmmmm",
+      "channel": "4",
+      "txpwr": "max",
+      "weakenable": "0",
+      "txbf": "0",
+      "signal": -95
+    },
+    {
+      "ifname": "wl0",
+      "channelInfo": {
+        "bandwidth": "nil",
+        "bandList": [],
+        "channel": 161
+      },
+      "encryption": "mixed-psk",
+      "bandwidth": "nil",
+      "kickthreshold": "0",
+      "status": "1",
+      "mode": "Master",
+      "ssid": "Xiaomi_AEA1_5G",
+      "weakthreshold": "0",
+      "device": "wifi0.network1",
+      "ax": "1",
+      "hidden": 0,
+      "password": "mmmmmmmm",
+      "channel": "0",
+      "txpwr": "max",
+      "weakenable": "0",
+      "txbf": "0",
+      "signal": -94
+    }
+  ],
+  "code": 0
+}

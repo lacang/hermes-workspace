@@ -1,0 +1,8 @@
+# Name,   Type, SubType,  Offset,    Size
+# 16MB 适配(C152): 固件 6.86MB, 双 OTA 各 7MB(0x700000); storage 1.875MB
+nvs,      data, nvs,      0x9000,    0x6000
+otadata,  data, ota,      0xf000,    0x2000
+phy_init, data, phy,      0x11000,   0x1000
+ota_0,    app,  ota_0,    0x20000,   0x700000
+ota_1,    app,  ota_1,    0x720000,  0x700000
+storage,  data, fat,      0xe20000,  0x1e0000

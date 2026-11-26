@@ -695,3 +695,15 @@ T3DIAG ap=1 sta=1 nat=0 wifi=3 naptRet=0 naptErr=0xffffffff wait=2100ms staIp=19
 - 结论：卡在 WiFi 初始化层（既没连上热点也没回落 AP），不是配置未生效；与前两次强制 AP 未广播实测一致，这块无 PSRAM 的 ADV WiFi 层起不来。需要物理断电重启抓启动日志，或换有 PSRAM 的 StickS3 复测同一配置。
 - 其他：任务 `8b5d7825687c`（破第一下启动-BLE 开机自启）已禁用：`enabled=False`、`state=cancelled`、清除 run_claim/fire_claim，避免重复占串口。
 - 真机报告：`/opt/data/cron/output/9a7f86b0cf95/真机报告.md`。
+
+## 2026-11-26 14:36 刷回干净逐条全量汉化成品包（job ade8c8351b4b）
+- 背景：为验证 WiFi/BLE/自动化，板上刷过 STA 自启测试包、BLE 开机自启测试包；用户 11-26 确认不在家、不换 S3、当前硬件自动化读屏做不通，要求恢复干净成品状态。
+- 目标包（唯一允许刷入）：`Bruce-汉化逐条全量-v1.17-zh-full.bin`，5,028,816 字节，MD5 `fb303407cfd4e1f2c9d1cc43b9f9f122`，SHA256 `7e316d88b92978d6db0b991c88a9a6a58c19ee5cf5c1935cf72de26af7693940`（本地 stat/md5sum/sha256sum 三项实测一致）。最新逐条全量汉化成品，705 条界面文字逐条核对、字典 1231 条、字节命中 1231/1231、字库零缺失。
+- 严禁刷入：STA自启、BLE开机自启、任何带 setter 改动的包——本次全部未碰。
+- 设备：Cardputer ADV，MAC b8:1f:3f:70:c4:68（chip_id 实测，与台账一致），串口 /dev/cu.usbmodem14201；刷前 ps 确认无残留 esptool 进程。
+- 流程：本地核包三项一致 → scp 到 Mac ~/bruce_zh_final.bin（两端 size/md5 一致）→ chip_id 核 MAC → `python3 -m esptool --chip esp32s3 --port /dev/cu.usbmodem14201 --after hard_reset write_flash --verify 0x0 ~/bruce_zh_final.bin`。
+- 刷机证据：`Wrote 5028816 bytes (3091658 compressed) ... in 27.5 seconds` + `Hash of data verified.` + `-- verify OK (digest matched)` + `Hard resetting via RTS pin...`，rc=0（原始日志 /opt/data/cache/scratch/bruce_restore_flash.log）。回读靠 --verify 的 digest matched，未做运行态独立 read_flash（超时，按约定不算障碍）。
+- 刷后：再 chip_id 读 MAC 不变、芯片在线、正常启动；未开串口读日志（避免 DTR/RTS 拉进下载模式）。包内静态串检查：addWifiCredential/setWifiAtStartup/VERIFY-WEBUI/STA_AUTO/BLE_AUTO 命中均 0，中文逐条全量汉化串（设置28/文件21/应用11/红外14/扫描26）均在，确认干净成品、无测试改动。
+- 设备当前固件：干净的 Bruce 逐条全量汉化成品 v1.17（1231 条逐条全量包），不含 STA/BLE 自启测试改动。
+- 真机报告：`/opt/data/cron/output/ade8c8351b4b/真机报告.md`。屏幕中文排版目视确认需下次接采集卡看图，本次未做物理看屏。
+- 边界：未改源码、未重编、未碰错误测试包、未动其他 cron、未改生产配置；凭据未回显、未写入报告/台账。

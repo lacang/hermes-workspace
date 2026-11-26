@@ -707,3 +707,13 @@ T3DIAG ap=1 sta=1 nat=0 wifi=3 naptRet=0 naptErr=0xffffffff wait=2100ms staIp=19
 - 设备当前固件：干净的 Bruce 逐条全量汉化成品 v1.17（1231 条逐条全量包），不含 STA/BLE 自启测试改动。
 - 真机报告：`/opt/data/cron/output/ade8c8351b4b/真机报告.md`。屏幕中文排版目视确认需下次接采集卡看图，本次未做物理看屏。
 - 边界：未改源码、未重编、未碰错误测试包、未动其他 cron、未改生产配置；凭据未回显、未写入报告/台账。
+
+## 2026-11-26 16:31 串口死结 USB 配置转向（job 6bc0f4db3eb0，本地完成，未刷机）
+- 背景：调研 job da1a91e2dc22 转向结论——一开串口进 boot 0x23 很可能是 USB 编译配置问题，不是硬件死锁；改 USB 配置而非查内存。
+- 改动：`boards/m5stack-cardputer/m5stack-cardputer.ini:33` 把 `-DARDUINO_USB_CDC_ON_BOOT`(=1) 改为 `-DARDUINO_USB_CDC_ON_BOOT=0`，让 `Serial` 从 native USB-CDC/JTAG 走 UART0；`ARDUINO_USB_MODE=1` 保持不动（已知它 1→0 是失败死结）。备份 `m5stack-cardputer.ini.bak_cdc_20261126_163624`，可回滚。
+- 编译证据：基线新鲜 `-v` 构建 `-DARDUINO_USB_CDC_ON_BOOT` + `-DARDUINO_USB_MODE=1`（Serial 走 USB-CDC）；clean 全量重建（8m27s）后增量 `-v` 确认变为 `-DARDUINO_USB_CDC_ON_BOOT=0`。基于干净 1231 条逐条全量汉化源码，未回退译文。
+- 新包（本地+暂存设备目录，未刷）：`Bruce-汉化逐条全量-v1.17-zh-cdc0-full.bin`，5,023,328 B，sha256 `bb6bc4868b3b7cbc9c2a7c29899ed659477b07b4480d2b6f8636ddd187bf8db2`，md5 `c113a343f4da101e5ae59dcac9037e3f`，比基线小 5,488 B（去 USB-CDC 代码）。基线包 `fb303407cfd4e1f2c9d1cc43b9f9f122`（5,028,816 B）为唯一回滚点，未动。
+- 译文零回退（本地已验）：源码译文哈希改前改后 diff 无差异；成品字节抽验 magic 双 0xE9、抽验 1166/1166 中文字节两包全命中、基线有新包无=0。
+- **刷机与硬指标全未完成（卡物理边界）**：容器无串口，ssh mac 两次 `Connection timed out during banner exchange`、宿主 2222 有 42 CLOSE-WAIT（半死隧道，服务器侧无活跃会话可杀、只能 Mac 重建）。故未刷机、未做"开串口"实验、未拿命令回包——两项硬指标（开串口不进 boot 0x23 / info 有真回包）均缺，不编造。
+- 下一步：用户 Mac 上重建 `caffeinate+while ssh -R 2222` 自愈隧道后，用预置 `bruce_cdc0_verify.py`（job 输出目录）一键刷机+开串口+info 回包验证。风险提示：CDC_ON_BOOT=0 后 CLI 在 UART0，USB 口可能本就拿不到 CLI，需 USB-UART 接 UART0 验证；若仍进 boot 0x23 或无回包，按基线 fb303407 刷回。
+- 真机报告：`/opt/data/cron/output/6bc0f4db3eb0/真机报告.md`。未碰生产配置/其他 cron/汉化回滚。

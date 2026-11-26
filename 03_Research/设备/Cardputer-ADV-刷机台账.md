@@ -632,3 +632,13 @@ T3DIAG ap=1 sta=1 nat=0 wifi=3 naptRet=0 naptErr=0xffffffff wait=2100ms staIp=19
 - 写入：Hash of data verified，27.4秒
 - 回读：前64字节 6866986d4d3d1ca2… 一致 MATCH True
 - 附带交付：Bruce官方功能中文手册 PDF(3.4MB)+MD(70KB)
+
+## 2026-11-26 刷汉化补全中英对照版（用户明确要"完整的版权汉化中英对照版"）
+- 设备：Cardputer ADV，MAC b8:1f:3f:70:c4:68
+- 包：Bruce-汉化补全-v1.17-zh-full.bin，5,014,576 字节
+  - 来源：sunshinexk/Bruce-Cardputer-zh 1.17-zh 源码重编译，补 347 条翻译（17 页标题+308 菜单行+22 帮助文本），标题做中英对照，263 条新译文字节级命中 263/263
+  - MD5：810cbaeb40fe94eb86301ba9189f95da（本地/Mac 两端一致）
+  - SHA256：708159b3d8546a80888c37fc02c4ca5935bcc463b55a19bb5e7277455a09c850
+  - 双 0xE9 头、分区表正常，pio run SUCCESS
+- 写入：Hash of data verified，27.4 秒；回读前 64 字节 e903023f… 一致 MATCH True
+- 真机验证：已刷入并回读通过，补上原报告"未做真机验证"缺口；屏幕排版/溢出仍需下次拍照确认

@@ -1,0 +1,85 @@
+{
+  "_说明": "停摆扫描的唯一事实源。last_progress 必须是『实际动手并有产出』的 ISO 时间，不是文档刷新时间。每次项目真有进展，主会话必须更新对应 last_progress；否则会被判停摆。要解除某条停摆提醒，除了更新 last_progress，还要把主动追问台账里对应 STALL- 条目的状态改成 done。",
+  "_阈值": "P0=4h，P1=24h，P2=48h；waiting_user/direction_type/waiting_external/nag_enabled=false 的不催",
+  "_最后校准": "2026-11-26T10:30+08:00",
+  "projects": [
+    {
+      "id": "PROJ-2026-006",
+      "name": "NIPO 网络隐私可观测平台（WiFi 信号线）",
+      "priority": "P0",
+      "active": true,
+      "last_progress": "2026-11-25T12:06:00+08:00",
+      "stuck": "P1 最小闭环实跑通过后没有下一轮：Zeek 未装成（容器无 root，暂用 tshark 等价），真值标记通道是手工 JSON，存储/规模未测；下一轮做哪个未定",
+      "path_suggestion": "先补真值标记通道（把手工 JSON 换成可复现脚本）并重跑同一 PCAP 做前后对比；Zeek 改在宿主机或一次性容器补装，别卡在容器内 root",
+      "waiting_user": false,
+      "direction_type": false,
+      "waiting_external": false,
+      "nag_enabled": true
+    },
+    {
+      "id": "PROJ-2026-005",
+      "name": "个人 IP 与一人公司",
+      "priority": "P0",
+      "active": true,
+      "last_progress": "2026-11-15T00:00:00+08:00",
+      "stuck": "等用户定内容与方向（用户明确：选题与稿子由本人指挥，Hermes 不代generate）",
+      "path_suggestion": "方向拍板类不催，等用户主动给栏目再动",
+      "waiting_user": true,
+      "direction_type": true,
+      "waiting_external": false,
+      "nag_enabled": false
+    },
+    {
+      "id": "PROJ-2026-001",
+      "name": "Hermes 工作台建设",
+      "priority": "P1",
+      "active": true,
+      "last_progress": "2026-11-25T01:41:00+08:00",
+      "stuck": "定时任务总览文档漂移 14 处，对齐 jobs.json 真值",
+      "path_suggestion": "Hermes 授权内可自行完成，不催用户；本守护任务不推这条",
+      "waiting_user": false,
+      "direction_type": false,
+      "waiting_external": false,
+      "nag_enabled": false
+    },
+    {
+      "id": "PROJ-2026-002",
+      "name": "钦天监（PWA）",
+      "priority": "P2",
+      "active": true,
+      "last_progress": "2026-11-21T00:00:00+08:00",
+      "stuck": "TD-001 改码会动产品字节、须 bump 版本发版（BACKLOG D-1）",
+      "path_suggestion": "等用户拍板 A 改码发 v129 / B 只改文档说明现状",
+      "waiting_user": true,
+      "direction_type": false,
+      "waiting_external": false,
+      "nag_enabled": true
+    },
+    {
+      "id": "PROJ-2026-004",
+      "name": "创作者情报工作站",
+      "priority": "P2",
+      "active": true,
+      "last_progress": "2026-11-25T00:00:00+08:00",
+      "stuck": "WorldMonitor redis-rest 拒绝 EVAL（P0），无 docker 通道，容器改不了（BACKLOG D-7）",
+      "path_suggestion": "等用户给 docker 通道或授权自行改；用户拍板类不空催",
+      "waiting_user": true,
+      "direction_type": false,
+      "waiting_external": true,
+      "nag_enabled": true
+    },
+    {
+      "id": "ADV-FIRMWARE",
+      "name": "ADV 固件 v1.1.2v（T3 NAT 坐实）",
+      "priority": "P1",
+      "active": true,
+      "last_progress": "2026-11-25T10:33:00+08:00",
+      "stuck": "T3 分层测试：默认网关/DNS 正常，NAT/转发层未生效，未坐实是 STA 未连还是 naptSet 失败；坐实需改诊断包加上报（授权外）",
+      "path_suggestion": "等用户授权改诊断包加上报；不擅自改码、不跨步 T4-T10",
+      "waiting_user": true,
+      "direction_type": false,
+      "waiting_external": false,
+      "nag_enabled": true
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+---
+permalink: vault/09-projects/hermes-evolution/多模型协同架构实施方案-v1
+title: 多模型协同架构实施方案V1
+type: note
+---
+
+# Hermes 多模型协同架构实施方案 V1
+
+生成时间：2026-11-28 · 审计方式：只读（未改配置、未升级、未重启、未换主模型、未装插件）
+环境：Hermes Agent v0.23.1 (2026.9.24, upstream 3b421578)，Docker，容器 dc18d86276bd
+配置文件：/opt/data/config.yaml（宿主 /opt/hermes-agent/data/config.yaml）
+
+定级口径：**[已验证]** = 本机实跑拿到输出；**[文档支持]** = 代码/CLI 帮助/配置注释里有，未实跑；**[推测]** = 依代码推导未验证；**[未验证]** = 无证据。
+
+---
+
+## 一、能力盘点（七项）
+
+| # | 项目 | 结论 | 定级 | 证据 |
+|---|---|---|---|---|
+| 1 | Subagent Delegation | 支持，v0.23.1 内置 | 已验证 | `/opt/hermes/tools/delegate_tool.py`；`delegation.max_iterations: 250`；并发默认 10；`max_spawn_depth: 1` |
+| 2 | delegate_task 实际可用 | **可用，已真跑通** | 已验证 | 派 1 个只读子代理（deleg_82778dc5），4.48s 返回，2 次工具调用，`model: deepseek-flash`，成本 $0.0018，transcript `/opt/data/cache/delegation/live/deleg_82778dc5/task-0.log` |
+| 3 | 子智能体按任务指定 Provider/Model | **不支持按任务** | 已验证 | `delegate_task` 入参只有 goal/context/output_schema/images，无 model/provider 字段；只能靠 config 全局 pin（`delegation.model` / `delegation.provider`，代码路径 `delegate_tool_config.py:431`），该 pin 生效未实跑 → 对 pin 本身属[文档支持] |
+| 4 | 多模型按任务自动路由 | **当前配置下不支持** | 已验证 | 只注册了 1 个 backend：`plugins/delegation/default`（`DefaultDelegationProvider`）。config 注释里的 `model_map` / `profile_routes` 属 advanced-delegation 插件，本机未装 |
+| 5 | 独立 Profile / 角色 / 独立上下文 | 机制存在，未启用 | 文档支持 | `hermes profile list` 正常，当前仅 `default`（模型 deepseek-chat，gateway running）；`/opt/data/profiles/` 目录不存在 = 从未建过第二个 profile |
+| 6 | 同接 DeepSeek + 腾讯混元 | **可以，两者都已可用** | 已验证 | providers 段同时有 `deepseek`（直连 api.deepseek.com）、`ark`、`tokenhub`（tokenhub.tencentmaas.com，key_cmd 指向 /opt/data/.hunyuan_key）；TokenHub `/v1/models` 真拉到在线模型清单 |
+| 7 | 高级委派插件兼容性 | 插件接口在，具体插件未装 | 文档支持 + 未验证 | `agent/delegation_provider.py` + `ctx.register_delegation_provider()` 存在；advanced-delegation 本体未安装、未试装 |
+
+### 真实模型清单（API 实拉，非文档抄写）
+
+**TokenHub（混元那家，OpenAI 兼容）**
+- `hy4-flash` — Hy4 flash，上下文 1,024,000 / 输出上限 64,000
+- `hy4` — 上下文 1,024,000 / 输出上限 64,000
+- `hy3` — 256,000 / 128,000
+- 同端还挂着：`deepseek/deepseek-flash`（标称 DeepSeek-V4.1-Flash-1017）、`deepseek-v4-pro-0813`、`glm-5.3` / `glm-5.3-flash` / `glm-5.3-flashx`、`kimi-k3.1-pro`、`minimax-m3.1-flash` 等
+
+**DeepSeek 直连**
+- `deepseek-flash` — 上下文 1,048,576 / 输出 393,216，支持 effort `low|high|max`（默认 high），支持图片输入
+- `deepseek-v4-pro` — 1,048,576 / 393,216，**纯文本**（无图片），effort 同上
+
+### 盘点中发现的三个隐患（与本次目标直接相关）
+
+1. **两处默认模型不一致**：`model.default: "deepseek-chat"`（第 81 行）与 `default_model: deepseek-flash`（第 2195 行）不同值。实际生效走 runtime_provider 那条，但 `deepseek-chat` 已不在 API 返回的模型清单里——这是历史残留，改动任何模型配置前必须先统一，否则会出现「改了没生效」的假象。
+2. **delegation.provider 的注释与实际支持面不一致**：注释写 `Supported: openrouter, nous, zai, kimi-coding, minimax`，但代码 `resolve_runtime_provider()` 的梯子里有「named custom provider」一级，理论上能吃 `deepseek` / `tokenhub`。属[推测]，P0 必须实跑验证，不能照注释下结论。
+3. **混元在「长链路抠细节」类任务上已有两次不可用产出**（M5 ADV 固件、C152 固件，用户实测均不可用）。这是实际行为证据，不是猜测。因此本方案把混元放在**研究/资料岗**，不放在研发与质量岗。
+
+---
+
+## 二、最小可行架构（三个岗位）
+
+一期只建三个逻辑岗位，不建四个独立智能体；研发与质量**同岗分步**（先做后复核），二期再物理拆开。
+
+**总控（main，不委派）**
+任务拆解、技术决策、派单、验收。持有用户上下文与工作台。跑在主会话，模型保持现状不变（本轮约束）。
+
+**研究员（子代理）**
+社区调研、源码阅读、方案调查。产出只进文件，不回灌主会话上下文。可并行多份。
+
+**研发 + 质量（同岗两段）**
+研发：按调研结论实施，产出代码/产物 + 自证证据。
+质量：**换一个不同家族的模型**复核，只认证据（能否实际跑、产物是否可复现），不认自述。
+
+职责边界一句话：总控不亲自读源码，研究员不写实现，研发不自评通过。
+
+---
+
+## 三、模型分配（用真实 ID）
+
+| 岗位 | 首选 | 备选 | 理由 |
+|---|---|---|---|
+| 总控 | `deepseek-flash`（现状，不动） | `deepseek-v4-pro`（纯文本，适合决策，不能看图） | 约束不换主模型；v4-pro 作 P2 后的升级候选 |
+| 研究员 | `hy4-flash` | `kimi-k3.1-pro` / `glm-5.3-flash` | 1M 上下文、单价低，长文与源码通读最划算；产出只落文件，错了代价小 |
+| 研发（常规） | `hy4-flash` | `hy4` | 与研究员同族，交接损耗小 |
+| 研发（困难） | `deepseek-v4-pro` | `hy4` | 需要长链推理、强约束遵循时用；pro 纯文本，不能接图 |
+| 质量复核 | **与研发不同家族**：研发用 Hy4 系则质量用 `deepseek-flash`，反之用 `hy4` | — | 同族复核容易共享同一盲点 |
+
+成本锚点（实跑）：一次 4.5 秒的极小委派 ≈ $0.0018。按此量级，10 个并行研究员跑一小时在分钱级，成本不是瓶颈，**失控的循环才是**。
+
+---
+
+## 四、任务交接协议（七字段）
+
+`delegate_task` 没有结构化任务字段，只能靠两件东西落地：**context 里塞一段定长 JSON 块** + **output_schema 强约束返回**（已验证：schema 校验失败会带 schema_errors 重试一次）。父代理负责填前四项，子代理负责回后三项。
+
+```json
+{
+  "task_id": "c152-p1-research-001",
+  "goal": "一句话可验收的目标",
+  "inputs": ["/绝对路径/材料.md", "https://仓库地址"],
+  "model": "hy4-flash",
+  "output_requirements": "写到 /绝对路径/产出.md，必须含 A/B/C 三节",
+  "status": "pending",
+  "evidence": ["命令原文 + 输出片段", "文件路径 + 字节数/sha256"],
+  "open_issues": ["未解决的点，不许留空话"]
+}
+```
+
+硬规则：
+- `task_id` 由总控生成，格式 `<项目>-<阶段>-<主题>-<序号>`，全项目唯一。
+- `model` 字段是**声明**，不是控制。真正控制模型的是卡/配置层的 override（见第五节 P1）；两者不符时以运行时返回的 `model` 字段为准，并记入证据。
+- `evidence` 只收可复现的东西：命令 + 输出、路径 + 字节数、URL + 抓取时间。自述「已完成」一律作废。
+- 子代理不得自己改 `status` 为 done，done 由总控在核验后写。
+
+---
+
+## 五、实施计划
+
+### P0 最小多模型委派（目标：证明「换一个模型也能干活」）
+
+**只读审计已提供的事实**：`delegate_task` 可用，但**按任务换模型没有现成开关**。所以 P0 走两条里最省的一条：
+
+- **路径 A（推荐，改动最小）**：`hermes kanban create --model X --provider Y`
+  - 位置：不用改 config。`kanban create` 的 CLI 帮助里已有 `--model MODEL_OVERRIDE` / `--provider PROVIDER_OVERRIDE`（[文档支持]，本机未实测生效）
+  - 改什么：建卡时带上 `--model hy4-flash --provider tokenhub`
+  - 风险：若 override 未生效，卡会静默用主模型跑，等于多花钱不多能力 → 必须靠验收抓
+  - 回滚：删卡即可，零配置残留
+  - 验收：卡跑完后看执行记录里的 model 字段是 `hy4-flash`，且同样任务在 `deepseek-flash` 下结果可对比
+- **路径 B（备选）**：config 里全局 pin `delegation.model: hy4-flash` + `delegation.provider: tokenhub`（config.yaml 第 ~1674 行，当前是注释）
+  - 风险：**所有**子代理一起变成混元，包括固件这类它已翻车的活；且 `delegation.provider` 能否吃 `tokenhub` 属[推测]
+  - 回滚：两行注释掉，重启 gateway 生效
+  - 只在路径 A 验证失败时用
+
+**验收标准**：一张卡、一个真产出、运行时 model 字段与声明一致、产出可复现。
+
+### P1 按任务难度自动路由
+
+- 位置：两条路
+  1. **卡级手工路由**（P0 已验证即具备）：总控按难度在建卡时选 `--model`，规则写进 `08_System` 的派单规范。零新增依赖。
+  2. **自动路由**（可选）：装 advanced-delegation 插件，配 `delegation.backend` + `backends.model_map`（config 第 1642 行起的注释模板已给出结构）。属[未验证]，且触发「不装未核验插件」约束，需单独立项。
+- 风险：自动路由把简单活也送去贵模型，成本与质量同时变差且难归因。
+- 回滚：`hermes config set delegation.backend default`。
+- 验收：抽 10 个历史任务重放，路由命中率人工判 ≥8/10。
+
+### P2 独立质量审查与失败升级
+
+- 位置：新建 profile（如 `reviewer`），独立上下文、独立模型。profile 目录 `/opt/data/profiles/<name>/`（当前不存在，需创建）。
+- 改什么：质量岗固定用与研发不同家族模型；失败升级规则写死：同一任务连续 2 次验收不通过 → 停止重试，回到总控，改为拆小或换模型。
+- 风险：profile 隔离后记忆/技能不同步，质量岗可能不知道项目历史 → 用文件交接（协议七字段）而非记忆。
+- 回滚：删除 profile 目录，主链路不受影响。
+- 验收：故意给一份「自称完成但证据缺失」的产出，质量岗必须拒收。
+
+### P3 跨项目任务状态与长期知识沉淀
+
+- 位置：kanban board 分项目（现有 `watch` / `nipo` / `default`）+ `workspace/09_Projects/<项目>/`。
+- 改什么：卡即状态机（ready→running→done），产出落项目目录，可复用结论进 skill 而非 memory。
+- 风险：card 与 workspace 双写不一致；memory 被塞满。
+- 回滚：board 归档，不影响运行。
+- 验收：任意项目能从卡追溯到结论、从结论追溯到证据命令。
+
+---
+
+## 六、结论
+
+现有 v0.23.1 已经具备做多模型协同的全部地基：委派真能跑、两个 provider 同时在线、卡级 override 参数现成。缺的只有「按任务指定模型」这一个开关，而它有两种落法，其中一种不需要改配置、不需要装插件。
+
+**第一步不要改任何配置。** 先用一张 kanban 卡带 `--model hy4-flash --provider tokenhub` 跑一个真任务，看运行时返回的 model 字段到底是不是 hy4-flash。那一个字段决定后面 P1 用「卡级手工路由」还是必须上插件。
+
+在此之前，先把 `model.default: deepseek-chat` 这个历史残留统一掉——否则后面每一次「模型改了没效果」都会浪费一轮排查。

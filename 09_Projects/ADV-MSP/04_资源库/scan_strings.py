@@ -42,7 +42,7 @@ UI_CALLS = [
     r"\bwidget_add_string_element\b", r"\bwidget_add_text_box_element\b",
     r"\bwidget_add_button_element\b", r"\bdialog_message\b", r"\bdialog_ex\b",
     r"\belements_multiline_text\b", r"\belements_text_scroll\b",
-    r"\bfuri_string_printf\b", r"\bfuri_string_cat_printf\b",
+    r"\bfuri_string_printf\b",
     r"\btext_box_set_text\b", r"\btext_input_set_header_text\b",
     r"\belements_button_left\b", r"\belements_button_right\b", r"\belements_button_center\b",
 ]
@@ -128,7 +128,7 @@ def _first_nonspace(line):
 
 
 def _brace_open_before(line, pos):
-    """pos 之前是否有一个未闭合的 '{'（跳过字符串/字符里的花括号）。"""
+    """pos 之前是否有未闭合的 '{'（跳过字符串/字符里的花括号）。返回 (bool, depth)。"""
     depth, i = 0, 0
     while i < pos:
         c = line[i]
@@ -149,7 +149,7 @@ def _brace_open_before(line, pos):
         elif c == "}":
             depth = max(0, depth - 1)
         i += 1
-    return depth > 0
+    return depth > 0, depth
 
 
 def menu_api_labels(line):
@@ -173,55 +173,104 @@ def menu_api_labels(line):
 
 
 def brace_labels(line, lookahead_lines):
-    """识别结构体/数组初始化块里的菜单 label：'{"文字", 标识符/&/[lambda}'。
-    要求：字面量前有未闭合的 '{'（排除函数调用参数逗号），前面是 '{' 或 ','，
-    后面是 ',' + 标识符/&/[。lookahead_lines 处理逗号后换行的多行数组。"""
+    """识别结构体/数组初始化块里的菜单 label。
+
+    规则（启发式，宁可多抓让下游人工筛）：
+      1. 字面量位于未闭合的 '{' 之内（排除函数调用参数逗号场景）；
+      2. 字面量前面（跳过空白）是 '{' 或 ','，即它是结构体某字段；
+      3. 同一元素内（到行尾或匹配 '}' 为止）至少出现一个 标识符/&/[lambda 回调记号；
+         —— 满足则元素里的所有字符串都算菜单/选项文案候选。
+     这样 {"Option A", cbA}、{"Title", "Subtitle", &icon} 都能抓到，
+     而 {"name", "value"}、纯字符串数组、命令行参数表会被排除。
+    """
     out = []
     for sm in STR_LIT.finditer(line):
         start, end = sm.span()
-        if not _brace_open_before(line, start):
+        open_ok, depth = _brace_open_before(line, start)
+        if not open_ok:
             continue
         j = start - 1
         while j >= 0 and line[j] in " \t":
             j -= 1
         if j < 0 or line[j] not in "{,":
             continue
-        k = end
-        while k < len(line) and line[k] in " \t":
-            k += 1
-        if k >= len(line) or line[k] != ",":
-            continue
-        k2 = k + 1
-        while k2 < len(line) and line[k2] in " \t":
-            k2 += 1
-        if k2 >= len(line):
-            tok = _first_token_of(lookahead_lines)
-        else:
-            tok = line[k2]
-        if tok and (tok.isalpha() or tok in "_&["):
+        # 元素尾部：扫描字面量之后直到该层 '}' 或逗号（含后续行 lookahead）
+        tail = line[end:]
+        if _element_has_callback(tail, depth, lookahead_lines):
             out.append((decode(sm.group(0)), sm.span()))
     return out
 
 
-def _first_token_of(lines):
-    for ln in lines:
-        if ln.strip() == "":
+CALLBACK_TOK = re.compile(r"[&\[A-Za-z_]")
+
+
+def _element_has_callback(tail, depth, lookahead_lines):
+    """tail 从元素内字符串结尾开始；depth 为该字面量处的大括号深度
+    （即元素开括号已计入）。
+
+    在元素内（深度 >= 当前深度，直到把该元素闭合的 '}'）找标识符/&/['['。
+    逗号在元素内只是字段分隔，不是元素结束。"""
+    seen_cb = False
+    i, n, st = 0, len(tail), None
+    while i < n:
+        c = tail[i]
+        if st == "str":
+            if c == "\\":
+                i += 2; continue
+            if c == '"':
+                st = None
+            i += 1; continue
+        if c == '"':
+            st = "str"; i += 1; continue
+        if c == "{":
+            depth += 1; i += 1; continue
+        if c == "}":
+            depth -= 1
+            if depth < 1:
+                return seen_cb
+            i += 1; continue
+        if c == ",":
+            # 元素内逗号：继续扫；元素外的逗号（深度已低于元素层）由 '}' 分支处理
+            i += 1; continue
+        if c in "&[" or c.isalpha():
+            seen_cb = True
+        i += 1
+    # 行尾未闭合，看后续行
+    for ln in lookahead_lines:
+        s = ln.strip()
+        if not s:
             continue
-        return _first_nonspace(ln)
-    return ""
+        if s.startswith("{"):
+            depth += 1
+            s = s[1:]
+        if s.startswith("}"):
+            depth -= 1
+            if depth < 1:
+                return seen_cb
+            s = s[1:]
+        # 剩余部分扫一遍有没有标识符/&/[
+        for ch in s:
+            if ch in "&[" or ch.isalpha():
+                return True
+    return seen_cb
 
 
 def function_tracker(lines):
-    """按行生成 (lineno, func_name) 映射的惰性追踪器。func_name 为启发式。"""
+    """按行生成 (lineno, func_name) 映射。func_name 为启发式：
+    某行以顶层 '{' 开头（且 '(' 出现在 '{' 之前）视为函数定义开始，
+    函数名取 '(' 前最后一个标识符；其余行继承当前函数。"""
     names = {}
     depth = 0
+    cur = "<top>"
     pending = None
     for idx, line in enumerate(lines):
         s = line
         # 跳过字符串/字符里的花括号
         opens = closes = 0
         i, n, st = 0, len(s), None
-        first_open = None
+        paren_before_brace = False
+        seen_paren = False
+        closed_paren = False
         while i < n:
             c = s[i]
             if st is None:
@@ -229,22 +278,32 @@ def function_tracker(lines):
                 if c == "'": st = "chr"; i += 1; continue
                 if c == "{":
                     opens += 1
-                    if first_open is None:
-                        first_open = i
+                    if not paren_before_brace and seen_paren:
+                        paren_before_brace = True
                 elif c == "}":
                     closes += 1
+                elif c == "(":
+                    seen_paren = True
+                elif c == ")":
+                    closed_paren = True
                 i += 1; continue
             if st in ("str", "chr"):
                 if c == "\\": i += 2; continue
                 if (st == "str" and c == '"') or (st == "chr" and c == "'"): st = None
                 i += 1; continue
-        # 函数名：深度从 0 变 1 且该行（或待定头）含 (
+        # 顶层开括号：视为函数定义（除非是已知控制流/声明）
         if opens > closes and depth == 0:
             head = s
-            if "(" not in s and pending is not None:
-                head = pending
-            name = _func_name_from(head)
-            names[idx + 1] = name if name else (pending or "<lambda/top>")
+            if paren_before_brace and closed_paren:
+                name = _func_name_from(head)
+                cur = name or "<lambda>"
+            elif paren_before_brace:
+                # 只开了 '(' 没关 ')'：参数换行，函数头还在上面
+                cur = pending or "<lambda>"
+            elif pending:
+                cur = pending
+            else:
+                cur = "<init>"
             pending = None
         elif opens == closes and "(" in s and "{" not in s and ";" not in s and depth == 0:
             nm = _func_name_from(s)
@@ -253,6 +312,7 @@ def function_tracker(lines):
         depth += opens - closes
         if depth < 0:
             depth = 0
+        names[idx + 1] = cur
     return names
 
 
@@ -337,6 +397,19 @@ def scan(root, mode, min_len, screen_w, cjk_threshold):
     return ui_rows, menu_rows, files
 
 
+DATA_LIKE = re.compile(
+    r"^(?:[0-9A-F]{2}(?::[0-9A-F]{2}){5}|[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-"
+    r"[0-9A-F]{4}-[0-9A-F]{12}|[A-Z0-9]+_[A-Z0-9_]+|[A-Z0-9]+[0-9]+[A-Z0-9]*|[0-9A-F]{2,})$"
+)
+
+
+def _data_hint(text, rel):
+    """明显不是可翻译菜单文案的数据表串（键名、枚举、MAC/UUID、JS 绑定）。"""
+    if "/js_" in rel:
+        return True
+    return bool(DATA_LIKE.match(text.strip()))
+
+
 def _make_row(rel, lineno, text, func, line, kind, line_lits, seen):
     dyn, tpl = dynamic_info(line, line_lits)
     w = cjk_width(text)
@@ -349,6 +422,8 @@ def _make_row(rel, lineno, text, func, line, kind, line_lits, seen):
         "dynamic": dyn, "width_cjk": round(w, 2),
         "width_risk": w > 20.0, "dup": dup,
     }
+    if kind == "brace_init":
+        row["data_hint"] = _data_hint(text, rel)
     if dyn:
         row["template"] = tpl
     return row

@@ -18,7 +18,7 @@ idf_component_register(
          "app_mimi.c" "mimi_pet.c" "mimi_motion.c" "font_mimi.c"
          "mimi_assets.c" "mimi_prepare.c" "mimi_pipeline.c" "mimi_render.c"
     INCLUDE_DIRS "."
-    REQUIRES esp_lcd esp_driver_spi esp_driver_i2c esp_driver_gpio esp_lvgl_port nvs_flash
+    REQUIRES esp_lcd esp_driver_spi esp_driver_i2c esp_driver_gpio esp_lvgl_port nvs_flash esp_lcd_touch_cst816s
              esp_timer esp_psram spi_flash esp_hw_support esp_system esp_common
              esp_wifi esp_netif esp_event lwip
              bt

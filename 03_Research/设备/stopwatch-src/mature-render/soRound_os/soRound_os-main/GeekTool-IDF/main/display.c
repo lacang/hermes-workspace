@@ -9,7 +9,7 @@
 #include "esp_lcd_panel_ops.h"
 #include "esp_lcd_panel_vendor.h"
 #include "esp_lcd_co5300.h"
-#include "esp_lcd_touch_cst9217.h"
+#include "esp_lcd_touch_cst816s.h"
 #include "esp_lvgl_port.h"
 #include "esp_log.h"
 #include "esp_heap_caps.h"
@@ -298,11 +298,11 @@ uint32_t display_request_frame(void) {
 bool display_frame_completed(uint32_t request){return display_frame_gate_done(&s_frame_gate,request);}
 bool touch_init(i2c_master_bus_handle_t i2c_bus, lv_display_t *disp) {
     esp_lcd_panel_io_handle_t tp_io = NULL;
-    esp_lcd_panel_io_i2c_config_t tp_io_cfg = ESP_LCD_TOUCH_IO_I2C_CST9217_CONFIG();
+    esp_lcd_panel_io_i2c_config_t tp_io_cfg = ESP_LCD_TOUCH_IO_I2C_CST816S_CONFIG();
     tp_io_cfg.scl_speed_hz = 400 * 1000;
-    // 非致命: C152 触摸 I2C 尚未适配,失败不能 abort 整个表盘
+    // 非致命: 触摸失败不能 abort 整个表盘
     if (esp_lcd_new_panel_io_i2c(i2c_bus, &tp_io_cfg, &tp_io) != ESP_OK) {
-        ESP_LOGW(TAG, "CST9217 panel io failed, continue without touch");
+        ESP_LOGW(TAG, "CST816S panel io failed, continue without touch");
         return false;
     }
 
@@ -316,14 +316,14 @@ bool touch_init(i2c_master_bus_handle_t i2c_bus, lv_display_t *disp) {
     };
     esp_lcd_touch_handle_t tp = NULL;
     // 非致命: 触摸探测失败不该 assert/重启,让表盘继续跑
-    esp_err_t terr = esp_lcd_touch_new_i2c_cst9217(tp_io, &tp_cfg, &tp);
+    esp_err_t terr = esp_lcd_touch_new_i2c_cst816s(tp_io, &tp_cfg, &tp);
     if (terr != ESP_OK) {
-        ESP_LOGW(TAG, "CST9217 touch probe failed (0x%x), continue without touch", terr);
+        ESP_LOGW(TAG, "CST816S touch probe failed (0x%x), continue without touch", terr);
         return false;
     }
 
     lvgl_port_touch_cfg_t touch_cfg = { .disp = disp, .handle = tp };
     if(!lvgl_port_add_touch(&touch_cfg)){ESP_LOGE(TAG,"Touch input allocation failed");return false;}
-    ESP_LOGI(TAG, "CST9217 touch ready");
+    ESP_LOGI(TAG, "CST816S touch ready");
     return true;
 }

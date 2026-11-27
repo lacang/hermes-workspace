@@ -129,6 +129,18 @@ void app_main(void) {
     audio_bus_init();
     s_i2c_bus = init_i2c();
     init_c152_io_expander(s_i2c_bus);   // C152: 先开IOE1电源轨+释放屏幕复位,否则物理黑屏
+    // C152 一次性 I2C 扫描: 打印总线上所有应答的7位地址,确认触摸/IMU 真实挂载
+    {
+        ESP_LOGI(TAG,"=== C152 I2C scan (internal SDA47/SCL48) ===");
+        int found=0;
+        for(uint8_t a=1;a<127;a++){
+            if(i2c_master_probe(s_i2c_bus,a,20)==ESP_OK){
+                ESP_LOGI(TAG,"I2C device @ 0x%02X",a);
+                found++;
+            }
+        }
+        ESP_LOGI(TAG,"=== I2C scan done, %d device(s) ===",found);
+    }
     imu_init();                     // 锁外预热传感器;稳定期由读取端检查,不阻塞 UI
     rtc_begin();
     rtc_sync_to_system();            // RTC → 系统时间(断电/无网也走时;之后 SNTP 会再校准并写回)

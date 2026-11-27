@@ -4,22 +4,25 @@
 #include "driver/i2c_master.h"
 
 // ---- 显示 QSPI(CO5300) ----
-#define LCD_QSPI_CS    12
-#define LCD_QSPI_PCLK  38
-#define LCD_QSPI_D0    4
-#define LCD_QSPI_D1    5
-#define LCD_QSPI_D2    6
-#define LCD_QSPI_D3    7
-#define LCD_RST        1            // ← 1.75C = GPIO1(非 C 是 39)
-#define LCD_TE         13           // 1.75C 官方原理图 LCD_TE
-#define LCD_H_RES      466
-#define LCD_V_RES      466
-#define LCD_GAP_X      0x06         // 列偏移(对应 set_gap(0x06,0))
+// C152/M5StopWatch 官方引脚(来自 M5GFX Panel_StopWatch,已验证能点亮);
+// 之前抄小智 1.75C 的 12/38/4/5/6/7 全错 → 像素写空气→黑屏不崩溃。
+#define LCD_QSPI_CS    39           // 官方 GPIO39:OLED CS
+#define LCD_QSPI_PCLK  40           // 官方 GPIO40:SCLK
+#define LCD_QSPI_D0    41           // 官方 GPIO41:IO0
+#define LCD_QSPI_D1    42           // 官方 GPIO42:IO1
+#define LCD_QSPI_D2    46           // 官方 GPIO46:IO2
+#define LCD_QSPI_D3    45           // 官方 GPIO45:IO3
+#define LCD_RST        -1           // 官方 pin_rst=NC,屏幕复位走 IOE1 G5(在 main.c 初始化)
+#define LCD_TE         38           // 官方 GPIO38:OLED TE
+#define LCD_H_RES      468
+#define LCD_V_RES      468
+#define LCD_GAP_X      0x06         // 官方 offset_x=6
 #define LCD_BITS_PER_PIXEL 16
 
-// ---- 触摸(CST9217,I2C) ----
-#define TOUCH_RST      2
-#define TOUCH_INT      11
+// ---- 触摸(I2C) ----
+// 官方 C152 用 CST816S(不是 CST9217): int=GPIO13, SDA47/SCL48, I2C_NUM_1
+#define TOUCH_RST      4            // 官方 IOE1 G4 = TP RST(main.c 供电序列里拉)
+#define TOUCH_INT      13           // 官方 GPIO13:touch INT
 
 // ---- I2C(触摸 / TCA9554 / 音频 codec 共用) ----
 // C152 (M5StopWatch) 内部 I2C: SDA=GPIO47 / SCL=GPIO48

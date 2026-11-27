@@ -146,22 +146,18 @@ void display_weather_mode(bool enabled) {
     }
 }
 
-/* CO5300 厂商初始化序列(QSPI 模式)—— 来自小智官方对本板的验证 */
+/* CO5300 厂商初始化序列 —— 来自官方 M5GFX Panel_StopWatch(已验证能点亮 C152)。
+   之前用 1.75C 的序列(0x3A/0x2A/0x2B 窗口等)在 C152 上不亮。 */
 static const co5300_lcd_init_cmd_t vendor_specific_init[] = {
-    {0xFE, (uint8_t[]){0x20}, 1, 0},
-    {0x19, (uint8_t[]){0x10}, 1, 0},
-    {0x1C, (uint8_t[]){0xA0}, 1, 0},
-    {0xFE, (uint8_t[]){0x00}, 1, 0},
+    {0x11, NULL, 0, 150},                       // Sleep out + delay
     {0xC4, (uint8_t[]){0x80}, 1, 0},
-    {0x3A, (uint8_t[]){0x55}, 1, 0},   // 16 bit/px
-    {0x35, (uint8_t[]){0x00}, 1, 0},   // TE on
+    {0x35, (uint8_t[]){0x80}, 1, 0},            // TE on
+    {0x44, (uint8_t[]){0x01, 0xD2}, 2, 0},      // Tear Effect Line = 0x1D2 = 466
     {0x53, (uint8_t[]){0x20}, 1, 0},
-    {0x51, (uint8_t[]){0xFF}, 1, 0},   // 亮度最大
-    {0x63, (uint8_t[]){0xFF}, 1, 0},
-    {0x2A, (uint8_t[]){0x00, 0x06, 0x01, 0xD7}, 4, 0},
-    {0x2B, (uint8_t[]){0x00, 0x00, 0x01, 0xD1}, 4, 600},
-    {0x11, NULL, 0, 600},              // sleep out
-    {0x29, NULL, 0, 0},                // display on
+    {0x20, NULL, 0, 0},
+    {0x36, (uint8_t[]){0x00}, 1, 0},
+    {0x51, (uint8_t[]){0xA0}, 1, 0},            // 亮度
+    {0x29, NULL, 0, 0},                         // Display on
 };
 
 /* CO5300 要求刷新窗口偶数对齐:x1/y1 向下取偶,x2/y2 向上取奇 */

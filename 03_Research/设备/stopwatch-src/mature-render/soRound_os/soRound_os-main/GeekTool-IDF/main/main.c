@@ -50,6 +50,65 @@ static i2c_master_bus_handle_t init_i2c(void) {
     return bus;
 }
 
+// C152 移植:M5IOE1 = PI4IOE5V6408(I2C 0x4F, 内部I2C SDA47/SCL48) 控制屏幕供电与复位。
+// soRound 面向小智1.75C 直连屏幕,但 C152 屏幕走 IO 扩展器:
+//   - pin7(物理G8) = PYB_L3B_EN 共享电源轨,必须拉高屏幕/音频才有电
+//   - pin4(物理G5) = CO5300 复位,必须先拉低再拉高释放
+// 不初始化这两脚 → 屏幕驱动日志说 ready,但物理黑屏(砖)。
+// 寄存器(PI4IOE5V6408): 0x03=MODE(1=输出), 0x05=OUT; 位号 = 物理G号-1。
+#define C152_IOE_ADDR     0x4F
+#define C152_IOE_REG_MODE 0x03   // 1=output
+#define C152_IOE_REG_OUT  0x05
+#define C152_IOE_REG_DRV  0x13   // 0=push-pull(正常驱动), 1=open-drain(高阻)
+#define C152_PIN_L3B      (1<<7) // 物理 G8 = PYB_L3B_EN 共享电源轨
+#define C152_PIN_RST      (1<<4) // 物理 G5 = CO5300 reset
+// 读-改-写: 与官方 bitOn/bitOff 一致,只动指定位,不误伤其他 GPIO
+static void c152_ioe_rmw(i2c_master_bus_handle_t bus, uint8_t reg, uint8_t mask, bool set) {
+    i2c_master_dev_handle_t dev = NULL;
+    i2c_device_config_t cfg = { .dev_addr_length = I2C_ADDR_BIT_LEN_7,
+        .device_address = C152_IOE_ADDR, .scl_speed_hz = 100000 };
+    if (i2c_master_bus_add_device(bus, &cfg, &dev) != ESP_OK) return;
+    uint8_t r = reg, val = 0;
+    if (i2c_master_transmit_receive(dev, &r, 1, &val, 1, 200) == ESP_OK) {
+        val = set ? (val | mask) : (val & ~mask);
+        uint8_t buf[2] = { reg, val };
+        i2c_master_transmit(dev, buf, 2, 200);
+    }
+    i2c_master_bus_rm_device(dev);
+}
+static void init_c152_io_expander(i2c_master_bus_handle_t bus) {
+    // 探测芯片: 读 UID 寄存器 0x00
+    i2c_master_dev_handle_t probe = NULL;
+    i2c_device_config_t pcfg = { .dev_addr_length = I2C_ADDR_BIT_LEN_7,
+        .device_address = C152_IOE_ADDR, .scl_speed_hz = 100000 };
+    if (i2c_master_bus_add_device(bus, &pcfg, &probe) != ESP_OK) {
+        ESP_LOGW(TAG, "C152 IOE1(0x4F) add dev fail, skip"); return;
+    }
+    uint8_t reg = 0x00, uid[2] = {0};
+    esp_err_t err = i2c_master_transmit_receive(probe, &reg, 1, uid, 2, 200);
+    i2c_master_bus_rm_device(probe);
+    if (err != ESP_OK) {
+        ESP_LOGW(TAG, "C152 IOE1(0x4F) not found (0x%x), skip", err); return;
+    }
+    // === 按官方 M5GFX Panel_StopWatch 上电序列逐条移植 ===
+    // 官方: 0x23=0x00 关 I2C sleep
+    c152_ioe_rmw(bus, 0x23, 0xFF, false);
+    // 官方掩码 0b10011101: IO1(MUX_CTR) IO4(TP RST) IO5(OLED RST) IO8(L3B_EN)
+    const uint8_t P = 0b10011101;
+    c152_ioe_rmw(bus, 0x13, P, false);   // DRV: push-pull(关高阻)
+    c152_ioe_rmw(bus, 0x03, P, true);    // MODE: output
+    // 官方 0x05 |= 0b10011001: 拉高 IO1,IO4,IO5,IO8 (先全部上电,含 TP/OLED 复位脚)
+    c152_ioe_rmw(bus, 0x05, 0b10011001, true);
+    vTaskDelay(pdMS_TO_TICKS(10));
+    // 官方: 拉低 IO4,IO5 (0b00011000) 复位 OLED + TP
+    c152_ioe_rmw(bus, 0x05, 0b00011000, false);
+    vTaskDelay(pdMS_TO_TICKS(8));
+    // 官方: 拉高 IO4,IO5 释放复位
+    c152_ioe_rmw(bus, 0x05, 0b00011000, true);
+    vTaskDelay(pdMS_TO_TICKS(2));
+    ESP_LOGI(TAG, "C152 IOE1 ready: MUX/L3B/OLED/TP rails on, reset released (官方序列)");
+}
+
 void app_main(void) {
     // sw 包含 OTA 和渲染看门狗调用 esp_restart；USB 调试复位要单独记录。
     // 结合OTA/渲染看门狗阶段日志区分原因；仅凭sw不能判断是哪条路径触发。
@@ -69,6 +128,7 @@ void app_main(void) {
 
     audio_bus_init();
     s_i2c_bus = init_i2c();
+    init_c152_io_expander(s_i2c_bus);   // C152: 先开IOE1电源轨+释放屏幕复位,否则物理黑屏
     imu_init();                     // 锁外预热传感器;稳定期由读取端检查,不阻塞 UI
     rtc_begin();
     rtc_sync_to_system();            // RTC → 系统时间(断电/无网也走时;之后 SNTP 会再校准并写回)

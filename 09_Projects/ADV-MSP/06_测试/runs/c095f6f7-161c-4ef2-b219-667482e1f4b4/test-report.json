@@ -1,0 +1,143 @@
+{
+  "schema": "adv-msp/test-report@1",
+  "run_id": "c095f6f7-161c-4ef2-b219-667482e1f4b4",
+  "manifest_id": "bruce-mock-fail",
+  "manifest_version": "1.17",
+  "commit": "2b6ba4d490bf",
+  "artifact_sha256": "c3de88c294d721497087f0e314099fcd8bfecc689cded2c9b13785519d9df4a4",
+  "started_at": "2026-11-28T05:39:11+08:00",
+  "finished_at": "2026-11-28T05:39:11+08:00",
+  "host": "mock",
+  "agent_verified": false,
+  "agent_mode": "mock",
+  "device_serial": null,
+  "tests": [
+    {
+      "name": "manifest_schema_valid",
+      "kind": "precondition",
+      "status": "pass",
+      "duration_ms": 0,
+      "evidence": "manifest 通过 firmware-manifest.schema 校验"
+    },
+    {
+      "name": "build_present",
+      "kind": "precondition",
+      "status": "fail",
+      "duration_ms": 0,
+      "evidence": "bytes 不一致: manifest 声明 4196，实际 4096",
+      "detail": {
+        "artifact": "bruce-dummy.bin",
+        "role": "app"
+      }
+    },
+    {
+      "name": "artifact_hash_match",
+      "kind": "precondition",
+      "status": "pass",
+      "duration_ms": 0,
+      "evidence": "sha256 一致: c3de88c294d721497087f0e314099fcd8bfecc689cded2c9b13785519d9df4a4",
+      "detail": {
+        "artifact": "bruce-dummy.bin",
+        "role": "app"
+      }
+    },
+    {
+      "name": "device_connected",
+      "kind": "device",
+      "status": "pass",
+      "duration_ms": 0,
+      "evidence": "发现设备: /dev/cu.usbmodemMOCK1",
+      "detail": {
+        "ports": [
+          {
+            "device": "/dev/cu.usbmodemMOCK1",
+            "description": "ESP32-S3 USB JTAG/serial (mock, 非真机)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "boot_log_clean",
+      "kind": "device",
+      "status": "pass",
+      "duration_ms": 0,
+      "evidence": "启动日志干净（3 行，无 Guru Meditation/rst:0x/watchdog）",
+      "detail": {
+        "lines": [
+          "entry 0x4007c25c",
+          "Bruce v1.17 starting",
+          "Cardputer ADV detected (TCA8418 I2C)"
+        ]
+      }
+    },
+    {
+      "name": "subghz-433",
+      "kind": "capability",
+      "status": "pass",
+      "duration_ms": 0,
+      "evidence": "manifest evidence 1 条，device comms 达标→L2",
+      "detail": {
+        "declared": "L1",
+        "evidence": [
+          "docs.m5stack.com Cap_CC1101 PinMap 表"
+        ]
+      }
+    },
+    {
+      "name": "wifi",
+      "kind": "capability",
+      "status": "pass",
+      "duration_ms": 0,
+      "evidence": "manifest evidence 1 条，device comms 达标→L2",
+      "detail": {
+        "declared": "L1",
+        "evidence": [
+          "ESP32-S3 datasheet Wi-Fi section"
+        ]
+      }
+    },
+    {
+      "name": "nfc-read",
+      "kind": "capability",
+      "status": "pass",
+      "duration_ms": 0,
+      "evidence": "manifest evidence 1 条，device comms 达标→L2",
+      "detail": {
+        "declared": "L1",
+        "evidence": [
+          "PN532/RC522 datasheet"
+        ]
+      }
+    }
+  ],
+  "capability_results": {
+    "subghz-433": {
+      "level_reached": "L2",
+      "basis": [
+        "device_connected",
+        "boot_log_clean"
+      ],
+      "declared": "L1"
+    },
+    "wifi": {
+      "level_reached": "L2",
+      "basis": [
+        "device_connected",
+        "boot_log_clean"
+      ],
+      "declared": "L1"
+    },
+    "nfc-read": {
+      "level_reached": "L2",
+      "basis": [
+        "device_connected",
+        "boot_log_clean"
+      ],
+      "declared": "L1"
+    }
+  },
+  "verdict": "FAIL",
+  "warnings": [
+    "提示: 'rst:0x' 作为脏关键词会命中正常 POWERON_RESET(rst:0x1) 行，建议收紧为 rst:0x10/重复 reset/panic 等异常复位"
+  ]
+}

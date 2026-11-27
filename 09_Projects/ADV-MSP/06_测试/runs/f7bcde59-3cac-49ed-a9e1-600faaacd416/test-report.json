@@ -1,0 +1,193 @@
+{
+  "schema": "adv-msp/test-report@1",
+  "run_id": "f7bcde59-3cac-49ed-a9e1-600faaacd416",
+  "manifest_id": "bruce",
+  "manifest_version": "1.17",
+  "commit": "2b6ba4d490bf",
+  "artifact_sha256": null,
+  "started_at": "2026-11-28T05:39:18+08:00",
+  "finished_at": "2026-11-28T05:39:18+08:00",
+  "host": "mock",
+  "agent_verified": false,
+  "agent_mode": "mock",
+  "device_serial": null,
+  "tests": [
+    {
+      "name": "manifest_schema_valid",
+      "kind": "precondition",
+      "status": "fail",
+      "duration_ms": 1,
+      "evidence": "artifacts/0/sha256: 'UNVERIFIED' does not match '^[a-f0-9]{64}$'"
+    },
+    {
+      "name": "build_present",
+      "kind": "precondition",
+      "status": "fail",
+      "duration_ms": 0,
+      "evidence": "artifact 文件不存在: Bruce-m5stack-cardputer.bin",
+      "detail": {
+        "artifact": "Bruce-m5stack-cardputer.bin",
+        "role": "app"
+      }
+    },
+    {
+      "name": "artifact_hash_match",
+      "kind": "precondition",
+      "status": "skip",
+      "duration_ms": 0,
+      "evidence": "文件缺失，无法算 hash（见 build_present）",
+      "detail": {
+        "artifact": "Bruce-m5stack-cardputer.bin",
+        "role": "app"
+      }
+    },
+    {
+      "name": "device_connected",
+      "kind": "device",
+      "status": "fail",
+      "duration_ms": 0,
+      "evidence": "port_list 为空，未发现设备",
+      "detail": {
+        "ports": []
+      }
+    },
+    {
+      "name": "boot_log_clean",
+      "kind": "device",
+      "status": "skip",
+      "duration_ms": 0,
+      "reason": "设备未连接，跳过串口读取"
+    },
+    {
+      "name": "u219-pinmap",
+      "kind": "capability",
+      "status": "pass",
+      "duration_ms": 0,
+      "evidence": "manifest evidence 1 条",
+      "detail": {
+        "declared": "L1",
+        "evidence": [
+          "docs.m5stack.com/en/cap/Cap_CC1101 PinMap 表"
+        ]
+      }
+    },
+    {
+      "name": "subghz-433",
+      "kind": "capability",
+      "status": "skip",
+      "duration_ms": 0,
+      "reason": "无证据（无 manifest evidence，且无功能测试 op）",
+      "detail": {
+        "declared": "L0"
+      }
+    },
+    {
+      "name": "subghz-band-switch",
+      "kind": "capability",
+      "status": "skip",
+      "duration_ms": 0,
+      "reason": "无证据（无 manifest evidence，且无功能测试 op）",
+      "detail": {
+        "declared": "L0"
+      }
+    },
+    {
+      "name": "nfc-read",
+      "kind": "capability",
+      "status": "skip",
+      "duration_ms": 0,
+      "reason": "无证据（无 manifest evidence，且无功能测试 op）",
+      "detail": {
+        "declared": "L0"
+      }
+    },
+    {
+      "name": "ir-tx",
+      "kind": "capability",
+      "status": "skip",
+      "duration_ms": 0,
+      "reason": "无证据（无 manifest evidence，且无功能测试 op）",
+      "detail": {
+        "declared": "L0"
+      }
+    },
+    {
+      "name": "keyboard-tca8418",
+      "kind": "capability",
+      "status": "skip",
+      "duration_ms": 0,
+      "reason": "无证据（无 manifest evidence，且无功能测试 op）",
+      "detail": {
+        "declared": "L0"
+      }
+    },
+    {
+      "name": "wifi",
+      "kind": "capability",
+      "status": "skip",
+      "duration_ms": 0,
+      "reason": "无证据（无 manifest evidence，且无功能测试 op）",
+      "detail": {
+        "declared": "L0"
+      }
+    },
+    {
+      "name": "sdcard",
+      "kind": "capability",
+      "status": "skip",
+      "duration_ms": 0,
+      "reason": "无证据（无 manifest evidence，且无功能测试 op）",
+      "detail": {
+        "declared": "L0"
+      }
+    }
+  ],
+  "capability_results": {
+    "u219-pinmap": {
+      "level_reached": "L1",
+      "basis": [
+        "manifest_evidence"
+      ],
+      "declared": "L1"
+    },
+    "subghz-433": {
+      "level_reached": "L0",
+      "basis": [],
+      "declared": "L0"
+    },
+    "subghz-band-switch": {
+      "level_reached": "L0",
+      "basis": [],
+      "declared": "L0"
+    },
+    "nfc-read": {
+      "level_reached": "L0",
+      "basis": [],
+      "declared": "L0"
+    },
+    "ir-tx": {
+      "level_reached": "L0",
+      "basis": [],
+      "declared": "L0"
+    },
+    "keyboard-tca8418": {
+      "level_reached": "L0",
+      "basis": [],
+      "declared": "L0"
+    },
+    "wifi": {
+      "level_reached": "L0",
+      "basis": [],
+      "declared": "L0"
+    },
+    "sdcard": {
+      "level_reached": "L0",
+      "basis": [],
+      "declared": "L0"
+    }
+  },
+  "verdict": "FAIL",
+  "warnings": [
+    "提示: 'rst:0x' 作为脏关键词会命中正常 POWERON_RESET(rst:0x1) 行，建议收紧为 rst:0x10/重复 reset/panic 等异常复位"
+  ]
+}

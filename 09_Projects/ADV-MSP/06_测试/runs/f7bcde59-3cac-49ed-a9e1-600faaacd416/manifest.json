@@ -1,0 +1,79 @@
+{
+  "id": "bruce",
+  "name": "Bruce",
+  "version": "1.17",
+  "vendor": "BruceDevices",
+  "license": {
+    "spdx": "AGPL-3.0",
+    "url": "https://github.com/BruceDevices/firmware/blob/main/LICENSE",
+    "redistributable": true,
+    "notes": "衍生作品须开源"
+  },
+  "target": {
+    "chip": "ESP32-S3FN8",
+    "flash_mb": 8,
+    "psram": false,
+    "boards": ["m5stack-cardputer", "m5stack-cardputer-adv"]
+  },
+  "artifacts": [
+    {
+      "role": "app",
+      "file": "Bruce-m5stack-cardputer.bin",
+      "bytes": 4564256,
+      "sha256": "UNVERIFIED",
+      "offset": "0x10000"
+    }
+  ],
+  "build": {
+    "system": "platformio",
+    "pio_env": "m5stack-cardputer",
+    "idf_version": "5.5.4",
+    "repo": "https://github.com/BruceDevices/firmware",
+    "commit": "2b6ba4d490bf"
+  },
+  "flash": {
+    "mode": "dio",
+    "baud": 460800,
+    "layout": "custom_8Mb.csv",
+    "app_slot_bytes": 5111808
+  },
+  "localization": {
+    "lang": "en",
+    "has_i18n_framework": false,
+    "string_sources": ["src/**/*.cpp", "src/**/*.h"],
+    "string_count": 9787,
+    "coverage": 0,
+    "base_version": "1.17"
+  },
+  "capabilities": {
+    "subghz": true,
+    "subghz_bands": [315, 433, 868, 915],
+    "nrf24": true,
+    "nfc": true,
+    "ir_tx": true,
+    "ir_rx": true,
+    "wifi": true,
+    "ble": true,
+    "audio": true
+  },
+  "pins": {},
+  "pins_note": "CS=5 GDO0=15 SW0=13 与官方 U219 PinMap 一致，见 01_调研/D_U219引脚仲裁.md",
+  "verification": {
+    "built": false,
+    "flashed_on_device": false,
+    "functional_verified": false,
+    "evidence": ["U219 pin map 与官方一致：L1 知识确认，非硬件验证"],
+    "capabilities": {
+      "u219-pinmap": { "level": "L1", "evidence": ["docs.m5stack.com/en/cap/Cap_CC1101 PinMap 表"] },
+      "subghz-433": { "level": "L0", "notes": "未上机读写 CC1101 寄存器" },
+      "subghz-band-switch": { "level": "L0", "notes": "SW1 驱动来源未知，315/868 抖动未验" },
+      "nfc-read": { "level": "L0" },
+      "ir-tx": { "level": "L0" },
+      "keyboard-tca8418": { "level": "L0", "notes": "运行时 I2C 探测逻辑只在源码层确认" },
+      "wifi": { "level": "L0" },
+      "sdcard": { "level": "L0" }
+    }
+  },
+  "risk": "R0",
+  "notes": "ADV 与经典 Cardputer 共用同一 board 与同一 bin，靠运行时 TCA8418 I2C 探测区分。bin 4.35MB 超出 8MB 双槽单槽上限 3.94MB，无法进双 OTA 槽。"
+}

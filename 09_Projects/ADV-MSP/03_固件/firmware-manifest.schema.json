@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adv-msp.local/firmware-manifest.schema.json",
+  "title": "ADV-MSP 固件清单",
+  "type": "object",
+  "required": ["id", "name", "version", "target", "artifacts", "build"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,62}$" },
+    "name": { "type": "string" },
+    "version": { "type": "string" },
+    "vendor": { "type": "string" },
+    "license": {
+      "type": "object",
+      "required": ["spdx", "redistributable"],
+      "properties": {
+        "spdx": { "type": "string", "description": "SPDX 标识，如 AGPL-3.0、MIT；无声明填 NOASSERTION" },
+        "url": { "type": "string" },
+        "redistributable": { "type": "boolean", "description": "无 LICENSE 文件的一律 false" },
+        "notes": { "type": "string" }
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": ["chip", "flash_mb"],
+      "properties": {
+        "chip": { "type": "string" },
+        "flash_mb": { "type": "number" },
+        "psram": { "type": "boolean" },
+        "boards": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["role", "file", "bytes", "sha256"],
+        "properties": {
+          "role": { "enum": ["app", "merged", "bootloader", "partitions", "data", "sdcard"] },
+          "file": { "type": "string" },
+          "bytes": { "type": "integer" },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "offset": { "type": "string", "description": "烧录地址，如 0x0" }
+        }
+      }
+    },
+    "build": {
+      "type": "object",
+      "required": ["system"],
+      "properties": {
+        "system": { "enum": ["platformio", "esp-idf", "arduino"] },
+        "idf_version": { "type": "string" },
+        "pio_env": { "type": "string" },
+        "repo": { "type": "string" },
+        "commit": { "type": "string" },
+        "build_host": { "type": "string" }
+      }
+    },
+    "flash": {
+      "type": "object",
+      "properties": {
+        "mode": { "enum": ["dio", "qio"] },
+        "baud": { "type": "integer" },
+        "layout": { "type": "string", "description": "分区表文件名或内联说明" },
+        "app_slot_bytes": { "type": "integer" }
+      }
+    },
+    "localization": {
+      "type": "object",
+      "properties": {
+        "lang": { "type": "string" },
+        "has_i18n_framework": { "type": "boolean" },
+        "string_sources": { "type": "array", "items": { "type": "string" } },
+        "string_count": { "type": "integer" },
+        "coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "base_version": { "type": "string" }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "subghz": { "type": "boolean" },
+        "subghz_bands": { "type": "array", "items": { "type": "integer" } },
+        "nrf24": { "type": "boolean" },
+        "nfc": { "type": "boolean" },
+        "ir_tx": { "type": "boolean" },
+        "ir_rx": { "type": "boolean" },
+        "wifi": { "type": "boolean" },
+        "ble": { "type": "boolean" },
+        "audio": { "type": "boolean" }
+      }
+    },
+    "pins": {
+      "type": "object",
+      "description": "只有与官方 U219 不一致时才写，一致则留空",
+      "additionalProperties": { "type": ["integer", "string"] }
+    },
+    "pins_note": { "type": "string" },
+    "verification": {
+      "type": "object",
+      "description": "三级状态 + 按能力分项评级。functional_verified 是 L3 及以上能力的总闸。",
+      "required": ["built", "flashed_on_device", "functional_verified"],
+      "properties": {
+        "built": { "type": "boolean", "description": "编译通过" },
+        "flashed_on_device": { "type": "boolean", "description": "真机烧录成功" },
+        "functional_verified": { "type": "boolean", "description": "功能跑通至少一次；为 false 时任何 capability 不得标 L3+" },
+        "date": { "type": "string" },
+        "device_serial": { "type": "string" },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "capabilities": {
+          "type": "object",
+          "description": "按能力项分开评级，键为能力名（subghz-433、nfc-read、keyboard-input 等）",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["level"],
+            "properties": {
+              "level": { "enum": ["L0", "L1", "L2", "L3", "L4"] },
+              "evidence": { "type": "array", "items": { "type": "string" } },
+              "date": { "type": "string" },
+              "notes": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "risk": { "enum": ["R0", "R1", "R2", "R3", "R4"] },
+    "notes": { "type": "string" }
+  }
+}

@@ -1,0 +1,2679 @@
+{
+ "root": "/opt/data/cache/scratch/advmsp/repos/elicoftz/Flipper-Zero-meets-M5Stack-Cardputer-Main/applications",
+ "mode": "ui",
+ "files_scanned": 1503,
+ "ui_lines": 446,
+ "unique": 359,
+ "strings": [
+  {
+   "file": "services/locale/locale.c",
+   "line": 60,
+   "text": "%02u:%02u:%02u",
+   "dup": false
+  },
+  {
+   "file": "services/locale/locale.c",
+   "line": 62,
+   "text": "%02u:%02u",
+   "dup": false
+  },
+  {
+   "file": "services/power/power_service/views/power_off.c",
+   "line": 22,
+   "text": "Battery low!",
+   "dup": false
+  },
+  {
+   "file": "services/power/power_service/views/power_off.c",
+   "line": 39,
+   "text": "Hold a second...",
+   "dup": false
+  },
+  {
+   "file": "services/rpc/rpc_storage.c",
+   "line": 314,
+   "text": "%s/%s",
+   "dup": false
+  },
+  {
+   "file": "services/rpc/rpc_gui.c",
+   "line": 250,
+   "text": "Virtual Display",
+   "dup": false
+  },
+  {
+   "file": "services/rpc/rpc_gui.c",
+   "line": 251,
+   "text": "Waiting for frames...",
+   "dup": false
+  },
+  {
+   "file": "services/storage/storage_external_api.c",
+   "line": 559,
+   "text": "%s%s",
+   "dup": false
+  },
+  {
+   "file": "services/storage/storage_external_api.c",
+   "line": 1065,
+   "text": "%s/%s%d%s",
+   "dup": false
+  },
+  {
+   "file": "services/storage/storage_external_api.c",
+   "line": 1068,
+   "text": "%s%d",
+   "dup": false
+  },
+  {
+   "file": "services/storage/storage_external_api.c",
+   "line": 1070,
+   "text": "%s",
+   "dup": false
+  },
+  {
+   "file": "services/desktop/scenes/desktop_scene_pin_input.c",
+   "line": 77,
+   "text": "Wrong Attempts: %lu",
+   "dup": false
+  },
+  {
+   "file": "services/desktop/animations/animation_storage.c",
+   "line": 296,
+   "text": "/%s/frame_%d.bm",
+   "dup": false
+  },
+  {
+   "file": "services/desktop/animations/animation_storage.c",
+   "line": 447,
+   "text": "/%s/",
+   "dup": false
+  },
+  {
+   "file": "services/desktop/views/desktop_view_locked.c",
+   "line": 127,
+   "text": "To unlock\npress:",
+   "dup": false
+  },
+  {
+   "file": "services/desktop/views/desktop_view_mesh_clients.c",
+   "line": 109,
+   "text": "Wait for Accept",
+   "dup": false
+  },
+  {
+   "file": "services/desktop/views/desktop_view_mesh_device.c",
+   "line": 48,
+   "text": "Identify",
+   "dup": false
+  },
+  {
+   "file": "services/desktop/views/desktop_view_mesh_device.c",
+   "line": 53,
+   "text": "Disconnect",
+   "dup": false
+  },
+  {
+   "file": "services/desktop/views/desktop_view_pin_timeout.c",
+   "line": 60,
+   "text": "Wrong PIN!",
+   "dup": false
+  },
+  {
+   "file": "services/desktop/views/desktop_view_pin_input.c",
+   "line": 157,
+   "text": "= clear",
+   "dup": false
+  },
+  {
+   "file": "services/desktop/views/desktop_view_debug.c",
+   "line": 61,
+   "text": "No info",
+   "dup": false
+  },
+  {
+   "file": "services/desktop/views/desktop_view_mesh_wifi.c",
+   "line": 39,
+   "text": "Capture Handshake",
+   "dup": false
+  },
+  {
+   "file": "services/desktop/views/desktop_view_usb_storage.c",
+   "line": 37,
+   "text": "USB-Storage",
+   "dup": false
+  },
+  {
+   "file": "services/desktop/views/desktop_view_usb_storage.c",
+   "line": 44,
+   "text": "Mounting on PC ...",
+   "dup": false
+  },
+  {
+   "file": "services/desktop/views/desktop_view_usb_storage.c",
+   "line": 50,
+   "text": "Eject from PC first,",
+   "dup": false
+  },
+  {
+   "file": "services/desktop/views/desktop_view_usb_storage.c",
+   "line": 51,
+   "text": "then press Disconnect.",
+   "dup": false
+  },
+  {
+   "file": "services/desktop/views/desktop_view_mesh_handshake.c",
+   "line": 53,
+   "text": "Channel",
+   "dup": false
+  },
+  {
+   "file": "services/bt/bt_service/bt.c",
+   "line": 122,
+   "text": "Cancel",
+   "dup": false
+  },
+  {
+   "file": "services/bt/bt_service/bt.c",
+   "line": 122,
+   "text": "OK",
+   "dup": false
+  },
+  {
+   "file": "services/bt/bt_service/bt.c",
+   "line": 371,
+   "text": "Quit",
+   "dup": false
+  },
+  {
+   "file": "services/gui/view.h",
+   "line": 11,
+   "text": "canvas.h",
+   "dup": false
+  },
+  {
+   "file": "services/gui/elements.h",
+   "line": 13,
+   "text": "canvas.h",
+   "dup": true
+  },
+  {
+   "file": "services/gui/gui.h",
+   "line": 9,
+   "text": "canvas.h",
+   "dup": true
+  },
+  {
+   "file": "services/gui/gui_i.h",
+   "line": 15,
+   "text": "canvas.h",
+   "dup": true
+  },
+  {
+   "file": "services/gui/view_port.h",
+   "line": 9,
+   "text": "canvas.h",
+   "dup": true
+  },
+  {
+   "file": "services/gui/canvas_i.h",
+   "line": 8,
+   "text": "canvas.h",
+   "dup": true
+  },
+  {
+   "file": "services/gui/elements.c",
+   "line": 957,
+   "text": "...",
+   "dup": false
+  },
+  {
+   "file": "services/gui/modules/date_time_input.c",
+   "line": 120,
+   "text": "                 H    H       M   M      S    S",
+   "dup": false
+  },
+  {
+   "file": "services/gui/modules/date_time_input.c",
+   "line": 134,
+   "text": "       H   H                  M   M      S    S",
+   "dup": false
+  },
+  {
+   "file": "services/gui/modules/date_time_input.c",
+   "line": 190,
+   "text": "     Y   Y   Y   Y        M   M      D    D",
+   "dup": false
+  },
+  {
+   "file": "services/gui/modules/file_browser_worker.c",
+   "line": 279,
+   "text": "%s/%s",
+   "dup": true
+  },
+  {
+   "file": "services/gui/modules/file_browser_worker.c",
+   "line": 334,
+   "text": "%s/%s",
+   "dup": true
+  },
+  {
+   "file": "services/gui/modules/text_input.c",
+   "line": 195,
+   "text": "...",
+   "dup": true
+  },
+  {
+   "file": "services/gui/modules/menu.c",
+   "line": 65,
+   "text": "Empty",
+   "dup": false
+  },
+  {
+   "file": "services/gui/modules/validators.c",
+   "line": 26,
+   "text": "This name\nexists!\nChoose\nanother one.",
+   "dup": false
+  },
+  {
+   "file": "services/gui/modules/byte_input.c",
+   "line": 639,
+   "text": "back to keyboard",
+   "dup": false
+  },
+  {
+   "file": "services/gui/modules/byte_input.c",
+   "line": 645,
+   "text": "Move up for alternate input",
+   "dup": false
+  },
+  {
+   "file": "services/gui/modules/number_input.c",
+   "line": 197,
+   "text": "%ld",
+   "dup": false
+  },
+  {
+   "file": "services/gui/modules/number_input.c",
+   "line": 199,
+   "text": "%ld",
+   "dup": true
+  },
+  {
+   "file": "services/gui/modules/number_input.c",
+   "line": 213,
+   "text": "%ld",
+   "dup": true
+  },
+  {
+   "file": "services/gui/modules/number_input.c",
+   "line": 441,
+   "text": "%ld",
+   "dup": true
+  },
+  {
+   "file": "settings/desktop_settings/scenes/desktop_settings_scene_start.c",
+   "line": 123,
+   "text": "PIN Setup",
+   "dup": false
+  },
+  {
+   "file": "settings/desktop_settings/scenes/desktop_settings_scene_start.c",
+   "line": 178,
+   "text": "Change Flipper Name",
+   "dup": false
+  },
+  {
+   "file": "settings/desktop_settings/scenes/desktop_settings_scene_start.c",
+   "line": 180,
+   "text": "Happy Mode",
+   "dup": false
+  },
+  {
+   "file": "settings/desktop_settings/scenes/desktop_settings_scene_start.c",
+   "line": 182,
+   "text": "Favorite App - Left Short",
+   "dup": false
+  },
+  {
+   "file": "settings/desktop_settings/scenes/desktop_settings_scene_start.c",
+   "line": 183,
+   "text": "Favorite App - Left Long",
+   "dup": false
+  },
+  {
+   "file": "settings/desktop_settings/scenes/desktop_settings_scene_start.c",
+   "line": 184,
+   "text": "Favorite App - Right Short",
+   "dup": false
+  },
+  {
+   "file": "settings/desktop_settings/scenes/desktop_settings_scene_start.c",
+   "line": 185,
+   "text": "Favorite App - Right Long",
+   "dup": false
+  },
+  {
+   "file": "settings/desktop_settings/scenes/desktop_settings_scene_start.c",
+   "line": 186,
+   "text": "Favorite App - Ok Long",
+   "dup": false
+  },
+  {
+   "file": "settings/desktop_settings/scenes/desktop_settings_scene_start.c",
+   "line": 188,
+   "text": "DummyMode - Left",
+   "dup": false
+  },
+  {
+   "file": "settings/desktop_settings/scenes/desktop_settings_scene_start.c",
+   "line": 189,
+   "text": "DummyMode - Left Long",
+   "dup": false
+  },
+  {
+   "file": "settings/desktop_settings/scenes/desktop_settings_scene_start.c",
+   "line": 190,
+   "text": "DummyMode - Right",
+   "dup": false
+  },
+  {
+   "file": "settings/desktop_settings/scenes/desktop_settings_scene_start.c",
+   "line": 191,
+   "text": "DummyMode - Right Long",
+   "dup": false
+  },
+  {
+   "file": "settings/desktop_settings/scenes/desktop_settings_scene_start.c",
+   "line": 192,
+   "text": "DummyMode - Up Long",
+   "dup": false
+  },
+  {
+   "file": "settings/desktop_settings/scenes/desktop_settings_scene_start.c",
+   "line": 193,
+   "text": "DummyMode - Down",
+   "dup": false
+  },
+  {
+   "file": "settings/desktop_settings/scenes/desktop_settings_scene_start.c",
+   "line": 194,
+   "text": "DummyMode - Down Long",
+   "dup": false
+  },
+  {
+   "file": "settings/desktop_settings/scenes/desktop_settings_scene_start.c",
+   "line": 195,
+   "text": "DummyMode - Ok",
+   "dup": false
+  },
+  {
+   "file": "settings/desktop_settings/scenes/desktop_settings_scene_start.c",
+   "line": 196,
+   "text": "DummyMode - Ok Long",
+   "dup": false
+  },
+  {
+   "file": "settings/desktop_settings/scenes/desktop_settings_scene_change_name.c",
+   "line": 25,
+   "text": "Please only\nenter letters\nand numbers!",
+   "dup": false
+  },
+  {
+   "file": "settings/desktop_settings/views/desktop_settings_view_pin_setup_howto.c",
+   "line": 29,
+   "text": "Prepare to use\narrows as\nPIN symbols",
+   "dup": false
+  },
+  {
+   "file": "settings/power_settings_app/scenes/power_settings_scene_start.c",
+   "line": 53,
+   "text": "Battery Info",
+   "dup": false
+  },
+  {
+   "file": "settings/power_settings_app/scenes/power_settings_scene_start.c",
+   "line": 54,
+   "text": "Reboot",
+   "dup": false
+  },
+  {
+   "file": "settings/power_settings_app/scenes/power_settings_scene_start.c",
+   "line": 55,
+   "text": "Power OFF",
+   "dup": false
+  },
+  {
+   "file": "settings/dolphin_passport/passport.c",
+   "line": 80,
+   "text": "Unknown",
+   "dup": false
+  },
+  {
+   "file": "settings/module_pins/module_pins_app.c",
+   "line": 159,
+   "text": "Reset to defaults",
+   "dup": false
+  },
+  {
+   "file": "settings/bt_settings_app/scenes/bt_settings_scene_start.c",
+   "line": 56,
+   "text": "Unpair All Devices",
+   "dup": false
+  },
+  {
+   "file": "settings/bt_settings_app/scenes/bt_settings_scene_start.c",
+   "line": 60,
+   "text": "Bluetooth",
+   "dup": false
+  },
+  {
+   "file": "settings/animation_customize/animation_customize.c",
+   "line": 189,
+   "text": "No",
+   "dup": false
+  },
+  {
+   "file": "settings/animation_customize/animation_customize.c",
+   "line": 190,
+   "text": "Yes",
+   "dup": false
+  },
+  {
+   "file": "settings/clock_settings/clock_settings_alarm.c",
+   "line": 79,
+   "text": "Snooze",
+   "dup": false
+  },
+  {
+   "file": "settings/clock_settings/views/clock_settings_module.c",
+   "line": 88,
+   "text": "Time",
+   "dup": false
+  },
+  {
+   "file": "settings/clock_settings/views/clock_settings_module.c",
+   "line": 112,
+   "text": "Date",
+   "dup": false
+  },
+  {
+   "file": "settings/clock_settings/views/clock_settings_module.c",
+   "line": 134,
+   "text": "Alarm",
+   "dup": false
+  },
+  {
+   "file": "settings/notification_settings/notification_settings_app.c",
+   "line": 585,
+   "text": "Volume",
+   "dup": false
+  },
+  {
+   "file": "settings/notification_settings/notification_settings_color_picker.c",
+   "line": 62,
+   "text": "Custom Color",
+   "dup": false
+  },
+  {
+   "file": "system/updater/views/updater_main.c",
+   "line": 85,
+   "text": "Update Failed!",
+   "dup": false
+  },
+  {
+   "file": "system/updater/views/updater_main.c",
+   "line": 96,
+   "text": "UPDATING",
+   "dup": false
+  },
+  {
+   "file": "system/find_my_flipper/scenes/findmy_scene_config_import.c",
+   "line": 154,
+   "text": "nRF Connect (.txt)",
+   "dup": false
+  },
+  {
+   "file": "system/find_my_flipper/scenes/findmy_scene_config_import.c",
+   "line": 156,
+   "text": "OpenHaystack (.keys)",
+   "dup": false
+  },
+  {
+   "file": "system/find_my_flipper/scenes/findmy_scene_config_import.c",
+   "line": 158,
+   "text": "Register Tag Manually",
+   "dup": false
+  },
+  {
+   "file": "system/find_my_flipper/scenes/findmy_scene_config.c",
+   "line": 69,
+   "text": "Register Tag",
+   "dup": false
+  },
+  {
+   "file": "system/find_my_flipper/scenes/findmy_scene_config.c",
+   "line": 71,
+   "text": "Show MAC",
+   "dup": false
+  },
+  {
+   "file": "system/find_my_flipper/scenes/findmy_scene_config_tagtype.c",
+   "line": 22,
+   "text": "Apple AirTag",
+   "dup": false
+  },
+  {
+   "file": "system/find_my_flipper/scenes/findmy_scene_config_tagtype.c",
+   "line": 24,
+   "text": "Samsung SmartTag",
+   "dup": false
+  },
+  {
+   "file": "system/find_my_flipper/scenes/findmy_scene_config_tagtype.c",
+   "line": 26,
+   "text": "Tile SmartTag",
+   "dup": false
+  },
+  {
+   "file": "system/find_my_flipper/views/findmy_main.c",
+   "line": 24,
+   "text": "FindMy Flipper",
+   "dup": false
+  },
+  {
+   "file": "system/find_my_flipper/views/findmy_main.c",
+   "line": 64,
+   "text": "Broadcast Active",
+   "dup": false
+  },
+  {
+   "file": "system/find_my_flipper/views/findmy_main.c",
+   "line": 67,
+   "text": "Broadcast Inactive",
+   "dup": false
+  },
+  {
+   "file": "system/find_my_flipper/views/findmy_main.c",
+   "line": 70,
+   "text": "Press <- to run in background",
+   "dup": false
+  },
+  {
+   "file": "system/find_my_flipper/views/findmy_main.c",
+   "line": 77,
+   "text": "Config",
+   "dup": false
+  },
+  {
+   "file": "system/snake_game/snake_game.c",
+   "line": 128,
+   "text": "Game Over",
+   "dup": false
+  },
+  {
+   "file": "system/hid_app/views/hid_mouse_jiggler_stealth.c",
+   "line": 58,
+   "text": "Press Start\nto jiggle",
+   "dup": false
+  },
+  {
+   "file": "system/hid_app/views/hid_mouse_jiggler.c",
+   "line": 41,
+   "text": "Interval (ms):",
+   "dup": false
+  },
+  {
+   "file": "system/hid_app/views/hid_mouse_jiggler.c",
+   "line": 51,
+   "text": "Press Start\nto jiggle",
+   "dup": true
+  },
+  {
+   "file": "system/js_app/js_app.c",
+   "line": 40,
+   "text": "at %s",
+   "dup": false
+  },
+  {
+   "file": "system/js_app/views/console_view.c",
+   "line": 28,
+   "text": "...",
+   "dup": true
+  },
+  {
+   "file": "system/js_app/views/console_view.c",
+   "line": 50,
+   "text": "%.*s",
+   "dup": false
+  },
+  {
+   "file": "system/js_app/views/console_view.c",
+   "line": 53,
+   "text": "%.*s  ",
+   "dup": false
+  },
+  {
+   "file": "main/gpio/scenes/gpio_scene_start.c",
+   "line": 28,
+   "text": "GPIO Manual Control",
+   "dup": false
+  },
+  {
+   "file": "main/gpio/scenes/gpio_scene_start.c",
+   "line": 29,
+   "text": "Custom Pin (any GPIO)",
+   "dup": false
+  },
+  {
+   "file": "main/gpio/scenes/gpio_scene_custom.c",
+   "line": 130,
+   "text": "Mode",
+   "dup": false
+  },
+  {
+   "file": "main/gpio/scenes/gpio_scene_custom.c",
+   "line": 134,
+   "text": "Out Level",
+   "dup": false
+  },
+  {
+   "file": "main/gpio/scenes/gpio_scene_custom.c",
+   "line": 138,
+   "text": "Read",
+   "dup": false
+  },
+  {
+   "file": "main/gpio/scenes/gpio_scene_usb_uart_config.c",
+   "line": 140,
+   "text": "USB Channel",
+   "dup": false
+  },
+  {
+   "file": "main/gpio/scenes/gpio_scene_usb_uart_config.c",
+   "line": 159,
+   "text": "UART Pins",
+   "dup": false
+  },
+  {
+   "file": "main/gpio/views/gpio_usb_uart.c",
+   "line": 32,
+   "text": "USB Serial",
+   "dup": false
+  },
+  {
+   "file": "main/gpio/views/gpio_usb_uart.c",
+   "line": 33,
+   "text": "TX:",
+   "dup": false
+  },
+  {
+   "file": "main/gpio/views/gpio_usb_uart.c",
+   "line": 34,
+   "text": "RX:",
+   "dup": false
+  },
+  {
+   "file": "main/gpio/views/gpio_usb_uart.c",
+   "line": 52,
+   "text": "B.",
+   "dup": false
+  },
+  {
+   "file": "main/gpio/views/gpio_usb_uart.c",
+   "line": 58,
+   "text": "KiB.",
+   "dup": false
+  },
+  {
+   "file": "main/gpio/views/gpio_usb_uart.c",
+   "line": 66,
+   "text": "B.",
+   "dup": true
+  },
+  {
+   "file": "main/gpio/views/gpio_usb_uart.c",
+   "line": 72,
+   "text": "KiB.",
+   "dup": true
+  },
+  {
+   "file": "main/lfrfid/lfrfid_cli.c",
+   "line": 307,
+   "text": "[%lu %lu]",
+   "dup": false
+  },
+  {
+   "file": "main/lfrfid/lfrfid_cli.c",
+   "line": 309,
+   "text": "[%lu %lu]",
+   "dup": true
+  },
+  {
+   "file": "main/lfrfid/scenes/lfrfid_scene_raw_info.c",
+   "line": 36,
+   "text": "OK",
+   "dup": true
+  },
+  {
+   "file": "main/lfrfid/scenes/lfrfid_scene_clear_t5577_confirm.c",
+   "line": 7,
+   "text": "Exit",
+   "dup": false
+  },
+  {
+   "file": "main/lfrfid/scenes/lfrfid_scene_clear_t5577_confirm.c",
+   "line": 8,
+   "text": "Start",
+   "dup": false
+  },
+  {
+   "file": "main/lfrfid/scenes/lfrfid_scene_raw_success.c",
+   "line": 20,
+   "text": "OK",
+   "dup": true
+  },
+  {
+   "file": "main/lfrfid/scenes/lfrfid_scene_saved_info.c",
+   "line": 9,
+   "text": "Name: %s\n",
+   "dup": false
+  },
+  {
+   "file": "main/lfrfid/scenes/lfrfid_scene_read_success.c",
+   "line": 14,
+   "text": "\\e#%s %s\\e#",
+   "dup": false
+  },
+  {
+   "file": "main/lfrfid/scenes/lfrfid_scene_read_success.c",
+   "line": 16,
+   "text": "\\e#%s\\e#",
+   "dup": false
+  },
+  {
+   "file": "main/lfrfid/scenes/lfrfid_scene_read_success.c",
+   "line": 45,
+   "text": "Retry",
+   "dup": false
+  },
+  {
+   "file": "main/lfrfid/scenes/lfrfid_scene_read_success.c",
+   "line": 46,
+   "text": "More",
+   "dup": false
+  },
+  {
+   "file": "main/lfrfid/scenes/lfrfid_scene_save_type.c",
+   "line": 30,
+   "text": "%s",
+   "dup": true
+  },
+  {
+   "file": "main/lfrfid/scenes/lfrfid_scene_retry_confirm.c",
+   "line": 7,
+   "text": "Retry",
+   "dup": true
+  },
+  {
+   "file": "main/lfrfid/scenes/lfrfid_scene_retry_confirm.c",
+   "line": 8,
+   "text": "Stay",
+   "dup": false
+  },
+  {
+   "file": "main/lfrfid/scenes/lfrfid_scene_retry_confirm.c",
+   "line": 9,
+   "text": "Retry Reading?",
+   "dup": false
+  },
+  {
+   "file": "main/lfrfid/scenes/lfrfid_scene_delete_confirm.c",
+   "line": 43,
+   "text": "Cancel",
+   "dup": true
+  },
+  {
+   "file": "main/lfrfid/scenes/lfrfid_scene_delete_confirm.c",
+   "line": 44,
+   "text": "Delete",
+   "dup": false
+  },
+  {
+   "file": "main/lfrfid/scenes/lfrfid_scene_exit_confirm.c",
+   "line": 7,
+   "text": "Exit",
+   "dup": true
+  },
+  {
+   "file": "main/lfrfid/scenes/lfrfid_scene_exit_confirm.c",
+   "line": 8,
+   "text": "Stay",
+   "dup": true
+  },
+  {
+   "file": "main/lfrfid/views/lfrfid_view_read.c",
+   "line": 25,
+   "text": "Reading 1/2",
+   "dup": false
+  },
+  {
+   "file": "main/lfrfid/views/lfrfid_view_read.c",
+   "line": 27,
+   "text": "ASK",
+   "dup": false
+  },
+  {
+   "file": "main/lfrfid/views/lfrfid_view_read.c",
+   "line": 32,
+   "text": "PSK",
+   "dup": false
+  },
+  {
+   "file": "main/lfrfid/views/lfrfid_view_read.c",
+   "line": 34,
+   "text": "Reading 2/2",
+   "dup": false
+  },
+  {
+   "file": "main/lfrfid/views/lfrfid_view_read.c",
+   "line": 36,
+   "text": "PSK",
+   "dup": true
+  },
+  {
+   "file": "main/lfrfid/views/lfrfid_view_read.c",
+   "line": 41,
+   "text": "ASK",
+   "dup": true
+  },
+  {
+   "file": "main/lfrfid/views/lfrfid_view_read.c",
+   "line": 43,
+   "text": "Reading",
+   "dup": false
+  },
+  {
+   "file": "main/lfrfid/views/lfrfid_view_read.c",
+   "line": 46,
+   "text": "ASK",
+   "dup": true
+  },
+  {
+   "file": "main/lfrfid/views/lfrfid_view_read.c",
+   "line": 48,
+   "text": "PSK",
+   "dup": true
+  },
+  {
+   "file": "main/lfrfid/views/lfrfid_view_read.c",
+   "line": 54,
+   "text": "Don't move card",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/scenes/bad_usb_scene_config.c",
+   "line": 78,
+   "text": "Keyboard Layout (global)",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/scenes/bad_usb_scene_config.c",
+   "line": 85,
+   "text": "Connection",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/scenes/bad_usb_scene_config.c",
+   "line": 112,
+   "text": "Set Device Name",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/scenes/bad_usb_scene_config.c",
+   "line": 114,
+   "text": "Set MAC Address",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/scenes/bad_usb_scene_config.c",
+   "line": 116,
+   "text": "Randomize MAC Address",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/scenes/bad_usb_scene_config.c",
+   "line": 118,
+   "text": "Restore BLE Defaults",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/scenes/bad_usb_scene_config.c",
+   "line": 120,
+   "text": "Remove BLE Pairing",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/scenes/bad_usb_scene_config.c",
+   "line": 122,
+   "text": "Set Manufacturer Name",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/scenes/bad_usb_scene_config.c",
+   "line": 124,
+   "text": "Set Product Name",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/scenes/bad_usb_scene_config.c",
+   "line": 126,
+   "text": "Set VID and PID",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/scenes/bad_usb_scene_config.c",
+   "line": 128,
+   "text": "Randomize VID and PID",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/scenes/bad_usb_scene_config.c",
+   "line": 130,
+   "text": "Restore USB Defaults",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/views/bad_usb_view.c",
+   "line": 36,
+   "text": "(%s)",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/views/bad_usb_view.c",
+   "line": 79,
+   "text": "Connect",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/views/bad_usb_view.c",
+   "line": 80,
+   "text": "to device",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/views/bad_usb_view.c",
+   "line": 84,
+   "text": "Will run",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/views/bad_usb_view.c",
+   "line": 85,
+   "text": "on connect",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/views/bad_usb_view.c",
+   "line": 89,
+   "text": "File",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/views/bad_usb_view.c",
+   "line": 90,
+   "text": "ERROR",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/views/bad_usb_view.c",
+   "line": 93,
+   "text": "line %zu",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/views/bad_usb_view.c",
+   "line": 101,
+   "text": "ERROR:",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/views/bad_usb_view.c",
+   "line": 104,
+   "text": "0/%zu",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/views/bad_usb_view.c",
+   "line": 116,
+   "text": "%zu/%zu",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/views/bad_usb_view.c",
+   "line": 127,
+   "text": "%zu/%zu",
+   "dup": true
+  },
+  {
+   "file": "main/bad_usb/views/bad_usb_view.c",
+   "line": 131,
+   "text": "100",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/views/bad_usb_view.c",
+   "line": 141,
+   "text": "Delay %lus",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/views/bad_usb_view.c",
+   "line": 145,
+   "text": "%zu/%zu",
+   "dup": true
+  },
+  {
+   "file": "main/bad_usb/views/bad_usb_view.c",
+   "line": 161,
+   "text": "Paused",
+   "dup": false
+  },
+  {
+   "file": "main/bad_usb/views/bad_usb_view.c",
+   "line": 163,
+   "text": "%zu/%zu",
+   "dup": true
+  },
+  {
+   "file": "main/nrf24/scenes/scene_jam_config.c",
+   "line": 94,
+   "text": "PA Level",
+   "dup": false
+  },
+  {
+   "file": "main/nrf24/scenes/scene_jam_config.c",
+   "line": 98,
+   "text": "Data Rate",
+   "dup": false
+  },
+  {
+   "file": "main/nrf24/scenes/scene_jam_config.c",
+   "line": 103,
+   "text": "Strategy",
+   "dup": false
+  },
+  {
+   "file": "main/nrf24/scenes/scene_jam_config.c",
+   "line": 107,
+   "text": "Dwell",
+   "dup": false
+  },
+  {
+   "file": "main/nrf24/scenes/scene_jam_config.c",
+   "line": 117,
+   "text": "Burst Pkts",
+   "dup": false
+  },
+  {
+   "file": "main/nrf24/scenes/scene_jam_config.c",
+   "line": 122,
+   "text": "Hop Order",
+   "dup": false
+  },
+  {
+   "file": "main/nrf24/scenes/scene_mj_menu.c",
+   "line": 17,
+   "text": "by Target",
+   "dup": false
+  },
+  {
+   "file": "main/nrf24/scenes/scene_mj_menu.c",
+   "line": 18,
+   "text": "automatic",
+   "dup": false
+  },
+  {
+   "file": "main/nrf24/views/nrf24_jam_view.c",
+   "line": 38,
+   "text": "NRF24 not found",
+   "dup": false
+  },
+  {
+   "file": "main/nrf24/views/nrf24_jam_view.c",
+   "line": 40,
+   "text": "Hardware fault?",
+   "dup": false
+  },
+  {
+   "file": "main/nrf24/views/nrf24_jam_view.c",
+   "line": 63,
+   "text": "RND",
+   "dup": false
+  },
+  {
+   "file": "main/nrf24/views/nrf24_jam_view.c",
+   "line": 70,
+   "text": "Press Scan",
+   "dup": false
+  },
+  {
+   "file": "main/nrf24/views/nrf24_jam_view.c",
+   "line": 72,
+   "text": "no channels",
+   "dup": false
+  },
+  {
+   "file": "main/nrf24/views/nrf24_mj_scan_view.c",
+   "line": 18,
+   "text": "MouseJacker Scan",
+   "dup": false
+  },
+  {
+   "file": "main/nrf24/views/nrf24_mj_scan_view.c",
+   "line": 24,
+   "text": "NRF24 not found",
+   "dup": true
+  },
+  {
+   "file": "main/nrf24/views/nrf24_mj_scan_view.c",
+   "line": 48,
+   "text": "Last:",
+   "dup": false
+  },
+  {
+   "file": "main/nrf24/views/nrf24_mj_scan_view.c",
+   "line": 51,
+   "text": "Listening…",
+   "dup": false
+  },
+  {
+   "file": "main/nrf24/views/nrf24_mj_scan_view.c",
+   "line": 64,
+   "text": "No targets found",
+   "dup": false
+  },
+  {
+   "file": "main/nrf24/views/nrf24_scan_view.c",
+   "line": 15,
+   "text": "Activity Scan",
+   "dup": false
+  },
+  {
+   "file": "main/nrf24/views/nrf24_scan_view.c",
+   "line": 19,
+   "text": "NRF24 not found",
+   "dup": true
+  },
+  {
+   "file": "main/nrf24/views/nrf24_scan_view.c",
+   "line": 24,
+   "text": "Sniffing 2.4 GHz...",
+   "dup": false
+  },
+  {
+   "file": "main/nrf24/views/nrf24_spectrum_view.c",
+   "line": 25,
+   "text": "NRF24 Spectrum",
+   "dup": false
+  },
+  {
+   "file": "main/nrf24/views/nrf24_spectrum_view.c",
+   "line": 30,
+   "text": "NRF24 not found",
+   "dup": true
+  },
+  {
+   "file": "main/nrf24/views/nrf24_spectrum_view.c",
+   "line": 32,
+   "text": "Hardware fault?",
+   "dup": true
+  },
+  {
+   "file": "main/nrf24/views/nrf24_mj_attack_view.c",
+   "line": 27,
+   "text": "MouseJacker",
+   "dup": false
+  },
+  {
+   "file": "main/nrf24/views/nrf24_mj_attack_view.c",
+   "line": 33,
+   "text": "NRF24 not found",
+   "dup": true
+  },
+  {
+   "file": "main/mp3_player/mp3_player_app.c",
+   "line": 71,
+   "text": "MP3 Player",
+   "dup": false
+  },
+  {
+   "file": "main/mp3_player/mp3_player_app.c",
+   "line": 76,
+   "text": "No tracks",
+   "dup": false
+  },
+  {
+   "file": "main/u2f/views/u2f_view.c",
+   "line": 27,
+   "text": "Connected!",
+   "dup": false
+  },
+  {
+   "file": "main/u2f/views/u2f_view.c",
+   "line": 31,
+   "text": "Press OK to register",
+   "dup": false
+  },
+  {
+   "file": "main/u2f/views/u2f_view.c",
+   "line": 43,
+   "text": "Certificate error",
+   "dup": false
+  },
+  {
+   "file": "main/infrared/infrared_remote.c",
+   "line": 184,
+   "text": "%s.temp%08x.swp",
+   "dup": false
+  },
+  {
+   "file": "main/infrared/views/infrared_progress_view.c",
+   "line": 68,
+   "text": "resume",
+   "dup": false
+  },
+  {
+   "file": "main/infrared/views/infrared_progress_view.c",
+   "line": 68,
+   "text": "stop",
+   "dup": false
+  },
+  {
+   "file": "main/infrared/views/infrared_progress_view.c",
+   "line": 71,
+   "text": "send 1",
+   "dup": false
+  },
+  {
+   "file": "main/infrared/views/infrared_progress_view.c",
+   "line": 71,
+   "text": "pause",
+   "dup": false
+  },
+  {
+   "file": "main/infrared/views/infrared_progress_view.c",
+   "line": 76,
+   "text": "select",
+   "dup": false
+  },
+  {
+   "file": "main/ibutton/scenes/ibutton_scene_start.c",
+   "line": 17,
+   "text": "Read",
+   "dup": true
+  },
+  {
+   "file": "main/ibutton/scenes/ibutton_scene_start.c",
+   "line": 18,
+   "text": "Saved",
+   "dup": false
+  },
+  {
+   "file": "main/ibutton/scenes/ibutton_scene_start.c",
+   "line": 19,
+   "text": "Add Manually",
+   "dup": false
+  },
+  {
+   "file": "main/ibutton/scenes/ibutton_scene_saved_key_menu.c",
+   "line": 21,
+   "text": "Emulate",
+   "dup": false
+  },
+  {
+   "file": "main/ibutton/scenes/ibutton_scene_saved_key_menu.c",
+   "line": 37,
+   "text": "Edit",
+   "dup": false
+  },
+  {
+   "file": "main/ibutton/scenes/ibutton_scene_saved_key_menu.c",
+   "line": 38,
+   "text": "Rename",
+   "dup": false
+  },
+  {
+   "file": "main/ibutton/scenes/ibutton_scene_saved_key_menu.c",
+   "line": 39,
+   "text": "Delete",
+   "dup": true
+  },
+  {
+   "file": "main/ibutton/scenes/ibutton_scene_saved_key_menu.c",
+   "line": 40,
+   "text": "Info",
+   "dup": false
+  },
+  {
+   "file": "main/ibutton/scenes/ibutton_scene_delete_confirm.c",
+   "line": 12,
+   "text": "Back",
+   "dup": false
+  },
+  {
+   "file": "main/ibutton/scenes/ibutton_scene_delete_confirm.c",
+   "line": 16,
+   "text": "\\e#Delete %s?\\e#\n",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/subghz_history.c",
+   "line": 156,
+   "text": "  RAM almost FULL",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/subghz_history.c",
+   "line": 160,
+   "text": "   Memory is FULL",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/subghz_history.c",
+   "line": 164,
+   "text": "%02u/%02u",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/subghz_history.c",
+   "line": 179,
+   "text": "%.2d:%.2d:%.2d ",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/subghz_history.c",
+   "line": 300,
+   "text": "%s",
+   "dup": true
+  },
+  {
+   "file": "main/subghz/subghz_cli.c",
+   "line": 1000,
+   "text": "\u000033[0;33m%s\u000033[0m: ",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/subghz_cli.c",
+   "line": 1047,
+   "text": "%s",
+   "dup": true
+  },
+  {
+   "file": "main/subghz/scenes/subghz_scene_receiver_config.c",
+   "line": 528,
+   "text": "Reset to default",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/scenes/subghz_scene_receiver_config.c",
+   "line": 538,
+   "text": "Lock Keyboard",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/scenes/subghz_scene_bf_setup_extra.c",
+   "line": 211,
+   "text": "TimeDelay",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/scenes/subghz_scene_bf_setup_extra.c",
+   "line": 228,
+   "text": "Repeats",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/scenes/subghz_scene_bf_setup_extra.c",
+   "line": 245,
+   "text": "Te",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/scenes/subghz_scene_bf_setup_extra.c",
+   "line": 271,
+   "text": "Show Extra",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/scenes/subghz_scene_bf_load_file.c",
+   "line": 23,
+   "text": "%s",
+   "dup": true
+  },
+  {
+   "file": "main/subghz/scenes/subghz_scene_bf_load_file.c",
+   "line": 23,
+   "text": "/ext/subghz/princeton.sub",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/scenes/subghz_scene_signal_settings.c",
+   "line": 243,
+   "text": "%lX",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/scenes/subghz_scene_signal_settings.c",
+   "line": 249,
+   "text": "%X",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/scenes/subghz_scene_signal_settings.c",
+   "line": 256,
+   "text": "Edit Counter",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/scenes/subghz_scene_signal_settings.c",
+   "line": 269,
+   "text": "%X",
+   "dup": true
+  },
+  {
+   "file": "main/subghz/scenes/subghz_scene_signal_settings.c",
+   "line": 273,
+   "text": "Edit Button",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/helpers/subghz_txrx.c",
+   "line": 218,
+   "text": "%s",
+   "dup": true
+  },
+  {
+   "file": "main/subghz/helpers/subghz_txrx.c",
+   "line": 220,
+   "text": "%.2s",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/views/subbrute_attack_view.c",
+   "line": 342,
+   "text": "repeats",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/views/receiver.c",
+   "line": 327,
+   "text": "Hopper scan...",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/views/receiver.c",
+   "line": 329,
+   "text": "Fixed scan...",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/views/receiver.c",
+   "line": 341,
+   "text": "Decoding...",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/views/receiver.c",
+   "line": 352,
+   "text": "Locked",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/views/receiver.c",
+   "line": 381,
+   "text": "To unlock\npress:",
+   "dup": true
+  },
+  {
+   "file": "main/subghz/views/receiver.c",
+   "line": 390,
+   "text": "Unlocked",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/views/subghz_jammer.c",
+   "line": 174,
+   "text": "SubGhz Jammer",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/views/subghz_view_tpms_info.c",
+   "line": 116,
+   "text": "Pressure",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/views/subghz_view_tpms_info.c",
+   "line": 121,
+   "text": "bar",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/views/subghz_view_tpms_info.c",
+   "line": 133,
+   "text": "ID",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/views/subghz_view_tpms_info.c",
+   "line": 140,
+   "text": "Batt: --",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/views/subghz_read_raw.c",
+   "line": 106,
+   "text": "%zu spl.",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/views/subghz_read_raw.c",
+   "line": 356,
+   "text": "RSSI",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/views/subghz_playlist.c",
+   "line": 445,
+   "text": "%d Items in playlist",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/views/subghz_playlist.c",
+   "line": 455,
+   "text": "Repeat: %dx",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/views/subghz_playlist.c",
+   "line": 470,
+   "text": "R-",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/views/subghz_frequency_analyzer.c",
+   "line": 141,
+   "text": "---.---",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/views/subghz_frequency_analyzer.c",
+   "line": 147,
+   "text": "MHz",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/views/subghz_frequency_analyzer.c",
+   "line": 164,
+   "text": "Frequency Analyzer",
+   "dup": false
+  },
+  {
+   "file": "main/subghz/views/subghz_frequency_analyzer.c",
+   "line": 167,
+   "text": "RSSI",
+   "dup": true
+  },
+  {
+   "file": "main/subghz_remote/scenes/subrem_scene_edit_submenu.c",
+   "line": 45,
+   "text": "Edit Label",
+   "dup": false
+  },
+  {
+   "file": "main/subghz_remote/scenes/subrem_scene_edit_submenu.c",
+   "line": 46,
+   "text": "Edit File",
+   "dup": false
+  },
+  {
+   "file": "main/subghz_remote/scenes/subrem_scene_edit_submenu.c",
+   "line": 57,
+   "text": "Clear Slot",
+   "dup": false
+  },
+  {
+   "file": "main/subghz_remote/helpers/txrx/subghz_txrx.c",
+   "line": 167,
+   "text": "%s",
+   "dup": true
+  },
+  {
+   "file": "main/subghz_remote/helpers/txrx/subghz_txrx.c",
+   "line": 169,
+   "text": "%.2s",
+   "dup": true
+  },
+  {
+   "file": "main/subghz_remote/views/remote.c",
+   "line": 130,
+   "text": "Preview",
+   "dup": false
+  },
+  {
+   "file": "main/subghz_remote/views/remote.c",
+   "line": 208,
+   "text": "Back",
+   "dup": true
+  },
+  {
+   "file": "main/subghz_remote/views/remote.c",
+   "line": 211,
+   "text": "Save",
+   "dup": false
+  },
+  {
+   "file": "main/subghz_remote/views/edit_menu.c",
+   "line": 99,
+   "text": "UP",
+   "dup": false
+  },
+  {
+   "file": "main/subghz_remote/views/edit_menu.c",
+   "line": 103,
+   "text": "DOWN",
+   "dup": false
+  },
+  {
+   "file": "main/subghz_remote/views/edit_menu.c",
+   "line": 107,
+   "text": "LEFT",
+   "dup": false
+  },
+  {
+   "file": "main/subghz_remote/views/edit_menu.c",
+   "line": 111,
+   "text": "RIGHT",
+   "dup": false
+  },
+  {
+   "file": "main/subghz_remote/views/edit_menu.c",
+   "line": 115,
+   "text": "OK",
+   "dup": true
+  },
+  {
+   "file": "main/subghz_remote/views/edit_menu.c",
+   "line": 159,
+   "text": "Button not set",
+   "dup": false
+  },
+  {
+   "file": "main/subghz_remote/views/edit_menu.c",
+   "line": 162,
+   "text": "ERR:",
+   "dup": false
+  },
+  {
+   "file": "main/subghz_remote/views/edit_menu.c",
+   "line": 166,
+   "text": "File not found",
+   "dup": false
+  },
+  {
+   "file": "main/subghz_remote/views/edit_menu.c",
+   "line": 169,
+   "text": "Bad frequency",
+   "dup": false
+  },
+  {
+   "file": "main/subghz_remote/views/edit_menu.c",
+   "line": 172,
+   "text": "Bad modulation",
+   "dup": false
+  },
+  {
+   "file": "main/subghz_remote/views/edit_menu.c",
+   "line": 175,
+   "text": "Unsupported protocol",
+   "dup": false
+  },
+  {
+   "file": "main/archive/scenes/archive_scene_info.c",
+   "line": 51,
+   "text": "%lld",
+   "dup": false
+  },
+  {
+   "file": "main/archive/scenes/archive_scene_info.c",
+   "line": 59,
+   "text": "%lld",
+   "dup": true
+  },
+  {
+   "file": "main/archive/helpers/archive_favorites.c",
+   "line": 283,
+   "text": "%s",
+   "dup": true
+  },
+  {
+   "file": "main/archive/views/archive_browser_view.c",
+   "line": 253,
+   "text": "Manage",
+   "dup": false
+  },
+  {
+   "file": "main/archive/views/archive_browser_view.c",
+   "line": 255,
+   "text": "Actions",
+   "dup": false
+  },
+  {
+   "file": "main/ble_spam/scenes/scene_walk_services.c",
+   "line": 63,
+   "text": "(no services)",
+   "dup": false
+  },
+  {
+   "file": "main/ble_spam/scenes/scene_walk_chars.c",
+   "line": 59,
+   "text": "(no characteristics)",
+   "dup": false
+  },
+  {
+   "file": "main/ble_spam/scenes/scene_main.c",
+   "line": 26,
+   "text": "Spam",
+   "dup": false
+  },
+  {
+   "file": "main/ble_spam/scenes/scene_main.c",
+   "line": 27,
+   "text": "Walk",
+   "dup": false
+  },
+  {
+   "file": "main/ble_spam/views/tracker_list_view.c",
+   "line": 22,
+   "text": "Scanning...",
+   "dup": false
+  },
+  {
+   "file": "main/ble_spam/views/tracker_list_view.c",
+   "line": 58,
+   "text": "OK:Hunt",
+   "dup": false
+  },
+  {
+   "file": "main/ble_spam/views/ble_spam_view.c",
+   "line": 32,
+   "text": "OK:Pause  ^v:Speed",
+   "dup": false
+  },
+  {
+   "file": "main/ble_spam/views/ble_spam_view.c",
+   "line": 34,
+   "text": "OK: Start",
+   "dup": false
+  },
+  {
+   "file": "main/ble_spam/views/race_detector_view.c",
+   "line": 32,
+   "text": "Scanning...",
+   "dup": true
+  },
+  {
+   "file": "main/ble_spam/views/race_detector_view.c",
+   "line": 68,
+   "text": "Probing...",
+   "dup": false
+  },
+  {
+   "file": "main/ble_spam/views/race_detector_view.c",
+   "line": 70,
+   "text": "OK:Probe",
+   "dup": false
+  },
+  {
+   "file": "main/ble_spam/views/ble_walk_scan_view.c",
+   "line": 23,
+   "text": "Scanning...",
+   "dup": true
+  },
+  {
+   "file": "main/ble_spam/views/ble_walk_scan_view.c",
+   "line": 53,
+   "text": "OK:Connect",
+   "dup": false
+  },
+  {
+   "file": "main/ble_spam/views/ble_walk_detail_view.c",
+   "line": 29,
+   "text": "Reading...",
+   "dup": false
+  },
+  {
+   "file": "main/ble_spam/views/ble_walk_detail_view.c",
+   "line": 48,
+   "text": "(no data)",
+   "dup": false
+  },
+  {
+   "file": "main/ble_spam/views/ble_auto_walk_view.c",
+   "line": 26,
+   "text": "Auto Walk",
+   "dup": false
+  },
+  {
+   "file": "main/ble_spam/views/ble_auto_walk_view.c",
+   "line": 49,
+   "text": "Waiting for devices...",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/cli/nfc_cli_command_processor.c",
+   "line": 98,
+   "text": "Action not found",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/cli/nfc_cli_command_processor.c",
+   "line": 310,
+   "text": "Some required keys missing",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/cli/nfc_cli_commands.c",
+   "line": 99,
+   "text": "-%s, --%s",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/cli/nfc_cli_commands.c",
+   "line": 101,
+   "text": "-%s",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/cli/nfc_cli_commands.c",
+   "line": 103,
+   "text": "--%s",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/cli/nfc_cli_commands.c",
+   "line": 107,
+   "text": "%s%s%s",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/cli/nfc_cli_commands.c",
+   "line": 148,
+   "text": "%s - %s\r\n",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/cli/commands/mfu/nfc_cli_action_info.c",
+   "line": 57,
+   "text": "%s, %s",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/cli/commands/mfu/nfc_cli_action_info.c",
+   "line": 59,
+   "text": "unknown",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/plugins/supported_cards/plantain.c",
+   "line": 223,
+   "text": "\\e#Plantain card\n",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/plugins/supported_cards/saflok.c",
+   "line": 362,
+   "text": "weekdays",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/plugins/supported_cards/saflok.c",
+   "line": 366,
+   "text": "weekends",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/plugins/supported_cards/saflok.c",
+   "line": 370,
+   "text": "none",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/plugins/supported_cards/ventra.c",
+   "line": 84,
+   "text": "-- EMPTY --",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/plugins/supported_cards/disney_infinity.c",
+   "line": 92,
+   "text": "\\e#Disney Infinity\n",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/plugins/supported_cards/sonicare.c",
+   "line": 66,
+   "text": "White",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/plugins/supported_cards/sonicare.c",
+   "line": 69,
+   "text": "Black",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/plugins/supported_cards/sonicare.c",
+   "line": 73,
+   "text": "Unknown",
+   "dup": true
+  },
+  {
+   "file": "main/nfc/plugins/supported_cards/skylanders.c",
+   "line": 184,
+   "text": "\\e#Skylanders\n%s",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/plugins/supported_cards/kazan.c",
+   "line": 102,
+   "text": "Social. Adult",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/plugins/supported_cards/kazan.c",
+   "line": 105,
+   "text": "Ground electric transport. 1 month",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/plugins/supported_cards/kazan.c",
+   "line": 108,
+   "text": "Underground only",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/plugins/supported_cards/kazan.c",
+   "line": 111,
+   "text": "Tram. 60 minutes. Transfer. 10 trips",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/plugins/supported_cards/kazan.c",
+   "line": 114,
+   "text": "Standart purse",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/plugins/supported_cards/kazan.c",
+   "line": 117,
+   "text": "Token",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/plugins/supported_cards/kazan.c",
+   "line": 120,
+   "text": "Unknown",
+   "dup": true
+  },
+  {
+   "file": "main/nfc/plugins/supported_cards/hid.c",
+   "line": 125,
+   "text": "\\e#HID Card\n%dbit\n%llx",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/plugins/supported_cards/aic.c",
+   "line": 580,
+   "text": "\\e#Amusement IC Card\n",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/scenes/nfc_scene_delete.c",
+   "line": 17,
+   "text": "\\e#Delete %s?\\e#",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/scenes/nfc_scene_mf_ultralight_c_keys.c",
+   "line": 37,
+   "text": "System dict: %lu",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/scenes/nfc_scene_mf_ultralight_c_keys.c",
+   "line": 46,
+   "text": "User dict: %lu",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/scenes/nfc_scene_mf_desfire_app.c",
+   "line": 38,
+   "text": "File %d",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/scenes/nfc_scene_slix_unlock_success.c",
+   "line": 18,
+   "text": "SLIX Unlocked!",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/scenes/nfc_scene_mf_classic_mfkey_nonces_info.c",
+   "line": 20,
+   "text": "Nonce pairs saved: %zu\n",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/scenes/nfc_scene_mf_classic_keys.c",
+   "line": 30,
+   "text": "System dict: %lu",
+   "dup": true
+  },
+  {
+   "file": "main/nfc/scenes/nfc_scene_mf_classic_keys.c",
+   "line": 39,
+   "text": "User dict: %lu",
+   "dup": true
+  },
+  {
+   "file": "main/nfc/scenes/nfc_scene_start.c",
+   "line": 33,
+   "text": "Read",
+   "dup": true
+  },
+  {
+   "file": "main/nfc/scenes/nfc_scene_start.c",
+   "line": 34,
+   "text": "Clone",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/scenes/nfc_scene_start.c",
+   "line": 41,
+   "text": "Saved",
+   "dup": true
+  },
+  {
+   "file": "main/nfc/scenes/nfc_scene_felica_system.c",
+   "line": 38,
+   "text": "Readable serv %04X",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/scenes/nfc_scene_mf_classic_update_initial_wrong_card.c",
+   "line": 20,
+   "text": "Wrong Card!",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/scenes/nfc_scene_generate_info.c",
+   "line": 32,
+   "text": "NFC-A",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/scenes/nfc_scene_felica_more_info.c",
+   "line": 38,
+   "text": "System %04X",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/helpers/mf_classic_key_cache.c",
+   "line": 19,
+   "text": "%s/",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/helpers/mf_classic_key_cache.c",
+   "line": 71,
+   "text": "Key A sector %d",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/helpers/mf_classic_key_cache.c",
+   "line": 77,
+   "text": "Key B sector %d",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/helpers/mf_classic_key_cache.c",
+   "line": 121,
+   "text": "Key A sector %d",
+   "dup": true
+  },
+  {
+   "file": "main/nfc/helpers/mf_classic_key_cache.c",
+   "line": 130,
+   "text": "Key B sector %d",
+   "dup": true
+  },
+  {
+   "file": "main/nfc/helpers/protocol_support/nfc_protocol_support.c",
+   "line": 1439,
+   "text": "Wrong card!",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/helpers/protocol_support/felica/felica_render.c",
+   "line": 104,
+   "text": "S_PAD%d",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/helpers/protocol_support/felica/felica_render.c",
+   "line": 159,
+   "text": "S_PAD%d",
+   "dup": true
+  },
+  {
+   "file": "main/nfc/views/detect_reader.c",
+   "line": 46,
+   "text": "Emulating...",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/views/detect_reader.c",
+   "line": 48,
+   "text": "MIFARE MFkey32",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/views/detect_reader.c",
+   "line": 52,
+   "text": "Completed!",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/views/detect_reader.c",
+   "line": 56,
+   "text": "Collecting...",
+   "dup": false
+  },
+  {
+   "file": "main/nfc/views/dict_attack.c",
+   "line": 178,
+   "text": "Lost the tag!",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_attack_targets.c",
+   "line": 146,
+   "text": "Block Internet",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_attack_targets.c",
+   "line": 151,
+   "text": "Throttle",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_attack_targets.c",
+   "line": 155,
+   "text": "Port Scanner",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_attack_targets.c",
+   "line": 156,
+   "text": "Package Sniffer",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_attack_targets.c",
+   "line": 157,
+   "text": "Capture Handshake",
+   "dup": true
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_attack_targets.c",
+   "line": 158,
+   "text": "MiTM",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_handshake_settings.c",
+   "line": 48,
+   "text": "Channel",
+   "dup": true
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_handshake_settings.c",
+   "line": 58,
+   "text": "Hopping",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_handshake_settings.c",
+   "line": 66,
+   "text": "Save to",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_mitm_menu.c",
+   "line": 119,
+   "text": "Start",
+   "dup": true
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_network_actions.c",
+   "line": 30,
+   "text": "Capture Handshake",
+   "dup": true
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_network_actions.c",
+   "line": 31,
+   "text": "Deauth",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_network_actions.c",
+   "line": 32,
+   "text": "Package Sniffer",
+   "dup": true
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_network_actions.c",
+   "line": 33,
+   "text": "Evil Portal",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_ssid_spam.c",
+   "line": 20,
+   "text": "Funny SSIDs",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_ssid_spam.c",
+   "line": 22,
+   "text": "Rick Roll",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_ssid_spam.c",
+   "line": 24,
+   "text": "Random SSIDs",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_ssid_spam.c",
+   "line": 26,
+   "text": "Custom SSIDs",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_handshake.c",
+   "line": 579,
+   "text": "No",
+   "dup": true
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_handshake.c",
+   "line": 580,
+   "text": "Yes",
+   "dup": true
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_evil_portal_menu.c",
+   "line": 183,
+   "text": "SSID",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_evil_portal_menu.c",
+   "line": 219,
+   "text": "Bridge SSID",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_evil_portal_menu.c",
+   "line": 223,
+   "text": "Bridge Pwd",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/scenes/scene_evil_portal_menu.c",
+   "line": 227,
+   "text": "Start",
+   "dup": true
+  },
+  {
+   "file": "main/wlan_app/views/wlan_connect_view.c",
+   "line": 30,
+   "text": "Actions",
+   "dup": true
+  },
+  {
+   "file": "main/wlan_app/views/wlan_lan_view.c",
+   "line": 73,
+   "text": "Actions",
+   "dup": true
+  },
+  {
+   "file": "main/wlan_app/views/wlan_deauther_view.c",
+   "line": 18,
+   "text": "SSID",
+   "dup": true
+  },
+  {
+   "file": "main/wlan_app/views/wlan_deauther_view.c",
+   "line": 45,
+   "text": "Hold OK",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/views/wlan_deauther_view.c",
+   "line": 47,
+   "text": " to Deauth",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/views/wlan_evil_portal_captured_view.c",
+   "line": 29,
+   "text": "SSID:",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/views/wlan_evil_portal_captured_view.c",
+   "line": 39,
+   "text": "Pass:",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/views/wlan_evil_portal_captured_view.c",
+   "line": 49,
+   "text": "Saved to /ext/wifi/evil_portal",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/views/wlan_handshake_channel_view.c",
+   "line": 17,
+   "text": "Handshakes",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/views/wlan_handshake_channel_view.c",
+   "line": 51,
+   "text": "Hold OK",
+   "dup": true
+  },
+  {
+   "file": "main/wlan_app/views/wlan_handshake_channel_view.c",
+   "line": 53,
+   "text": " to Deauth",
+   "dup": true
+  },
+  {
+   "file": "main/wlan_app/views/wlan_sniffer_view.c",
+   "line": 71,
+   "text": "Received",
+   "dup": false
+  },
+  {
+   "file": "main/wlan_app/views/wlan_sd_update_view.c",
+   "line": 27,
+   "text": "SD UPDATE",
+   "dup": false
+  },
+  {
+   "file": "debug/unit_tests/tests/dirwalk/dirwalk_test.c",
+   "line": 157,
+   "text": "%s/%s",
+   "dup": true
+  },
+  {
+   "file": "debug/unit_tests/tests/dirwalk/dirwalk_test.c",
+   "line": 162,
+   "text": "%s/%s",
+   "dup": true
+  },
+  {
+   "file": "debug/unit_tests/tests/furi_string/furi_string_test.c",
+   "line": 161,
+   "text": "test %d %s %c 0x%02x",
+   "dup": false
+  },
+  {
+   "file": "debug/unit_tests/tests/furi_string/furi_string_test.c",
+   "line": 161,
+   "text": "two",
+   "dup": false
+  },
+  {
+   "file": "debug/unit_tests/tests/rpc/rpc_test.c",
+   "line": 658,
+   "text": "%s/%s",
+   "dup": true
+  },
+  {
+   "file": "debug/unit_tests/tests/infrared/infrared_test.c",
+   "line": 228,
+   "text": "encoder_input%ld",
+   "dup": false
+  },
+  {
+   "file": "debug/unit_tests/tests/infrared/infrared_test.c",
+   "line": 234,
+   "text": "encoder_expected%ld",
+   "dup": false
+  },
+  {
+   "file": "debug/unit_tests/tests/infrared/infrared_test.c",
+   "line": 284,
+   "text": "encoder_decoder_input%ld",
+   "dup": false
+  },
+  {
+   "file": "debug/unit_tests/tests/infrared/infrared_test.c",
+   "line": 343,
+   "text": "decoder_input%ld",
+   "dup": false
+  },
+  {
+   "file": "debug/unit_tests/tests/infrared/infrared_test.c",
+   "line": 349,
+   "text": "decoder_expected%ld",
+   "dup": false
+  },
+  {
+   "file": "debug/unit_tests/tests/storage/storage_test.c",
+   "line": 322,
+   "text": "%s/%s",
+   "dup": true
+  },
+  {
+   "file": "debug/unit_tests/tests/storage/storage_test.c",
+   "line": 327,
+   "text": "%s/%s",
+   "dup": true
+  },
+  {
+   "file": "debug/unit_tests/tests/storage/storage_test.c",
+   "line": 347,
+   "text": "%s/%s",
+   "dup": true
+  },
+  {
+   "file": "debug/unit_tests/tests/storage/storage_test.c",
+   "line": 357,
+   "text": "%s/%s",
+   "dup": true
+  },
+  {
+   "file": "debug/unit_tests/tests/storage/storage_test.c",
+   "line": 497,
+   "text": "%s",
+   "dup": true
+  },
+  {
+   "file": "debug/unit_tests/tests/storage/storage_test.c",
+   "line": 503,
+   "text": "%s",
+   "dup": true
+  },
+  {
+   "file": "debug/usb_mouse/usb_mouse.c",
+   "line": 25,
+   "text": "USB Mouse Demo",
+   "dup": false
+  },
+  {
+   "file": "debug/usb_mouse/usb_mouse.c",
+   "line": 28,
+   "text": "Hold [back] to exit",
+   "dup": false
+  },
+  {
+   "file": "debug/rpc_debug_app/scenes/rpc_debug_app_scene_input_error_code.c",
+   "line": 14,
+   "text": "%s",
+   "dup": true
+  },
+  {
+   "file": "debug/rpc_debug_app/scenes/rpc_debug_app_scene_input_error_code.c",
+   "line": 14,
+   "text": "Please enter\na number!",
+   "dup": false
+  },
+  {
+   "file": "debug/subghz_test/scenes/subghz_test_scene_about.c",
+   "line": 15,
+   "text": "\\e#%s\n",
+   "dup": false
+  },
+  {
+   "file": "debug/subghz_test/scenes/subghz_test_scene_about.c",
+   "line": 15,
+   "text": "Information",
+   "dup": false
+  },
+  {
+   "file": "debug/subghz_test/views/subghz_test_packet.c",
+   "line": 90,
+   "text": "CC1101 Packet Test",
+   "dup": false
+  },
+  {
+   "file": "debug/subghz_test/views/subghz_test_packet.c",
+   "line": 128,
+   "text": "TX",
+   "dup": false
+  },
+  {
+   "file": "debug/subghz_test/views/subghz_test_static.c",
+   "line": 54,
+   "text": "CC1101 Static",
+   "dup": false
+  },
+  {
+   "file": "debug/subghz_test/views/subghz_test_carrier.c",
+   "line": 46,
+   "text": "CC1101 Basic Test",
+   "dup": false
+  },
+  {
+   "file": "debug/subghz_test/views/subghz_test_carrier.c",
+   "line": 80,
+   "text": "TX",
+   "dup": true
+  },
+  {
+   "file": "debug/ccid_test/ccid_test_app.c",
+   "line": 47,
+   "text": "CCID Test App",
+   "dup": false
+  },
+  {
+   "file": "debug/ccid_test/ccid_test_app.c",
+   "line": 50,
+   "text": "Hold [back] to exit",
+   "dup": true
+  },
+  {
+   "file": "debug/lfrfid_debug/views/lfrfid_debug_view_tune.c",
+   "line": 33,
+   "text": "Fine",
+   "dup": false
+  },
+  {
+   "file": "debug/display_test/view_display_test.c",
+   "line": 17,
+   "text": "Use < and > to switch tests",
+   "dup": false
+  },
+  {
+   "file": "debug/display_test/view_display_test.c",
+   "line": 18,
+   "text": "Use ^ and v to switch size",
+   "dup": false
+  },
+  {
+   "file": "debug/display_test/view_display_test.c",
+   "line": 19,
+   "text": "Use (o) to flip",
+   "dup": false
+  },
+  {
+   "file": "debug/locale_test/locale_test.c",
+   "line": 26,
+   "text": "Temp: %5.1fC",
+   "dup": false
+  },
+  {
+   "file": "debug/locale_test/locale_test.c",
+   "line": 29,
+   "text": "Temp: %5.1fF",
+   "dup": false
+  },
+  {
+   "file": "debug/keypad_test/keypad_test.c",
+   "line": 38,
+   "text": "Keypad test",
+   "dup": false
+  },
+  {
+   "file": "debug/keypad_test/keypad_test.c",
+   "line": 54,
+   "text": "[back] - reset, hold to exit",
+   "dup": false
+  },
+  {
+   "file": "debug/vibro_test/vibro_test.c",
+   "line": 12,
+   "text": "Vibro application",
+   "dup": false
+  },
+  {
+   "file": "debug/vibro_test/vibro_test.c",
+   "line": 14,
+   "text": "Press OK turns on vibro",
+   "dup": false
+  },
+  {
+   "file": "debug/vibro_test/vibro_test.c",
+   "line": 16,
+   "text": "Release OK turns off vibro",
+   "dup": false
+  },
+  {
+   "file": "debug/blink_test/blink_test.c",
+   "line": 67,
+   "text": "Blink application",
+   "dup": false
+  }
+ ]
+}

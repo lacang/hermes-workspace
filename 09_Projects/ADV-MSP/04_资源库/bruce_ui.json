@@ -1,0 +1,2703 @@
+{
+ "root": "/opt/data/cache/scratch/advmsp/repos/bruce/firmware-main/src",
+ "mode": "ui",
+ "files_scanned": 560,
+ "ui_lines": 477,
+ "unique": 272,
+ "strings": [
+  {
+   "file": "main.cpp",
+   "line": 165,
+   "text": "core/display.h",
+   "dup": false
+  },
+  {
+   "file": "main.cpp",
+   "line": 277,
+   "text": "Bruce",
+   "dup": false
+  },
+  {
+   "file": "main.cpp",
+   "line": 497,
+   "text": "Booting",
+   "dup": false
+  },
+  {
+   "file": "hal/inputs/buttons.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/ble_sniffer.cpp",
+   "line": 12,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/ble_sniffer.cpp",
+   "line": 192,
+   "text": "Packets: ",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_sniffer.cpp",
+   "line": 206,
+   "text": "...",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_sniffer.cpp",
+   "line": 225,
+   "text": "PREV/NEXT: Navigate  SEL: View Details  ESC: Back",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_sniffer.cpp",
+   "line": 251,
+   "text": "Device: ",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_sniffer.cpp",
+   "line": 253,
+   "text": "Address: ",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_sniffer.cpp",
+   "line": 255,
+   "text": "RSSI: ",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_sniffer.cpp",
+   "line": 255,
+   "text": " dBm",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_sniffer.cpp",
+   "line": 257,
+   "text": "Channel: ",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_sniffer.cpp",
+   "line": 259,
+   "text": "Timestamp: ",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_sniffer.cpp",
+   "line": 261,
+   "text": "Payload (",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_sniffer.cpp",
+   "line": 261,
+   "text": " bytes):",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_sniffer.cpp",
+   "line": 276,
+   "text": "Press any key to continue",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_common.h",
+   "line": 11,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/ble_ninebot.cpp",
+   "line": 118,
+   "text": "-=Ninebot Tuning=-",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/HFP_Exploit.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/ble_ninebot.h",
+   "line": 7,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/ble_spam.cpp",
+   "line": 33,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/ble_spam.cpp",
+   "line": 1770,
+   "text": "[ Start ]",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_spam.cpp",
+   "line": 1774,
+   "text": "Click=Select  ESC=Back",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_spam.cpp",
+   "line": 1882,
+   "text": "Click=Edit  ESC=Stop",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_spam.cpp",
+   "line": 1938,
+   "text": "Click=Select  ESC=Back",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/ble_common.cpp",
+   "line": 71,
+   "text": "-=Information=-",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_common.cpp",
+   "line": 72,
+   "text": "Name: ",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_common.cpp",
+   "line": 73,
+   "text": "Adresse: ",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_common.cpp",
+   "line": 74,
+   "text": "Signal: ",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_common.cpp",
+   "line": 74,
+   "text": " dBm",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/ble_common.cpp",
+   "line": 332,
+   "text": "BLE Send\n",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_common.cpp",
+   "line": 338,
+   "text": "0x%02X>    ",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_common.cpp",
+   "line": 340,
+   "text": "0x%02X>>   ",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_common.cpp",
+   "line": 342,
+   "text": "0x%02X >>  ",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_common.cpp",
+   "line": 344,
+   "text": "0x%02X  >  ",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_common.cpp",
+   "line": 362,
+   "text": "BLE disconnect\n",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_common.cpp",
+   "line": 366,
+   "text": "Name:",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/ble_common.cpp",
+   "line": 368,
+   "text": "UUID:1bc68b2a\n",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/BLE_Suite.h",
+   "line": 6,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 17,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 3019,
+   "text": "..",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 4001,
+   "text": "Packets: ",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 4016,
+   "text": "...",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 4068,
+   "text": "Device: ",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 4070,
+   "text": "Address: ",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 4072,
+   "text": "RSSI: ",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 4072,
+   "text": " dBm",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 4074,
+   "text": "Channel: ",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 4076,
+   "text": "Timestamp: ",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 4078,
+   "text": "Payload (",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 4078,
+   "text": " bytes):",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 4093,
+   "text": "Press any key to continue",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 4206,
+   "text": "Scanning for devices...",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 4219,
+   "text": "Active scan (",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 4219,
+   "text": "s)...",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 4446,
+   "text": "> Confirm (",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 4450,
+   "text": "[x]",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 4450,
+   "text": "[ ]",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 5553,
+   "text": "AUDIO CONTROL TEST",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 5554,
+   "text": "AUDIO CONTROL TEST",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 5559,
+   "text": "Select Audio Test:",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 5587,
+   "text": "SEL: Select  PREV/NEXT: Navigate",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 5589,
+   "text": "ESC: Back",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 5751,
+   "text": "working...",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 5772,
+   "text": "Target",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 5780,
+   "text": "SEL yes   NEXT/ESC no",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 5797,
+   "text": "SEL yes   NEXT/ESC no",
+   "dup": true
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 5909,
+   "text": "PREV/NEXT scroll  ESC back",
+   "dup": false
+  },
+  {
+   "file": "modules/ble/BLE_Suite.cpp",
+   "line": 5909,
+   "text": "SEL / ESC back",
+   "dup": false
+  },
+  {
+   "file": "modules/wire/continuity.cpp",
+   "line": 4,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wire/continuity.cpp",
+   "line": 135,
+   "text": "SHORT",
+   "dup": false
+  },
+  {
+   "file": "modules/wire/continuity.cpp",
+   "line": 135,
+   "text": "HELD",
+   "dup": false
+  },
+  {
+   "file": "modules/wire/continuity.cpp",
+   "line": 135,
+   "text": "OPEN",
+   "dup": false
+  },
+  {
+   "file": "modules/wire/i2c_bus.cpp",
+   "line": 5,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wire/jtag_scan.cpp",
+   "line": 4,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wire/logic_analyzer.cpp",
+   "line": 4,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wire/logic_analyzer.cpp",
+   "line": 259,
+   "text": "LA ",
+   "dup": false
+  },
+  {
+   "file": "modules/wire/sump_server.cpp",
+   "line": 4,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wire/spi_bus.cpp",
+   "line": 5,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wire/uart_terminal.cpp",
+   "line": 4,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/rfid/emv_reader.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/rfid/pn532ble.cpp",
+   "line": 4,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/rfid/amiibo.cpp",
+   "line": 10,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/rfid/RFID2.cpp",
+   "line": 11,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/rfid/PN532.cpp",
+   "line": 12,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/rfid/tag_o_matic.cpp",
+   "line": 11,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/rfid/rfid125.cpp",
+   "line": 10,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/rfid/PN532KillerTools.cpp",
+   "line": 5,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/rfid/PN532KillerTools.cpp",
+   "line": 595,
+   "text": "ISO14443",
+   "dup": false
+  },
+  {
+   "file": "modules/rfid/PN532KillerTools.cpp",
+   "line": 598,
+   "text": "ISO15693",
+   "dup": false
+  },
+  {
+   "file": "modules/rfid/PN532KillerTools.cpp",
+   "line": 689,
+   "text": "Slot: ",
+   "dup": false
+  },
+  {
+   "file": "modules/rfid/PN532KillerTools.cpp",
+   "line": 887,
+   "text": "TCP:",
+   "dup": false
+  },
+  {
+   "file": "modules/rfid/PN532KillerTools.cpp",
+   "line": 889,
+   "text": "Port: 18889",
+   "dup": false
+  },
+  {
+   "file": "modules/rfid/srix_tool.cpp",
+   "line": 10,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/rfid/chameleon.cpp",
+   "line": 10,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/fm/fm.h",
+   "line": 4,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/fm/fm.cpp",
+   "line": 17,
+   "text": "~== Bruce Radio ==~",
+   "dup": false
+  },
+  {
+   "file": "modules/fm/fm.cpp",
+   "line": 242,
+   "text": " Setup Si4713",
+   "dup": false
+  },
+  {
+   "file": "modules/fm/fm.cpp",
+   "line": 253,
+   "text": "\n TX power: ",
+   "dup": false
+  },
+  {
+   "file": "modules/fm/fm.cpp",
+   "line": 265,
+   "text": " Tuning: ",
+   "dup": false
+  },
+  {
+   "file": "modules/fm/fm.cpp",
+   "line": 269,
+   "text": " MHz",
+   "dup": false
+  },
+  {
+   "file": "modules/fm/fm.cpp",
+   "line": 286,
+   "text": " RDS on!",
+   "dup": false
+  },
+  {
+   "file": "modules/fm/fm.cpp",
+   "line": 292,
+   "text": " TA on!",
+   "dup": false
+  },
+  {
+   "file": "modules/reverseShell/reverseShell.cpp",
+   "line": 2,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/reverseShell/reverseShell.cpp",
+   "line": 77,
+   "text": "Reverse Shell",
+   "dup": false
+  },
+  {
+   "file": "modules/reverseShell/reverseShell.cpp",
+   "line": 81,
+   "text": "Developed by Fourier & Ninja-jr",
+   "dup": false
+  },
+  {
+   "file": "modules/reverseShell/reverseShell.cpp",
+   "line": 82,
+   "text": "Starting reverse shell server...",
+   "dup": false
+  },
+  {
+   "file": "modules/reverseShell/reverseShell.cpp",
+   "line": 86,
+   "text": "Failed to configure AP",
+   "dup": false
+  },
+  {
+   "file": "modules/reverseShell/reverseShell.cpp",
+   "line": 92,
+   "text": "Failed to start AP",
+   "dup": false
+  },
+  {
+   "file": "modules/reverseShell/reverseShell.cpp",
+   "line": 96,
+   "text": "Wi-Fi AP Started: BruceShell (pass: bruce)",
+   "dup": false
+  },
+  {
+   "file": "modules/reverseShell/reverseShell.cpp",
+   "line": 97,
+   "text": "IP: ",
+   "dup": false
+  },
+  {
+   "file": "modules/reverseShell/reverseShell.cpp",
+   "line": 100,
+   "text": "TCP server started on port 23.",
+   "dup": false
+  },
+  {
+   "file": "modules/reverseShell/reverseShell.cpp",
+   "line": 170,
+   "text": "Web server started on port 80!",
+   "dup": false
+  },
+  {
+   "file": "modules/reverseShell/reverseShell.cpp",
+   "line": 171,
+   "text": "WebSocket server started on /ws",
+   "dup": false
+  },
+  {
+   "file": "modules/reverseShell/reverseShell.cpp",
+   "line": 183,
+   "text": "Client connected.",
+   "dup": false
+  },
+  {
+   "file": "modules/reverseShell/reverseShell.cpp",
+   "line": 192,
+   "text": "Client disconnected.",
+   "dup": false
+  },
+  {
+   "file": "modules/reverseShell/reverseShell.cpp",
+   "line": 198,
+   "text": "Exiting reverse shell server...",
+   "dup": false
+  },
+  {
+   "file": "modules/reverseShell/reverseShell.h",
+   "line": 5,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/others/mic.cpp",
+   "line": 580,
+   "text": "Time:",
+   "dup": false
+  },
+  {
+   "file": "modules/others/mic.cpp",
+   "line": 602,
+   "text": "Gain:",
+   "dup": false
+  },
+  {
+   "file": "modules/others/mic.cpp",
+   "line": 610,
+   "text": "Stealth:",
+   "dup": false
+  },
+  {
+   "file": "modules/others/mic.cpp",
+   "line": 612,
+   "text": "ON",
+   "dup": false
+  },
+  {
+   "file": "modules/others/mic.cpp",
+   "line": 612,
+   "text": "OFF",
+   "dup": false
+  },
+  {
+   "file": "modules/others/mic.cpp",
+   "line": 636,
+   "text": "MIC RECORDER",
+   "dup": false
+  },
+  {
+   "file": "modules/others/mic.cpp",
+   "line": 643,
+   "text": "NAV: ^v | EDIT: Sel | REC: Start",
+   "dup": false
+  },
+  {
+   "file": "modules/others/mic.cpp",
+   "line": 794,
+   "text": "Gain: ",
+   "dup": false
+  },
+  {
+   "file": "modules/others/mic.cpp",
+   "line": 804,
+   "text": "...",
+   "dup": true
+  },
+  {
+   "file": "modules/others/mic.cpp",
+   "line": 810,
+   "text": "Press SEL to stop",
+   "dup": false
+  },
+  {
+   "file": "modules/others/mic.cpp",
+   "line": 904,
+   "text": "File: ",
+   "dup": false
+  },
+  {
+   "file": "modules/others/mic.cpp",
+   "line": 912,
+   "text": "Size: ",
+   "dup": false
+  },
+  {
+   "file": "modules/others/mic.cpp",
+   "line": 916,
+   "text": " KB",
+   "dup": false
+  },
+  {
+   "file": "modules/others/mic.cpp",
+   "line": 918,
+   "text": "Unknown",
+   "dup": false
+  },
+  {
+   "file": "modules/others/mic.cpp",
+   "line": 922,
+   "text": "Duration: ",
+   "dup": false
+  },
+  {
+   "file": "modules/others/tururururu.h",
+   "line": 1,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/others/audio_player.cpp",
+   "line": 226,
+   "text": "%3d%%",
+   "dup": false
+  },
+  {
+   "file": "modules/others/tururururu.cpp",
+   "line": 2,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/others/tururururu.cpp",
+   "line": 117,
+   "text": "Score: %d",
+   "dup": false
+  },
+  {
+   "file": "modules/others/tururururu.cpp",
+   "line": 129,
+   "text": "Not Supported",
+   "dup": false
+  },
+  {
+   "file": "modules/others/u2f.cpp",
+   "line": 2,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/others/u2f.cpp",
+   "line": 610,
+   "text": "Confirm now",
+   "dup": false
+  },
+  {
+   "file": "modules/others/u2f.cpp",
+   "line": 613,
+   "text": "Press center button",
+   "dup": false
+  },
+  {
+   "file": "modules/others/u2f.cpp",
+   "line": 1729,
+   "text": "USB U2F",
+   "dup": false
+  },
+  {
+   "file": "modules/others/u2f.cpp",
+   "line": 1733,
+   "text": "Ready for registration/login",
+   "dup": false
+  },
+  {
+   "file": "modules/others/u2f.cpp",
+   "line": 1735,
+   "text": "Press center when prompted",
+   "dup": false
+  },
+  {
+   "file": "modules/others/u2f.cpp",
+   "line": 1737,
+   "text": "ESC: Back",
+   "dup": true
+  },
+  {
+   "file": "modules/others/u2f.cpp",
+   "line": 1744,
+   "text": "Confirm now",
+   "dup": true
+  },
+  {
+   "file": "modules/others/u2f.cpp",
+   "line": 1744,
+   "text": "Waiting...",
+   "dup": false
+  },
+  {
+   "file": "modules/others/u2f.cpp",
+   "line": 1747,
+   "text": "RX: ",
+   "dup": false
+  },
+  {
+   "file": "modules/others/u2f.cpp",
+   "line": 1748,
+   "text": " TX: ",
+   "dup": false
+  },
+  {
+   "file": "modules/others/u2f.cpp",
+   "line": 1750,
+   "text": "TX errors: ",
+   "dup": false
+  },
+  {
+   "file": "modules/others/audio_player.h",
+   "line": 4,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/others/clicker.cpp",
+   "line": 5,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/others/clicker.cpp",
+   "line": 159,
+   "text": "Delay:",
+   "dup": false
+  },
+  {
+   "file": "modules/others/clicker.cpp",
+   "line": 171,
+   "text": "ms",
+   "dup": false
+  },
+  {
+   "file": "modules/others/clicker.cpp",
+   "line": 178,
+   "text": "Button:",
+   "dup": false
+  },
+  {
+   "file": "modules/others/clicker.cpp",
+   "line": 193,
+   "text": "Clicks:",
+   "dup": false
+  },
+  {
+   "file": "modules/others/clicker.cpp",
+   "line": 257,
+   "text": "AUTO CLICKER v1.1",
+   "dup": false
+  },
+  {
+   "file": "modules/others/clicker.cpp",
+   "line": 264,
+   "text": "NAV: ^v | EDIT: Sel | START: Sel",
+   "dup": false
+  },
+  {
+   "file": "modules/others/clicker.cpp",
+   "line": 295,
+   "text": "Delay: ",
+   "dup": false
+  },
+  {
+   "file": "modules/others/clicker.cpp",
+   "line": 297,
+   "text": "ms | Btn: ",
+   "dup": false
+  },
+  {
+   "file": "modules/others/clicker.cpp",
+   "line": 303,
+   "text": "Target: ",
+   "dup": false
+  },
+  {
+   "file": "modules/others/clicker.cpp",
+   "line": 305,
+   "text": " clicks",
+   "dup": false
+  },
+  {
+   "file": "modules/others/clicker.cpp",
+   "line": 310,
+   "text": "Press SEL to stop",
+   "dup": true
+  },
+  {
+   "file": "modules/others/clicker.cpp",
+   "line": 396,
+   "text": "Clicks: ",
+   "dup": false
+  },
+  {
+   "file": "modules/others/clicker.cpp",
+   "line": 405,
+   "text": "Button: ",
+   "dup": false
+  },
+  {
+   "file": "modules/others/clicker.cpp",
+   "line": 410,
+   "text": "Delay: ",
+   "dup": true
+  },
+  {
+   "file": "modules/others/clicker.cpp",
+   "line": 412,
+   "text": "ms",
+   "dup": true
+  },
+  {
+   "file": "modules/others/clicker.cpp",
+   "line": 838,
+   "text": "OK: Restart | ESC: Exit",
+   "dup": false
+  },
+  {
+   "file": "modules/others/clicker.cpp",
+   "line": 895,
+   "text": "BLE Mode",
+   "dup": false
+  },
+  {
+   "file": "modules/others/clicker.cpp",
+   "line": 899,
+   "text": "Not yet implemented",
+   "dup": false
+  },
+  {
+   "file": "modules/others/qrcode_menu.cpp",
+   "line": 4,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/others/ibutton.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/others/timer.cpp",
+   "line": 10,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/others/timer.cpp",
+   "line": 211,
+   "text": "TIME'S UP!",
+   "dup": false
+  },
+  {
+   "file": "modules/others/timer.cpp",
+   "line": 215,
+   "text": "Press SEL or BACK to stop",
+   "dup": false
+  },
+  {
+   "file": "modules/others/mic.h",
+   "line": 38,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/badusb_ble/ducky_typer.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/badusb_ble/ducky_typer.cpp",
+   "line": 879,
+   "text": "Run Time:",
+   "dup": false
+  },
+  {
+   "file": "modules/badusb_ble/ducky_typer.cpp",
+   "line": 893,
+   "text": "Script output disabled",
+   "dup": false
+  },
+  {
+   "file": "modules/badusb_ble/ducky_typer.cpp",
+   "line": 1077,
+   "text": "Keyboard Started",
+   "dup": false
+  },
+  {
+   "file": "modules/badusb_ble/ducky_typer.cpp",
+   "line": 1083,
+   "text": "BLE Keyboard:",
+   "dup": false
+  },
+  {
+   "file": "modules/badusb_ble/ducky_typer.cpp",
+   "line": 1084,
+   "text": "USB Keyboard:",
+   "dup": false
+  },
+  {
+   "file": "modules/badusb_ble/ducky_typer.cpp",
+   "line": 1122,
+   "text": "Pressed: ",
+   "dup": false
+  },
+  {
+   "file": "modules/badusb_ble/ducky_typer.cpp",
+   "line": 1360,
+   "text": "BadUSB/BLE",
+   "dup": false
+  },
+  {
+   "file": "modules/badusb_ble/ducky_typer.cpp",
+   "line": 1363,
+   "text": "Script: ",
+   "dup": false
+  },
+  {
+   "file": "modules/badusb_ble/ducky_typer.cpp",
+   "line": 1369,
+   "text": "Status:",
+   "dup": false
+  },
+  {
+   "file": "modules/badusb_ble/ducky_typer.cpp",
+   "line": 1472,
+   "text": "PRESENTER",
+   "dup": false
+  },
+  {
+   "file": "modules/badusb_ble/ducky_typer.cpp",
+   "line": 1478,
+   "text": "Time",
+   "dup": false
+  },
+  {
+   "file": "modules/badusb_ble/ducky_typer.cpp",
+   "line": 1482,
+   "text": "<< PREV | SEL | NEXT >>",
+   "dup": false
+  },
+  {
+   "file": "modules/pwnagotchi/pwnagotchi.cpp",
+   "line": 8,
+   "text": "ui.h",
+   "dup": false
+  },
+  {
+   "file": "modules/pwnagotchi/ui.cpp",
+   "line": 10,
+   "text": "ui.h",
+   "dup": true
+  },
+  {
+   "file": "modules/pwnagotchi/ui.cpp",
+   "line": 140,
+   "text": "NOT AI",
+   "dup": false
+  },
+  {
+   "file": "modules/pwnagotchi/ui.h",
+   "line": 10,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/pwnagotchi/spam.cpp",
+   "line": 14,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/pwnagotchi/spam.cpp",
+   "line": 19,
+   "text": "ui.h",
+   "dup": true
+  },
+  {
+   "file": "modules/pwnagotchi/spam.cpp",
+   "line": 171,
+   "text": "PwnGrid Spam Running...",
+   "dup": false
+  },
+  {
+   "file": "modules/pwnagotchi/spam.cpp",
+   "line": 215,
+   "text": "Flood:%s",
+   "dup": false
+  },
+  {
+   "file": "modules/pwnagotchi/spam.cpp",
+   "line": 217,
+   "text": "DoScreen:%s",
+   "dup": false
+  },
+  {
+   "file": "modules/pwnagotchi/spam.cpp",
+   "line": 221,
+   "text": "Face: \n%s                                              ",
+   "dup": false
+  },
+  {
+   "file": "modules/pwnagotchi/spam.cpp",
+   "line": 229,
+   "text": "Face:\nNOPWND!■■■■■■■■■■■■■■■■■",
+   "dup": false
+  },
+  {
+   "file": "modules/pwnagotchi/spam.cpp",
+   "line": 231,
+   "text": "Name:\n■■■■■■■■■■■■■■■■■■■■■■",
+   "dup": false
+  },
+  {
+   "file": "modules/pwnagotchi/spam.cpp",
+   "line": 234,
+   "text": "Channel: %d  ",
+   "dup": false
+  },
+  {
+   "file": "modules/rf/rf_spectrum.cpp",
+   "line": 2,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/rf/rf_spectrum.cpp",
+   "line": 430,
+   "text": "Max=       ",
+   "dup": false
+  },
+  {
+   "file": "modules/rf/rf_spectrum.cpp",
+   "line": 431,
+   "text": "Max=",
+   "dup": false
+  },
+  {
+   "file": "modules/rf/rf_jammer.cpp",
+   "line": 2,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/rf/rf_jammer.cpp",
+   "line": 67,
+   "text": "[OK]Select [ESC]Back",
+   "dup": false
+  },
+  {
+   "file": "modules/rf/rf_jammer.cpp",
+   "line": 151,
+   "text": "00:00",
+   "dup": false
+  },
+  {
+   "file": "modules/rf/rf_jammer.cpp",
+   "line": 154,
+   "text": "Sweeps: 0",
+   "dup": false
+  },
+  {
+   "file": "modules/rf/rf_jammer.cpp",
+   "line": 156,
+   "text": "Pulses: 0",
+   "dup": false
+  },
+  {
+   "file": "modules/rf/rf_jammer.cpp",
+   "line": 165,
+   "text": "JAMMING ACTIVE",
+   "dup": false
+  },
+  {
+   "file": "modules/rf/rf_jammer.cpp",
+   "line": 170,
+   "text": "[ESC] Stop",
+   "dup": false
+  },
+  {
+   "file": "modules/rf/rf_jammer.cpp",
+   "line": 371,
+   "text": "PN9 HW NOISE TX",
+   "dup": false
+  },
+  {
+   "file": "modules/rf/emit.cpp",
+   "line": 23,
+   "text": "Emitting: ",
+   "dup": false
+  },
+  {
+   "file": "modules/rf/emit.cpp",
+   "line": 25,
+   "text": " MHz",
+   "dup": true
+  },
+  {
+   "file": "modules/rf/emit.cpp",
+   "line": 27,
+   "text": "   Press [OK] to stop ",
+   "dup": false
+  },
+  {
+   "file": "modules/rf/emit.h",
+   "line": 4,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/rf/record.h",
+   "line": 4,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/rf/structs.h",
+   "line": 4,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/rf/rf_scan.cpp",
+   "line": 578,
+   "text": "Waiting for a signal...",
+   "dup": false
+  },
+  {
+   "file": "modules/rf/rf_scan.cpp",
+   "line": 1169,
+   "text": "Waiting for a ",
+   "dup": false
+  },
+  {
+   "file": "modules/rf/rf_scan.cpp",
+   "line": 1169,
+   "text": " MHz ",
+   "dup": false
+  },
+  {
+   "file": "modules/rf/rf_scan.cpp",
+   "line": 1169,
+   "text": "signal.",
+   "dup": false
+  },
+  {
+   "file": "modules/rf/record.cpp",
+   "line": 44,
+   "text": "Looking for frequency...",
+   "dup": false
+  },
+  {
+   "file": "modules/rf/record.cpp",
+   "line": 46,
+   "text": "   Press [ESC] to exit  ",
+   "dup": false
+  },
+  {
+   "file": "modules/rf/record.cpp",
+   "line": 51,
+   "text": "Waiting for signal...",
+   "dup": false
+  },
+  {
+   "file": "modules/rf/record.cpp",
+   "line": 55,
+   "text": "Recording finished.",
+   "dup": false
+  },
+  {
+   "file": "modules/rf/record.cpp",
+   "line": 57,
+   "text": "   Press [OK] to save   ",
+   "dup": false
+  },
+  {
+   "file": "modules/rf/record.cpp",
+   "line": 61,
+   "text": "Recording: ",
+   "dup": false
+  },
+  {
+   "file": "modules/rf/record.cpp",
+   "line": 63,
+   "text": " MHz",
+   "dup": true
+  },
+  {
+   "file": "modules/rf/record.cpp",
+   "line": 65,
+   "text": "   Press [OK] to stop ",
+   "dup": true
+  },
+  {
+   "file": "modules/ethernet/MACFlooding.cpp",
+   "line": 13,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/ethernet/DHCPStarvation.cpp",
+   "line": 12,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/ethernet/ARPScanner.cpp",
+   "line": 12,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/ethernet/ARPScanner.cpp",
+   "line": 235,
+   "text": "No hosts found",
+   "dup": false
+  },
+  {
+   "file": "modules/ethernet/ARPoisoner.cpp",
+   "line": 10,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/ethernet/ARPoisoner.cpp",
+   "line": 104,
+   "text": "     Waiting...",
+   "dup": false
+  },
+  {
+   "file": "modules/ethernet/ARPSpoofer.cpp",
+   "line": 10,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/ethernet/ARPSpoofer.cpp",
+   "line": 109,
+   "text": "Spoofed ",
+   "dup": false
+  },
+  {
+   "file": "modules/ethernet/ARPSpoofer.cpp",
+   "line": 109,
+   "text": " times",
+   "dup": false
+  },
+  {
+   "file": "modules/ethernet/HostInfo.cpp",
+   "line": 10,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/ethernet/EthernetHelper.cpp",
+   "line": 11,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/evil_portal.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/deauther.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/deauther.cpp",
+   "line": 679,
+   "text": " fps",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/deauther.cpp",
+   "line": 680,
+   "text": "Total: ",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/deauther.cpp",
+   "line": 681,
+   "text": "STORM",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/deauther.cpp",
+   "line": 682,
+   "text": "MULTI-BAND",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/deauther.cpp",
+   "line": 795,
+   "text": "Total: ",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/deauther.cpp",
+   "line": 796,
+   "text": "STORM",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/deauther.cpp",
+   "line": 984,
+   "text": "Total: ",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/deauther.cpp",
+   "line": 985,
+   "text": "STORM",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/netcut.h",
+   "line": 31,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/dual_band_analyzer.cpp",
+   "line": 4,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/dual_band_analyzer.cpp",
+   "line": 114,
+   "text": "< BACK",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/dual_band_analyzer.cpp",
+   "line": 115,
+   "text": "5G WiFi Analyzer",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/dual_band_analyzer.cpp",
+   "line": 116,
+   "text": "Scan ",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/dual_band_analyzer.cpp",
+   "line": 140,
+   "text": "AP ",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/dual_band_analyzer.cpp",
+   "line": 140,
+   "text": "  5 GHz",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/dual_band_analyzer.cpp",
+   "line": 147,
+   "text": "Scanning 36-165",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/jam_detect.cpp",
+   "line": 10,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/wifi_atks.cpp",
+   "line": 7,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/wifi_atks.cpp",
+   "line": 175,
+   "text": "-=Information=-",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/wifi_atks.cpp",
+   "line": 176,
+   "text": "AP: ",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/wifi_atks.cpp",
+   "line": 177,
+   "text": "Channel: ",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/wifi_atks.cpp",
+   "line": 371,
+   "text": "Channel ",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/wifi_atks.cpp",
+   "line": 382,
+   "text": "Frames:               ",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/wifi_atks.cpp",
+   "line": 384,
+   "text": "Frames: ",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/wifi_atks.cpp",
+   "line": 384,
+   "text": "/s   ",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/wifi_atks.cpp",
+   "line": 386,
+   "text": "Channel ",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/wifi_atks.cpp",
+   "line": 605,
+   "text": " > All Captured",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/wifi_atks.cpp",
+   "line": 613,
+   "text": ", more in ",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/wifi_atks.cpp",
+   "line": 613,
+   "text": "s  [OK]",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/wifi_atks.cpp",
+   "line": 623,
+   "text": "Press Esc to exit",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/karma_attack.cpp",
+   "line": 4,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/karma_attack.cpp",
+   "line": 2443,
+   "text": "KARMA PAUSED",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/karma_attack.cpp",
+   "line": 2511,
+   "text": "SEL/ESC:Menu | Prev/Next:Channel",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/karma_attack.cpp",
+   "line": 2999,
+   "text": "Total SSIDs: ",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/karma_attack.cpp",
+   "line": 3002,
+   "text": "Cached: streaming",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/karma_attack.cpp",
+   "line": 3005,
+   "text": "Progress: ",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/karma_attack.cpp",
+   "line": 3007,
+   "text": "Sel: Back",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/karma_attack.cpp",
+   "line": 3192,
+   "text": "Total SSIDs: ",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/karma_attack.cpp",
+   "line": 3195,
+   "text": "Progress: ",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/karma_attack.cpp",
+   "line": 3198,
+   "text": "Broadcasts: ",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/karma_attack.cpp",
+   "line": 3201,
+   "text": "Responses: ",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/karma_attack.cpp",
+   "line": 3208,
+   "text": "Sel: Back",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/netcut.cpp",
+   "line": 613,
+   "text": "Pkts:",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/netcut.cpp",
+   "line": 616,
+   "text": "Esc=Stop",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/socks4_proxy.cpp",
+   "line": 12,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/socks4_proxy.cpp",
+   "line": 94,
+   "text": "Port: ",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/socks4_proxy.cpp",
+   "line": 96,
+   "text": "IP: ",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/socks4_proxy.cpp",
+   "line": 99,
+   "text": "Waiting for clients...",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/socks4_proxy.cpp",
+   "line": 125,
+   "text": "---",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/socks4_proxy.cpp",
+   "line": 127,
+   "text": "CLIENT #",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/socks4_proxy.cpp",
+   "line": 134,
+   "text": "  Bad request",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/socks4_proxy.cpp",
+   "line": 142,
+   "text": "  Unsupported cmd",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/socks4_proxy.cpp",
+   "line": 151,
+   "text": "  -> ",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/socks4_proxy.cpp",
+   "line": 167,
+   "text": "  FAILED",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/socks4_proxy.cpp",
+   "line": 173,
+   "text": "  OK - relaying",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/socks4_proxy.cpp",
+   "line": 183,
+   "text": "  Closed",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/sdr.cpp",
+   "line": 69,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/sdr.cpp",
+   "line": 624,
+   "text": "ESC: stop   < >: tune freq",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/channel_analyzer.cpp",
+   "line": 10,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/ap_info.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/responder.cpp",
+   "line": 12,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/responder.cpp",
+   "line": 200,
+   "text": "NTLM: ",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/responder.cpp",
+   "line": 207,
+   "text": "User: ",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/responder.cpp",
+   "line": 214,
+   "text": "Domain: ",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/responder.cpp",
+   "line": 221,
+   "text": "Client: ",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/responder.cpp",
+   "line": 612,
+   "text": "Waiting LLMNR Interact",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/responder.cpp",
+   "line": 616,
+   "text": "Found Interaction!",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/responder.cpp",
+   "line": 618,
+   "text": "thanks 7h30th3r0n3",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/sniffer.cpp",
+   "line": 30,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/sniffer.cpp",
+   "line": 1130,
+   "text": "Deauth sent.",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/sniffer.cpp",
+   "line": 1174,
+   "text": "Sniffing Started",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/sniffer.cpp",
+   "line": 1430,
+   "text": "Packets ",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/wifi_spectrum.cpp",
+   "line": 4,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/wifi_recover.cpp",
+   "line": 31,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/tcp_utils.cpp",
+   "line": 5,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/tcp_utils.cpp",
+   "line": 43,
+   "text": "Client connected",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/tcp_utils.cpp",
+   "line": 70,
+   "text": "LISTEN TCP",
+   "dup": false
+  },
+  {
+   "file": "modules/wifi/tcp_utils.cpp",
+   "line": 133,
+   "text": "LISTEN TCP",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/tcp_utils.cpp",
+   "line": 141,
+   "text": "LISTEN TCP",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/clients.cpp",
+   "line": 10,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/wifi/wifite.cpp",
+   "line": 13,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/gps/gps_tracker.cpp",
+   "line": 10,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/gps/wigle.cpp",
+   "line": 9,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/gps/wardriving.cpp",
+   "line": 10,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/gps/wdgwars.cpp",
+   "line": 8,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/bjs_interpreter/helpers_js.cpp",
+   "line": 13,
+   "text": "Error",
+   "dup": false
+  },
+  {
+   "file": "modules/bjs_interpreter/helpers_js.cpp",
+   "line": 18,
+   "text": "%s\n%s\n",
+   "dup": false
+  },
+  {
+   "file": "modules/bjs_interpreter/helpers_js.cpp",
+   "line": 37,
+   "text": "Error",
+   "dup": true
+  },
+  {
+   "file": "modules/bjs_interpreter/helpers_js.cpp",
+   "line": 390,
+   "text": "undefined",
+   "dup": false
+  },
+  {
+   "file": "modules/bjs_interpreter/helpers_js.cpp",
+   "line": 394,
+   "text": "null",
+   "dup": false
+  },
+  {
+   "file": "modules/bjs_interpreter/helpers_js.cpp",
+   "line": 400,
+   "text": "%g",
+   "dup": false
+  },
+  {
+   "file": "modules/bjs_interpreter/serial_js.cpp",
+   "line": 4,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/bjs_interpreter/serial_js.cpp",
+   "line": 17,
+   "text": "undefined",
+   "dup": true
+  },
+  {
+   "file": "modules/bjs_interpreter/serial_js.cpp",
+   "line": 20,
+   "text": "null",
+   "dup": true
+  },
+  {
+   "file": "modules/bjs_interpreter/serial_js.cpp",
+   "line": 25,
+   "text": "%g",
+   "dup": true
+  },
+  {
+   "file": "modules/bjs_interpreter/menu_js.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/bjs_interpreter/mqjs_stdlib.c",
+   "line": 639,
+   "text": "setCursor",
+   "dup": false
+  },
+  {
+   "file": "modules/bjs_interpreter/mqjs_stdlib.c",
+   "line": 721,
+   "text": "setCursor",
+   "dup": true
+  },
+  {
+   "file": "modules/bjs_interpreter/interpreter.h",
+   "line": 4,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/bjs_interpreter/display_js.h",
+   "line": 5,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/bjs_interpreter/interpreter.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/lora/LoRaRF.cpp",
+   "line": 229,
+   "text": "Lora Init Failed",
+   "dup": false
+  },
+  {
+   "file": "modules/lora/LoRaRF.cpp",
+   "line": 231,
+   "text": "USRN: ",
+   "dup": false
+  },
+  {
+   "file": "modules/lora/LoRaRF.cpp",
+   "line": 269,
+   "text": "LoRa not init!",
+   "dup": false
+  },
+  {
+   "file": "modules/lora/LoRaRF.cpp",
+   "line": 271,
+   "text": "LoRa not initialized!",
+   "dup": false
+  },
+  {
+   "file": "modules/NRF24/nrf_jammer_api.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/NRF24/nrf_common.cpp",
+   "line": 13,
+   "text": "_Disclaimer_",
+   "dup": false
+  },
+  {
+   "file": "modules/NRF24/nrf_jammer.cpp",
+   "line": 2,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/NRF24/nrf_spectrum.cpp",
+   "line": 2,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/NRF24/nrf_mousejack.cpp",
+   "line": 14,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/NRF24/nrf_mousejack.cpp",
+   "line": 637,
+   "text": "[ESC] Stop",
+   "dup": true
+  },
+  {
+   "file": "modules/NRF24/nrf_mousejack.cpp",
+   "line": 760,
+   "text": "Sending keystrokes...",
+   "dup": false
+  },
+  {
+   "file": "modules/NRF24/nrf_mousejack.cpp",
+   "line": 817,
+   "text": "Running script...",
+   "dup": false
+  },
+  {
+   "file": "modules/ir/TV-B-Gone.cpp",
+   "line": 17,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/ir/ir_jammer.cpp",
+   "line": 17,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/ir/ir_jammer.cpp",
+   "line": 130,
+   "text": " us    ",
+   "dup": false
+  },
+  {
+   "file": "modules/ir/ir_jammer.cpp",
+   "line": 142,
+   "text": " us    ",
+   "dup": true
+  },
+  {
+   "file": "modules/ir/ir_jammer.cpp",
+   "line": 151,
+   "text": " us    ",
+   "dup": true
+  },
+  {
+   "file": "modules/ir/ir_jammer.cpp",
+   "line": 171,
+   "text": " us    ",
+   "dup": true
+  },
+  {
+   "file": "modules/ir/ir_jammer.cpp",
+   "line": 180,
+   "text": " us    ",
+   "dup": true
+  },
+  {
+   "file": "modules/ir/ir_jammer.cpp",
+   "line": 237,
+   "text": "Jams : ",
+   "dup": false
+  },
+  {
+   "file": "modules/ir/ir_jammer.cpp",
+   "line": 242,
+   "text": "Time : %02d:%02d",
+   "dup": false
+  },
+  {
+   "file": "modules/ir/ir_jammer.cpp",
+   "line": 246,
+   "text": "J/s  : %.1f",
+   "dup": false
+  },
+  {
+   "file": "modules/ir/ir_jammer.cpp",
+   "line": 438,
+   "text": "ACTIVE ",
+   "dup": false
+  },
+  {
+   "file": "modules/ir/ir_jammer.cpp",
+   "line": 438,
+   "text": "PAUSED ",
+   "dup": false
+  },
+  {
+   "file": "modules/ir/ir_jammer.cpp",
+   "line": 446,
+   "text": " kHz    ",
+   "dup": false
+  },
+  {
+   "file": "modules/ir/ir_jammer.cpp",
+   "line": 471,
+   "text": "[ESC] Exit",
+   "dup": false
+  },
+  {
+   "file": "modules/ir/ir_read.cpp",
+   "line": 11,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "modules/ir/ir_read.cpp",
+   "line": 257,
+   "text": "...",
+   "dup": true
+  },
+  {
+   "file": "modules/ir/custom_ir.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/settings.cpp",
+   "line": 5,
+   "text": "display.h",
+   "dup": false
+  },
+  {
+   "file": "core/settings.cpp",
+   "line": 177,
+   "text": "Sel to apply",
+   "dup": false
+  },
+  {
+   "file": "core/settings.cpp",
+   "line": 1082,
+   "text": "OK to show menu",
+   "dup": false
+  },
+  {
+   "file": "core/i2c_finder.cpp",
+   "line": 3,
+   "text": "display.h",
+   "dup": true
+  },
+  {
+   "file": "core/i2c_finder.cpp",
+   "line": 25,
+   "text": "unavailable",
+   "dup": false
+  },
+  {
+   "file": "core/i2c_finder.cpp",
+   "line": 34,
+   "text": "0x%X",
+   "dup": false
+  },
+  {
+   "file": "core/i2c_finder.cpp",
+   "line": 36,
+   "text": "none",
+   "dup": false
+  },
+  {
+   "file": "core/powerSave.cpp",
+   "line": 2,
+   "text": "display.h",
+   "dup": true
+  },
+  {
+   "file": "core/powerSave.h",
+   "line": 1,
+   "text": "display.h",
+   "dup": true
+  },
+  {
+   "file": "core/sd_functions.cpp",
+   "line": 3,
+   "text": "display.h",
+   "dup": true
+  },
+  {
+   "file": "core/spectrum_plot.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/display.cpp",
+   "line": 1,
+   "text": "display.h",
+   "dup": true
+  },
+  {
+   "file": "core/display.cpp",
+   "line": 91,
+   "text": "PREV",
+   "dup": false
+  },
+  {
+   "file": "core/display.cpp",
+   "line": 92,
+   "text": "SEL",
+   "dup": false
+  },
+  {
+   "file": "core/display.cpp",
+   "line": 93,
+   "text": "NEXT",
+   "dup": false
+  },
+  {
+   "file": "core/display.cpp",
+   "line": 111,
+   "text": "Exit",
+   "dup": false
+  },
+  {
+   "file": "core/display.cpp",
+   "line": 112,
+   "text": "UP",
+   "dup": false
+  },
+  {
+   "file": "core/display.cpp",
+   "line": 113,
+   "text": "DOWN",
+   "dup": false
+  },
+  {
+   "file": "core/display.cpp",
+   "line": 410,
+   "text": "%s",
+   "dup": false
+  },
+  {
+   "file": "core/display.cpp",
+   "line": 420,
+   "text": "%s",
+   "dup": true
+  },
+  {
+   "file": "core/display.cpp",
+   "line": 1056,
+   "text": "-- Page Up --",
+   "dup": false
+  },
+  {
+   "file": "core/display.cpp",
+   "line": 1120,
+   "text": "-- Page Down --",
+   "dup": false
+  },
+  {
+   "file": "core/display.cpp",
+   "line": 1142,
+   "text": "[ x ]",
+   "dup": false
+  },
+  {
+   "file": "core/display.cpp",
+   "line": 1305,
+   "text": "BRUCE ",
+   "dup": false
+  },
+  {
+   "file": "core/display.cpp",
+   "line": 1476,
+   "text": "CHG",
+   "dup": false
+  },
+  {
+   "file": "core/scrollableTextArea.h",
+   "line": 1,
+   "text": "display.h",
+   "dup": true
+  },
+  {
+   "file": "core/mykeyboard.h",
+   "line": 2,
+   "text": "display.h",
+   "dup": true
+  },
+  {
+   "file": "core/massStorage.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/theme.cpp",
+   "line": 3,
+   "text": "display.h",
+   "dup": true
+  },
+  {
+   "file": "core/main_menu.cpp",
+   "line": 2,
+   "text": "display.h",
+   "dup": true
+  },
+  {
+   "file": "core/led_control.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/mykeyboard.cpp",
+   "line": 635,
+   "text": "Ok",
+   "dup": false
+  },
+  {
+   "file": "core/mykeyboard.cpp",
+   "line": 650,
+   "text": "ab",
+   "dup": false
+  },
+  {
+   "file": "core/mykeyboard.cpp",
+   "line": 650,
+   "text": "A@",
+   "dup": false
+  },
+  {
+   "file": "core/mykeyboard.cpp",
+   "line": 662,
+   "text": "<-",
+   "dup": false
+  },
+  {
+   "file": "core/mykeyboard.cpp",
+   "line": 686,
+   "text": "Ex",
+   "dup": false
+  },
+  {
+   "file": "core/mykeyboard.cpp",
+   "line": 702,
+   "text": "R/D",
+   "dup": false
+  },
+  {
+   "file": "core/mykeyboard.cpp",
+   "line": 702,
+   "text": "L/U",
+   "dup": false
+  },
+  {
+   "file": "core/wifi/wifi_mac.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/wifi/wifi_common.cpp",
+   "line": 2,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/wifi/wg.cpp",
+   "line": 4,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/wifi/webInterface.cpp",
+   "line": 2,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/wifi/webInterface.cpp",
+   "line": 290,
+   "text": "Net: BruceNet/brucenet",
+   "dup": false
+  },
+  {
+   "file": "core/wifi/webInterface.cpp",
+   "line": 295,
+   "text": "Url: http://bruce.local",
+   "dup": false
+  },
+  {
+   "file": "core/wifi/webInterface.cpp",
+   "line": 299,
+   "text": "IP:  ",
+   "dup": false
+  },
+  {
+   "file": "core/wifi/webInterface.cpp",
+   "line": 303,
+   "text": "Usr: ",
+   "dup": false
+  },
+  {
+   "file": "core/wifi/webInterface.cpp",
+   "line": 307,
+   "text": "Pwd: ",
+   "dup": false
+  },
+  {
+   "file": "core/wifi/webInterface.cpp",
+   "line": 311,
+   "text": "press Esc to stop",
+   "dup": false
+  },
+  {
+   "file": "core/wifi/wifi_common.h",
+   "line": 1,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/serial_commands/util_commands.cpp",
+   "line": 331,
+   "text": "Display: Logging tft is ACTIVATED",
+   "dup": false
+  },
+  {
+   "file": "core/serial_commands/util_commands.cpp",
+   "line": 430,
+   "text": "option",
+   "dup": false
+  },
+  {
+   "file": "core/serial_commands/util_commands.cpp",
+   "line": 430,
+   "text": "dump",
+   "dup": false
+  },
+  {
+   "file": "core/connect/file_sharing.cpp",
+   "line": 4,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/connect/file_sharing.cpp",
+   "line": 182,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/connect/esp_connection.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/connect/serial_commands.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/connect/serial_commands.cpp",
+   "line": 211,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/menu_items/EthernetMenu.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/menu_items/FMMenu.cpp",
+   "line": 2,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/menu_items/ConfigMenu.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/menu_items/WireToolsMenu.cpp",
+   "line": 4,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/menu_items/BleMenu.cpp",
+   "line": 2,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/menu_items/ConnectMenu.cpp",
+   "line": 4,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/menu_items/GpsMenu.cpp",
+   "line": 2,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/menu_items/WifiMenu.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/menu_items/OthersMenu.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/menu_items/LoRaMenu.cpp",
+   "line": 3,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/menu_items/ClockMenu.cpp",
+   "line": 2,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/menu_items/RFIDMenu.cpp",
+   "line": 2,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/menu_items/NRF24.cpp",
+   "line": 2,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/menu_items/ScriptsMenu.cpp",
+   "line": 2,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/menu_items/IRMenu.cpp",
+   "line": 2,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/menu_items/FileMenu.cpp",
+   "line": 2,
+   "text": "core/display.h",
+   "dup": true
+  },
+  {
+   "file": "core/menu_items/RFMenu.cpp",
+   "line": 2,
+   "text": "core/display.h",
+   "dup": true
+  }
+ ]
+}

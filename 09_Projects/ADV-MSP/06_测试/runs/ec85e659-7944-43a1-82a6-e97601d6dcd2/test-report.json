@@ -1,0 +1,139 @@
+{
+  "schema": "adv-msp/test-report@1",
+  "run_id": "ec85e659-7944-43a1-82a6-e97601d6dcd2",
+  "manifest_id": "bruce-mock-pass",
+  "manifest_version": "1.17",
+  "commit": "2b6ba4d490bf",
+  "artifact_sha256": "c3de88c294d721497087f0e314099fcd8bfecc689cded2c9b13785519d9df4a4",
+  "started_at": "2026-11-28T05:39:37+08:00",
+  "finished_at": "2026-11-28T05:39:37+08:00",
+  "host": "mock",
+  "agent_verified": false,
+  "agent_mode": "mock",
+  "device_serial": null,
+  "tests": [
+    {
+      "name": "manifest_schema_valid",
+      "kind": "precondition",
+      "status": "pass",
+      "duration_ms": 0,
+      "evidence": "manifest 通过 firmware-manifest.schema 校验"
+    },
+    {
+      "name": "build_present",
+      "kind": "precondition",
+      "status": "pass",
+      "duration_ms": 0,
+      "evidence": "bruce-dummy.bin 存在且 bytes=4096 与 manifest 一致",
+      "detail": {
+        "artifact": "bruce-dummy.bin",
+        "role": "app"
+      }
+    },
+    {
+      "name": "artifact_hash_match",
+      "kind": "precondition",
+      "status": "pass",
+      "duration_ms": 0,
+      "evidence": "sha256 一致: c3de88c294d721497087f0e314099fcd8bfecc689cded2c9b13785519d9df4a4",
+      "detail": {
+        "artifact": "bruce-dummy.bin",
+        "role": "app"
+      }
+    },
+    {
+      "name": "device_connected",
+      "kind": "device",
+      "status": "pass",
+      "duration_ms": 0,
+      "evidence": "发现设备: /dev/cu.usbmodemMOCK1",
+      "detail": {
+        "ports": [
+          {
+            "device": "/dev/cu.usbmodemMOCK1",
+            "description": "ESP32-S3 USB JTAG/serial (mock, 非真机)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "boot_log_clean",
+      "kind": "device",
+      "status": "fail",
+      "duration_ms": 0,
+      "evidence": "启动日志含脏关键词 ['guru meditation', 'rst:0x']: rst:0x10 (RTCWDT_RTC_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)\nGuru Meditation Error: Core  0 panic'ed (LoadProhibited)",
+      "detail": {
+        "lines": [
+          "rst:0x10 (RTCWDT_RTC_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)",
+          "Guru Meditation Error: Core  0 panic'ed (LoadProhibited)"
+        ]
+      }
+    },
+    {
+      "name": "subghz-433",
+      "kind": "capability",
+      "status": "pass",
+      "duration_ms": 0,
+      "evidence": "manifest evidence 1 条",
+      "detail": {
+        "declared": "L1",
+        "evidence": [
+          "docs.m5stack.com Cap_CC1101 PinMap 表"
+        ]
+      }
+    },
+    {
+      "name": "wifi",
+      "kind": "capability",
+      "status": "pass",
+      "duration_ms": 0,
+      "evidence": "manifest evidence 1 条",
+      "detail": {
+        "declared": "L1",
+        "evidence": [
+          "ESP32-S3 datasheet Wi-Fi section"
+        ]
+      }
+    },
+    {
+      "name": "nfc-read",
+      "kind": "capability",
+      "status": "pass",
+      "duration_ms": 0,
+      "evidence": "manifest evidence 1 条",
+      "detail": {
+        "declared": "L1",
+        "evidence": [
+          "PN532/RC522 datasheet"
+        ]
+      }
+    }
+  ],
+  "capability_results": {
+    "subghz-433": {
+      "level_reached": "L1",
+      "basis": [
+        "manifest_evidence"
+      ],
+      "declared": "L1"
+    },
+    "wifi": {
+      "level_reached": "L1",
+      "basis": [
+        "manifest_evidence"
+      ],
+      "declared": "L1"
+    },
+    "nfc-read": {
+      "level_reached": "L1",
+      "basis": [
+        "manifest_evidence"
+      ],
+      "declared": "L1"
+    }
+  },
+  "verdict": "FAIL",
+  "warnings": [
+    "提示: 'rst:0x' 作为脏关键词会命中正常 POWERON_RESET(rst:0x1) 行，建议收紧为 rst:0x10/重复 reset/panic 等异常复位"
+  ]
+}

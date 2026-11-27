@@ -1,0 +1,26 @@
+{
+  "id": "bruce-mock-gate",
+  "name": "Bruce (mock fixture, 闸门违反场景)",
+  "version": "1.17",
+  "vendor": "BruceDevices",
+  "license": { "spdx": "AGPL-3.0", "url": "https://github.com/BruceDevices/firmware", "redistributable": true },
+  "target": { "chip": "ESP32-S3FN8", "flash_mb": 8, "psram": false, "boards": ["m5stack-cardputer", "m5stack-cardputer-adv"] },
+  "artifacts": [
+    { "role": "app", "file": "bruce-dummy.bin", "bytes": 4096, "sha256": "c3de88c294d721497087f0e314099fcd8bfecc689cded2c9b13785519d9df4a4", "offset": "0x10000" }
+  ],
+  "build": { "system": "platformio", "pio_env": "m5stack-cardputer", "idf_version": "5.5.4", "repo": "https://github.com/BruceDevices/firmware", "commit": "2b6ba4d490bf" },
+  "flash": { "mode": "dio", "baud": 460800, "layout": "custom_8Mb.csv", "app_slot_bytes": 5111808 },
+  "capabilities": { "subghz": true, "wifi": true, "ble": true, "nfc": true },
+  "pins": {},
+  "verification": {
+    "built": true,
+    "flashed_on_device": false,
+    "functional_verified": false,
+    "evidence": ["mock fixture：flashed_on_device=false 但 mock 报设备在位并干净启动"],
+    "capabilities": {
+      "subghz-433": { "level": "L1", "evidence": ["docs.m5stack.com Cap_CC1101 PinMap 表"] }
+    }
+  },
+  "risk": "R0",
+  "notes": "fixture：flashed=false + device comms 达标 → 推导 L2 违反闸门 → 必须 raise"
+}

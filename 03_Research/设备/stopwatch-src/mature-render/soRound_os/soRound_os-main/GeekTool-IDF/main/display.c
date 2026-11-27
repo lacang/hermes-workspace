@@ -312,7 +312,10 @@ bool touch_init(i2c_master_bus_handle_t i2c_bus, lv_display_t *disp) {
         .rst_gpio_num = TOUCH_RST,
         .int_gpio_num = TOUCH_INT,
         .levels = { .reset = 0, .interrupt = 0 },
-        .flags = { .swap_xy = 0, .mirror_x = 1, .mirror_y = 1 },
+        // C152 官方 touch offset_rotation=0: 不镜像不旋转。旧 mirror_x/y=1 是从 1.75C 抄来的残留;
+        // 框架 esp_lcd_touch_get_coordinates() 会做 x=x_max-x / y=y_max-y 软件镜像,
+        // 导致触摸坐标左右上下翻转(点左上角报右下角)。置 0 与官方对齐。
+        .flags = { .swap_xy = 0, .mirror_x = 0, .mirror_y = 0 },
     };
     esp_lcd_touch_handle_t tp = NULL;
     // 非致命: 触摸探测失败不该 assert/重启,让表盘继续跑

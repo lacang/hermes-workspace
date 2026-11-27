@@ -1,3 +1,9 @@
+---
+permalink: vault/03-research/游泳课程/体系分册/c-美国-red-cross/c1-us-red-cross-textbook
+title: C1-US-RedCross-Textbook
+type: note
+---
+
 # 美国红十字会水上课程教学册
 
 Parent and Child Aquatics（亲子水上）1–2 ｜ Preschool Aquatics（学前水上）1–3 ｜ 后续衔接 Learn-to-Swim 1–6

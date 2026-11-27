@@ -1,3 +1,9 @@
+---
+permalink: vault/03-research/设备/stopwatch-src/mature-render/so-round-os/so-round-os-main/geek-tool-idf/artwork/watchfaces/app-native-20261020/readme
+title: README
+type: note
+---
+
 # 独立表盘 App 原生检查
 
 2026-10-20，本地候选，基于beta.37之后的工作区。已按用户“烧录”授权安装`v1.7-beta.37-watchfaces`，尚未公开发布，真实观感待用户验收。

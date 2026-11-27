@@ -1,3 +1,9 @@
+---
+permalink: vault/03-research/游泳课程/体系分册/a-英国-swim-england/a2-uk-swim-england-class-cards
+title: A2-UK-SwimEngland-ClassCards
+type: note
+---
+
 # 英国 Swim England 学前框架｜上课卡（池边版）
 
 每级一页，只留本级技能条目、口令、教具、安全提示。九种抱持手法：面对面抱姿、拥抱位、托下巴、俯卧肩托、背靠胸位、搂抱位、左右摆动位、骑髋位、侧向肩托。

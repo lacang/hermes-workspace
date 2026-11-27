@@ -1,3 +1,9 @@
+---
+permalink: vault/03-research/游泳课程/体系分册/b-加拿大-swim-for-life/b1-canada-swim-for-life-textbook
+title: B1-Canada-SwimForLife-Textbook
+type: note
+---
+
 # 加拿大 Lifesaving Society「Swim for Life」教学册
 
 Parent & Tot（亲子）1–3 ｜ Preschool（学前）1–5 ｜ 后续衔接 Swimmer 1–6

@@ -127,6 +127,7 @@ static void init_c152_io_expander(i2c_master_bus_handle_t bus) {
 }
 
 void app_main(void) {
+    esp_log_level_set("i2c.master", ESP_LOG_NONE); // C152: 压掉 CST816S 省电轮询的 I2C NACK 日志噪音
     // sw 包含 OTA 和渲染看门狗调用 esp_restart；USB 调试复位要单独记录。
     // 结合OTA/渲染看门狗阶段日志区分原因；仅凭sw不能判断是哪条路径触发。
     static const char *const RRS[] = { "unknown","poweron","ext","sw","panic","int_wdt","task_wdt","wdt","deepsleep","brownout","sdio","usb","jtag","efuse","power_glitch","cpu_lockup" };

@@ -1,0 +1,9 @@
+边界验证：5 条非法请求 + 1 条合法请求
+  [通过] 错误 token -> HTTP 401 token_rejected (期望 401 token_rejected)
+  [通过] 未授权设备 -> HTTP 403 device_not_authorized (期望 403 device_not_authorized)
+  [通过] 非白名单事件类型 -> HTTP 400 event_type_not_allowed (期望 400 event_type_not_allowed)
+  [通过] schema 不匹配 -> HTTP 400 schema_mismatch (期望 400 schema_mismatch)
+  [通过] 缺必填字段 -> HTTP 400 missing_fields (期望 400 missing_fields)
+  [通过] 合法标记 -> HTTP 200 ok (期望 200 ok)
+落盘核对：1 条（期望 1 条，且 mark_id=MK-B-06）
+边界验证结论：全部通过

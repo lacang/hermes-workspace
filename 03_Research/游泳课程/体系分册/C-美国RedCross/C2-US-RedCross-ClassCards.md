@@ -1,3 +1,9 @@
+---
+permalink: vault/03-research/游泳课程/体系分册/c-美国-red-cross/c2-us-red-cross-class-cards
+title: C2-US-RedCross-ClassCards
+type: note
+---
+
 # 美国红十字会水上课程｜上课卡（池边版）
 
 每级一页，只留本级技能条目、口令、教具、安全提示。辅助三档：一级可有支撑，二级可有协助，三级必须独立。判级先判辅助程度。

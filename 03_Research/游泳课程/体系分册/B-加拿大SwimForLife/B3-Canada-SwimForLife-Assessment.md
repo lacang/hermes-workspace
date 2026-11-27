@@ -1,3 +1,9 @@
+---
+permalink: vault/03-research/游泳课程/体系分册/b-加拿大-swim-for-life/b3-canada-swim-for-life-assessment
+title: B3-Canada-SwimForLife-Assessment
+type: note
+---
+
 # 加拿大 Swim for Life｜评估表
 
 每级一张，勾选式三档。每级都含水上安全（Water Smart）：一臂之内、穿好救生衣、求生游泳。救生衣是考核内容。

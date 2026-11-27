@@ -1,0 +1,79 @@
+{
+  "corrected_hit_rate": 1.0,
+  "corrected_hits": 4,
+  "events_total": 4,
+  "injected_skew_s": null,
+  "inputs": {
+    "pcap_derived_events": "/opt/data/workspace/01_Projects/Active/PROJ-2026-006-NIPO网络隐私暴露与行为可观测性研究平台/P1-实验证据/events.jsonl",
+    "received_marks": "/opt/data/workspace/01_Projects/Active/PROJ-2026-006-NIPO网络隐私暴露与行为可观测性研究平台/P1-实验证据/mark_channel/marks_received.jsonl"
+  },
+  "marks_total": 4,
+  "matched_pairs": 4,
+  "method": "事件类型映射 + 时间窗近邻匹配 + 中位时钟偏移校正",
+  "note": "偏移估计完全来自接收标记与事件起始时间；残差反映会话首包相对标记时刻的亚秒级延迟。",
+  "pairs": [
+    {
+      "delta_s": 37.5,
+      "device_alias": "TEST-TERM-01",
+      "event_id": "EVT-0004",
+      "event_ts_end": 1785000001.05,
+      "event_ts_start": 1785000001.0,
+      "mapped_event_type": "dns_lookup",
+      "mark_event_type": "dns_lookup",
+      "mark_id": "MK-NIPO-P1-EXP-001-0001",
+      "residual_s": 0.03,
+      "ts_corrected": 1785000001.03,
+      "ts_terminal": 1785000038.5,
+      "within_window_after_correction": true
+    },
+    {
+      "delta_s": 37.47,
+      "device_alias": "TEST-TERM-01",
+      "event_id": "EVT-0001",
+      "event_ts_end": 1785000002.09,
+      "event_ts_start": 1785000002.03,
+      "mapped_event_type": "http_session",
+      "mark_event_type": "http_get",
+      "mark_id": "MK-NIPO-P1-EXP-001-0002",
+      "residual_s": 0.0,
+      "ts_corrected": 1785000002.03,
+      "ts_terminal": 1785000039.5,
+      "within_window_after_correction": true
+    },
+    {
+      "delta_s": 37.47,
+      "device_alias": "TEST-TERM-01",
+      "event_id": "EVT-0002",
+      "event_ts_end": 1785000003.03,
+      "event_ts_start": 1785000003.03,
+      "mapped_event_type": "tls_handshake",
+      "mark_event_type": "tls_connect",
+      "mark_id": "MK-NIPO-P1-EXP-001-0003",
+      "residual_s": 0.0,
+      "ts_corrected": 1785000003.03,
+      "ts_terminal": 1785000040.5,
+      "within_window_after_correction": true
+    },
+    {
+      "delta_s": 37.47,
+      "device_alias": "TEST-TERM-01",
+      "event_id": "EVT-0003",
+      "event_ts_end": 1785000004.09,
+      "event_ts_start": 1785000004.03,
+      "mapped_event_type": "bulk_upload",
+      "mark_event_type": "file_upload",
+      "mark_id": "MK-NIPO-P1-EXP-001-0004",
+      "residual_s": 0.0,
+      "ts_corrected": 1785000004.03,
+      "ts_terminal": 1785000041.5,
+      "within_window_after_correction": true
+    }
+  ],
+  "raw_hits_before_correction": 0,
+  "schema": "nipo.alignment.v1",
+  "search_window_s": 60.0,
+  "sha256": "e7a6e1e25aaa2e040a1ae9df3a69c448f763525cd022ccc7ca1d3115eefc6dfc",
+  "skew_estimate_s": 37.47,
+  "tolerance_s": 0.5,
+  "unmatched_marks": []
+}

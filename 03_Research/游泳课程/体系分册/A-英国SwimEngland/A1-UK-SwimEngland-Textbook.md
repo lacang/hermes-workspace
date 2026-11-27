@@ -1,3 +1,9 @@
+---
+permalink: vault/03-research/游泳课程/体系分册/a-英国-swim-england/a1-uk-swim-england-textbook
+title: A1-UK-SwimEngland-Textbook
+type: note
+---
+
 # 英国 Swim England 学前框架教学册
 
 Discovery Duckling（发现小鸭）1–4 ｜ Duckling（小鸭）1–4 ｜ 后续衔接 Stage 1–7

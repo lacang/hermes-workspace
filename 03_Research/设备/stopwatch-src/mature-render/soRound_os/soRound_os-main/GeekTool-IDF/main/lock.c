@@ -69,9 +69,25 @@ static void button_cb(lv_timer_t *t) {
     else if (ev == BUTTON_LONG) power_off();
 }
 
+// 表盘解锁:用户要的是"碰屏幕就能用"——按下即解锁(PRESSED),不要求滑动距离。
+// 同时保留上滑解锁(手势 LV_DIR_TOP)和 BOOT 短按,任一种都能进功能页。
+static void wf_unlock_cb(lv_event_t *e) {
+    if (!s_locked) return;
+    lv_event_code_t code = lv_event_get_code(e);
+    if (code == LV_EVENT_PRESSED) { lock_set(false); return; }   // 碰一下就解锁
+    if (code == LV_EVENT_GESTURE &&
+        lv_indev_get_gesture_dir(lv_indev_active()) == LV_DIR_TOP) lock_set(false); // 上滑也保留
+}
+
 bool lock_init(void) {
     watchface_init();
-    // 不再挂上滑解锁手势;解锁用 BOOT 短按(见 button_cb)
+    // 表盘加 CLICKABLE 才能收到按下/手势;碰一下(PRESSED)或上滑都解锁,BOOT 侧键仍保留(见 button_cb)
+    lv_obj_t *wf = watchface_root();
+    if (wf) {
+        lv_obj_add_flag(wf, LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_add_event_cb(wf, wf_unlock_cb, LV_EVENT_PRESSED, NULL);
+        lv_obj_add_event_cb(wf, wf_unlock_cb, LV_EVENT_GESTURE, NULL);
+    }
 
     buttons_init();
     lv_timer_t *buttons=lv_timer_create(button_cb,20,NULL);

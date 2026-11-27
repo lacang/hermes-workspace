@@ -4,6 +4,7 @@ project: Hermes Evolution
 task: A
 status: 已验证待批（未升级生产）
 updated: 2026-11-25 16:45 CST
+permalink: vault/09-projects/hermes-evolution/reports/a-升级前置检查
 ---
 
 # 任务 A · 升级前置检查（目标 v0.23.4）

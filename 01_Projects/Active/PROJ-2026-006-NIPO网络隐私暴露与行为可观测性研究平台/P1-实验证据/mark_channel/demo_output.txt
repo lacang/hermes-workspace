@@ -1,0 +1,26 @@
+============================================================
+NIPO P1 · 真实终端主动标记通道 最小 demo
+协议：HTTP POST /mark（JSON 体）；凭据：虚构演示 token
+注入设备时钟偏移：37.5s（仅发送端知道，对齐脚本从数据独立估计）
+============================================================
+【1】启动接收端（127.0.0.1:8766/mark，收满 4 条自动停机）
+接收端已就绪（详见 receiver.log）
+【2】发送端上报（复用已有 marks.json 作为授权终端的真值事件）
+发送端：4 条标记 -> http://127.0.0.1:8766/mark
+  [已确认] MK-NIPO-P1-EXP-001-0001  dns_lookup   ts_terminal=1785000038.500000  recv_seq=1  ts_receiver=1795774951.686950
+  [已确认] MK-NIPO-P1-EXP-001-0002  http_get     ts_terminal=1785000039.500000  recv_seq=2  ts_receiver=1795774951.691893
+  [已确认] MK-NIPO-P1-EXP-001-0003  tls_connect  ts_terminal=1785000040.500000  recv_seq=3  ts_receiver=1795774951.693154
+  [已确认] MK-NIPO-P1-EXP-001-0004  file_upload  ts_terminal=1785000041.500000  recv_seq=4  ts_receiver=1795774951.693930
+发送端：成功 4/4 条；发送留档 -> marks_sent.jsonl
+【3】按时间窗对齐验证（接收标记 vs PCAP 派生 events.jsonl）
+对齐验证：标记 4 条 / 事件 4 条
+  初筛命中（同类 + ±60.0s）: 4/4
+  校正前落在事件窗内（±0.50s）: 0/4
+  估计时钟偏移: 37.470000 s
+  校正后命中: 4/4 (100.0%)
+    MK-NIPO-P1-EXP-001-0001  dns_lookup   -> dns_lookup   EVT-0004  残差=+0.030000s  命中
+    MK-NIPO-P1-EXP-001-0002  http_get     -> http_session EVT-0001  残差=+0.000000s  命中
+    MK-NIPO-P1-EXP-001-0003  tls_connect  -> tls_handshake EVT-0002  残差=+0.000000s  命中
+    MK-NIPO-P1-EXP-001-0004  file_upload  -> bulk_upload  EVT-0003  残差=+0.000000s  命中
+结果 -> alignment_result.json  sha256=e7a6e1e25aaa2e040a1ae9df3a69c448f763525cd022ccc7ca1d3115eefc6dfc
+【完成】产物：marks_sent.jsonl / marks_received.jsonl / alignment_result.json / receiver.log

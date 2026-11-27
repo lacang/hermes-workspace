@@ -107,7 +107,15 @@ type: note
 
 ## 8. 当前在推项目（接手时从这里续）
 
-- **手表 StopWatch C152（第一优先级，第一版表盘已跑通并持续迭代，屏幕/触摸/IMU/音频全部按官方方案适配完毕）**：soRound_os 成熟圆屏表盘引擎移植。镜像 `GeekTool.bin` 约 6.6MB，16MB 分区双 OTA 各 7MB，IDF v5.5.1 + 编译器 esp-14.2.0_20241119。刷机脚本 `soround_flash_v6.py`（动态分块避开 esptool 把首字节 `0x3a` 误判 HEX 的坑），一条龙 `cache/final_build_flash_verify.sh`（编译→推 bin→刷机→抓日志），设备端口 `/dev/cu.usbmodem14201`（Mac 上）。
+> **2026-11-27 晚更新（接手先读这段，下方 110-116 行自研触摸描述已过时）**：
+> - **Hermes 主模型已从 tokenhub/hy4-flash 切到 DeepSeek**：`provider=deepseek` / `default=deepseek-chat`，用 `hermes config set` 改（直接改 config.yaml 被安全策略拒绝）。实测 `hermes -z` 回话正常、usage 显示 provider=deepseek / model=deepseek-flash。备份 `config.yaml.bak-deepseek-*`。**配置只对新会话生效**，旧会话仍跑 hy4-flash，需 `/new` 才真正用上。
+> - **C152 自研 soRound 触摸路线已废弃**：用户实测"既点不进去也划不动"，多次补丁无效、明确否定。别再叠加 lock.c/launcher.c 补丁，别刷回自研固件。
+> - **C152 现状（可用）**：已刷小智 AI 成品固件 v2.6.0_m5stack-stopwatch（merged-binary.bin 11.4MB，全片擦除+128KB 分段逐段校验 87 段全过）。用户实测进配置模式、192.168.4.1 配网、能聊天，屏幕/配网/对话三项通过。
+> - **未满足**：接不上用户自己的模型。用户要接自己的模型/Codex，不是接助手本体（已多次纠正，别理解反）。
+> - **接入路径已查清**：① 小智官网 xiaozhi.me→设备管理→配置角色，可在网页换模型（DeepSeek V3/Qwen Max 2.5/DouBao 1.5 Pro/Qwen 2.5），无需部署，但填自己的 key 不行（官方明确要自建服务端）；② 填自己的 API key 或接 Codex/Hermes 必须自建 xiaozhi-esp32-server；③ Codex 接法=`hermes auth add openai-codex` 走 ChatGPT 订阅 OAuth，本机须走代理 127.0.0.1:7890（直连 403），**用户无会员已放弃该路**。设备码授权值 [REDACTED]，进程已终止。
+> - **用户决策**：不买会员，Hermes 主模型改走 API（DeepSeek）。
+
+- **手表 StopWatch C152（以下旧描述仅供追溯，现状见上方更新）**：soRound_os 成熟圆屏表盘引擎移植。镜像 `GeekTool.bin` 约 6.6MB，16MB 分区双 OTA 各 7MB，IDF v5.5.1 + 编译器 esp-14.2.0_20241119。刷机脚本 `soround_flash_v6.py`（动态分块避开 esptool 把首字节 `0x3a` 误判 HEX 的坑），一条龙 `cache/final_build_flash_verify.sh`（编译→推 bin→刷机→抓日志），设备端口 `/dev/cu.usbmodem14201`（Mac 上）。
   - **真机已确认（2026-11-27）**：屏幕 CO5300 + LVGL 表盘 + PSRAM 8MB 稳定显示；启动日志 `startup core=OK`、`startup check=OK`、`home frame=1`、`GeekTool M2a up`，零 `abort/backtrace/Guru/assert`。第一版表盘核心目标已达成。
   - **四个错芯片/错引脚根因全部修掉**（soRound 原本是给小智 1.75C 写的，全按官方 `M5GFX Panel_StopWatch` / `M5Unified board_M5StopWatch` 重配）：① 屏幕 QSPI 从 12/38/4/5/6/7 改官方 39/40/41/42/46/45，468×468 + offset_x=6 + 官方 CO5300 init；② IOE1 = PI4IOE5V6408@0x4F，补官方供电/复位序列（含 MUX_CTR），否则物理黑屏；③ 触摸 CST9217→**CST816S**@0x15（自建组件 `components/esp_lcd_touch_cst816s/`，8 位寄存器，raw×2 映射），日志 `CST816S touch ready`；④ IMU QMI8658→**BMI270**@0x68（CHIP_ID=0x24，官方 8192B config 上传流程），日志 `BMI270 ready`。
   - **触摸坐标镜像修复（commit 832a834）**：旧 1.75C 残留 `mirror_x/y=1`，框架 `esp_lcd_touch_get_coordinates()` 会做 `x=467-x` 软件镜像，点左上报右下；官方 `offset_rotation=0`，已改 0/0 并刷机验证。

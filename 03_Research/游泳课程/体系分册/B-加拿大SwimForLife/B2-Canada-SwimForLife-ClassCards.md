@@ -1,3 +1,9 @@
+---
+permalink: vault/03-research/游泳课程/体系分册/b-加拿大-swim-for-life/b2-canada-swim-for-life-class-cards
+title: B2-Canada-SwimForLife-ClassCards
+type: note
+---
+
 # 加拿大 Swim for Life｜上课卡（池边版）
 
 每级一页，只留本级技能条目、口令、教具、安全提示。每级都含水上安全（Water Smart）：一臂之内、穿好救生衣、求生游泳。救生衣是考核内容。

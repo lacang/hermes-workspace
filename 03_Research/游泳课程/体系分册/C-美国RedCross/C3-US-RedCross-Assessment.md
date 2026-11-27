@@ -1,3 +1,9 @@
+---
+permalink: vault/03-research/游泳课程/体系分册/c-美国-red-cross/c3-us-red-cross-assessment
+title: C3-US-RedCross-Assessment
+type: note
+---
+
 # 美国红十字会水上课程｜评估表
 
 每级一张，勾选式三档。辅助三档：一级可有支撑，二级可有协助，三级必须独立。判级先判辅助程度。

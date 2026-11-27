@@ -133,6 +133,7 @@ static void apply_app(int i) {
 static int  swap_exit_x;     // 本次滑出的半程目标 x(正负取决于左右滑)
 static int queued_dir;
 static void nav(int dir);
+static void enter_app(void);   // 前置:手势回调(上滑进app)在定义之前引用
 static bool swapped;         // 本次动画是否已在中点换过内容
 
 static void swap_exec(void *var, int32_t v) {        // v: 0..256
@@ -189,6 +190,10 @@ static void launcher_gesture_cb(lv_event_t *e) {
     lv_dir_t d = lv_indev_get_gesture_dir(lv_indev_active());
     if (d == LV_DIR_LEFT)       nav(+1);
     else if (d == LV_DIR_RIGHT) nav(-1);
+    else if (d == LV_DIR_TOP && !lock_is_locked()) {   // 上滑进 app(手势已验证可用,作点击之外的兜底)
+        ESP_LOGI("launcher", "EVT launcher SWIPE UP -> enter");
+        if (!lv_anim_get(&swap_exit_x, swap_exec)) enter_app();
+    }
 }
 static void arrow_prev_cb(lv_event_t *e) { nav(-1); }
 static void arrow_next_cb(lv_event_t *e) { nav(+1); }
@@ -299,19 +304,20 @@ static void enter_app(void) {
     lv_screen_load(app_screen);
 }
 
-// 区分"点按进入"与"滑动切换":记下按下点,松手时位移很小才算点按 → 杜绝滑动时误进 app
-static lv_point_t s_press_pt;
+// 进 app 用 LVGL 内置 CLICKED:它在"按下+松开都在同一对象、未被识别成滑动手势"时才触发,
+// 不依赖回调里读 indev 坐标(RELEASED 时坐标已失效,旧代码据此算位移导致永远判成滑动→进不去)。
+// 三个事件都打日志,便于抓日志定位到底卡在哪一步。
 static void icon_pressed(lv_event_t *e) {
-    lv_indev_t *id = lv_indev_active();
-    if (id) lv_indev_get_point(id, &s_press_pt);
+    (void)e;
+    ESP_LOGI("launcher", "EVT icon PRESSED");
 }
 static void icon_released(lv_event_t *e) {
-    lv_indev_t *id = lv_indev_active();
-    if (!id) return;
-    lv_point_t p;
-    lv_indev_get_point(id, &p);
-    int dx = p.x - s_press_pt.x, dy = p.y - s_press_pt.y;
-    if (dx * dx + dy * dy > 22 * 22) return;            // 位移 >22px = 滑动,不进 app
+    (void)e;
+    ESP_LOGI("launcher", "EVT icon RELEASED");
+}
+static void icon_clicked(lv_event_t *e) {
+    (void)e;
+    ESP_LOGI("launcher", "EVT icon CLICKED -> enter");
     if (lv_anim_get(&swap_exit_x, swap_exec)) return;   // 切换动画进行中,忽略
     enter_app();
 }
@@ -430,7 +436,9 @@ static void build_overlay(void) {
     lv_obj_align(g_back, LV_ALIGN_TOP_MID, -100, 40);
     lv_obj_remove_flag(g_back, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_add_flag(g_back, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_add_event_cb(g_back, back_cb, LV_EVENT_CLICKED, NULL);
+    lv_obj_set_ext_click_area(g_back, 16);                       // 点击区加大一圈,好按
+    lv_obj_add_event_cb(g_back, back_cb, LV_EVENT_PRESSED, NULL); // 一碰就返回,不必等松手
+    ESP_LOGI("launcher", "back key ready");
     g_back_label = lv_label_create(g_back);
     lv_label_set_text(g_back_label, LV_SYMBOL_LEFT);
     lv_obj_set_style_text_color(g_back_label, lv_color_hex(COL_TXT), 0);
@@ -548,6 +556,7 @@ bool launcher_start(void) {
     lv_obj_add_flag(g_icon, LV_OBJ_FLAG_EVENT_BUBBLE);   // 在图标上滑动也能切换
     lv_obj_add_event_cb(g_icon, icon_pressed,  LV_EVENT_PRESSED,  NULL);
     lv_obj_add_event_cb(g_icon, icon_released, LV_EVENT_RELEASED, NULL);
+    lv_obj_add_event_cb(g_icon, icon_clicked,  LV_EVENT_CLICKED,  NULL);
 
     g_iconart = companion_launcher_icon_create(g_icon,LAUNCHER_WIFI);
     lv_obj_center(g_iconart);
@@ -578,10 +587,11 @@ bool launcher_start(void) {
     lv_obj_set_ext_click_area(ar, 24);
     lv_obj_add_event_cb(ar, arrow_next_cb, LV_EVENT_CLICKED, NULL);
 
-    // 提高手势触发门槛(默认 50px → 64px),减少滑动误触切换
+    // 手势门槛:466 圆屏上 64px 太长(占屏 1/7),点按位移常落在 22~64 的死区——既不进 app 也切不动。
+    // 降到 24px:轻点(<16px)进 app,滑一下(>24px)切换/返回,两者不再冲突。
     for (lv_indev_t *id = lv_indev_get_next(NULL); id; id = lv_indev_get_next(id))
         if (lv_indev_get_type(id) == LV_INDEV_TYPE_POINTER)
-            lv_indev_set_gesture_min_distance(id, 64);
+            lv_indev_set_gesture_min_distance(id, 24);
 
     apply_app(0);
     lv_screen_load(launcher_screen);

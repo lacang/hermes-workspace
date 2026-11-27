@@ -2,6 +2,7 @@
 // GeekTool-IDF —— ESP32-S3-Touch-AMOLED-1.75C 板级引脚
 // 取自小智官方板级配置(1.75C 分支)。注意:与 Arduino 版的复位脚不同!
 #include "driver/i2c_master.h"
+#include "driver/i2s_std.h"   // AUDIO_I2S_PORT_* 用到的 I2S_NUM_0/1
 
 // ---- 显示 QSPI(CO5300) ----
 // C152/M5StopWatch 官方引脚(来自 M5GFX Panel_StopWatch,已验证能点亮);
@@ -31,13 +32,18 @@
 #define I2C_SCL        48
 #define TCA9554_ADDR   ESP_IO_EXPANDER_I2C_TCA9554_ADDRESS_000   // 0x20
 
-// ---- 音频 I2S(1.75C) ----
-#define AUDIO_MCLK     16
-#define AUDIO_WS       45
-#define AUDIO_BCLK     9
-#define AUDIO_DIN      10          // 麦克风(ES7210)
-#define AUDIO_DOUT     8           // 扬声器(ES8311)
-#define AUDIO_PA       46         // 功放使能
+// ---- 音频 I2S ----
+// C152/M5StopWatch 官方引脚(M5Unified.cpp board_M5StopWatch): 单颗 ES8311@0x18
+// 同时做 DAC(喇叭) 和 ADC(麦克风)。之前抄小智 1.75C 的 16/9/45/8/10 + ES7210 全错:
+// C152 上没有 ES7210,I2C 扫描无 0x40。PA 使能走 IOE1 G10,音频电源走 IOE1 G3(见 main.c c152_audio_power)。
+#define AUDIO_MCLK     18          // 官方 MCLK=GPIO18
+#define AUDIO_WS       15          // 官方 WS=GPIO15
+#define AUDIO_BCLK     17          // 官方 BCLK=GPIO17
+#define AUDIO_DIN      16          // 官方 MIC DIN=GPIO16 (ES8311 ADC 输出)
+#define AUDIO_DOUT     21          // 官方 SPK DOUT=GPIO21 (ES8311 DAC 输入)
+#define AUDIO_PA       -1          // PA 不走 GPIO:官方 PA=IOE1 G10,由 c152_audio_power() 控制
+#define AUDIO_I2S_PORT_OUT  I2S_NUM_0   // 官方 speaker 用 I2S0
+#define AUDIO_I2S_PORT_IN   I2S_NUM_1   // 官方 mic 用 I2S1(与 I2S0 错开,避免通道冲突)
 
 // ---- 按键 ----
 #define BOOT_BUTTON    0
@@ -45,3 +51,5 @@
 // ---- 板级服务 ----
 // 共享 I2C 总线句柄(在 main.c 创建);供 I2C 扫描器等 app 使用
 i2c_master_bus_handle_t board_i2c_bus(void);
+// C152 音频供电/功放(IOE1 G3 电源 / G10 PA);音频模块按生命周期开关 PA
+void c152_audio_power(bool enable);

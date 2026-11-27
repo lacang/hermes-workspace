@@ -52,6 +52,7 @@ static bool cancelled(void) {
 }
 
 static void hardware_deinit(void) {
+    c152_audio_power(false);   // 关功放(IOE1 G10),避免闲时耗电/底噪
     // esp_codec_dev_close 内部会 disable i2s 通道;若这次没播放过(通道从未被 enable),
     // 它的 disable 落在未启用的通道上,会刷一条无害的 i2s_common "not enabled yet" 错误。teardown 期间压掉该 tag。
     esp_log_level_set("i2s_common", ESP_LOG_NONE);
@@ -66,10 +67,10 @@ static void hardware_deinit(void) {
 
 static void hardware_init(void) {
     if (s_dev) return;
-    power_audio_on();                                  // 音频段供电(ALDO1)
+    c152_audio_power(true);                             // C152: IOE1 G3 音频电源 + G10 PA(官方序列,非 AXP2101)
     vTaskDelay(pdMS_TO_TICKS(40));
 
-    i2s_chan_config_t chan = I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_0, I2S_ROLE_MASTER);
+    i2s_chan_config_t chan = I2S_CHANNEL_DEFAULT_CONFIG(AUDIO_I2S_PORT_OUT, I2S_ROLE_MASTER);
     // The worker sleeps between hits while TX stays enabled. Without this, DMA
     // loops the last buffers forever, including any underrun during a tap burst.
     chan.auto_clear_after_cb = true;
@@ -83,7 +84,7 @@ static void hardware_init(void) {
     };
     if (i2s_channel_init_std_mode(s_tx, &std) != ESP_OK) { ESP_LOGE(TAG, "i2s std init"); hardware_deinit(); return; }
 
-    audio_codec_i2s_cfg_t i2s_if_cfg = { .port = I2S_NUM_0, .rx_handle = NULL, .tx_handle = s_tx };
+    audio_codec_i2s_cfg_t i2s_if_cfg = { .port = AUDIO_I2S_PORT_OUT, .rx_handle = NULL, .tx_handle = s_tx };
     s_data_if = audio_codec_new_i2s_data(&i2s_if_cfg);
     audio_codec_i2c_cfg_t i2c_cfg = { .port = 0, .addr = ES8311_CODEC_DEFAULT_ADDR, .bus_handle = board_i2c_bus() };
     s_ctrl_if = audio_codec_new_i2c_ctrl(&i2c_cfg);     // 8 位地址,ctrl 内部 >>1(见 [[esp-codec-dev-i2c-addr]])
@@ -94,7 +95,7 @@ static void hardware_init(void) {
         .ctrl_if     = s_ctrl_if,
         .gpio_if     = s_gpio_if,
         .codec_mode  = ESP_CODEC_DEV_WORK_MODE_DAC,
-        .pa_pin      = AUDIO_PA,
+        .pa_pin      = -1,   // C152 PA 在 IOE1 G10,不在 GPIO;由 c152_audio_power() 控制(驱动见 pa_pin==-1 会跳过 GPIO PA)
         .use_mclk    = true,
         .hw_gain     = { .pa_voltage = 5.0f, .codec_dac_voltage = 3.3f },
     };

@@ -76,7 +76,24 @@ static void c152_ioe_rmw(i2c_master_bus_handle_t bus, uint8_t reg, uint8_t mask,
     }
     i2c_master_bus_rm_device(dev);
 }
+// C152 音频供电/功放(官方 M5Unified _speaker_enabled_cb_stopwatch):
+//   IOE1 G3 (bit2) = Audio Power, G10 (bit9) = PA 使能。位号=物理G号-1。
+// 供电在开机 IOE1 序列里常开;PA 由音频模块按播放/录音生命周期开关,避免一直耗电。
+#define C152_IOE_PIN_AUDIO_PWR  (1<<2)  // 物理 G3
+#define C152_IOE_PIN_AUDIO_PA   (1<<9)  // 物理 G10
+static i2c_master_bus_handle_t s_ioe_bus;
+
+void c152_audio_power(bool enable) {
+    if (!s_ioe_bus) return;
+    // 先把 G3/G10 设为输出(若开机序列还没配),再按 enable 拉高/拉低
+    c152_ioe_rmw(s_ioe_bus, 0x13, C152_IOE_PIN_AUDIO_PWR | C152_IOE_PIN_AUDIO_PA, false); // push-pull
+    c152_ioe_rmw(s_ioe_bus, 0x03, C152_IOE_PIN_AUDIO_PWR | C152_IOE_PIN_AUDIO_PA, true);  // output
+    c152_ioe_rmw(s_ioe_bus, 0x05, C152_IOE_PIN_AUDIO_PWR, true);   // 音频电源常开
+    c152_ioe_rmw(s_ioe_bus, 0x05, C152_IOE_PIN_AUDIO_PA, enable);  // PA 按需
+}
+
 static void init_c152_io_expander(i2c_master_bus_handle_t bus) {
+    s_ioe_bus = bus;   // 保存总线句柄,供 c152_audio_power() 控制音频供电/PA
     // 探测芯片: 读 UID 寄存器 0x00
     i2c_master_dev_handle_t probe = NULL;
     i2c_device_config_t pcfg = { .dev_addr_length = I2C_ADDR_BIT_LEN_7,

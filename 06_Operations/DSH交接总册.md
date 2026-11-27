@@ -54,6 +54,12 @@ type: note
 
 **微信/工作台怎么接 DSH（回答"把智能体接到微信+工作台、能不能绑混元 key"）**：DSH Web 是 `http://120.53.91.20/dsh/`，basic auth + URL token 双重（值见 `/opt/data/.dsh_url`，别在聊天回显）。它本身绑的是 DeepSeek；混元 hy4-flash 是**主会话 Hermes 的 provider**，不是 DSH 的——要 DSH 也用混元，得在 DSH 侧改它的 model/provider 配置，不是复用主会话的 key。微信侧当前确认可用的是**主会话主动投递**（D13/cron → 本微信会话，weixin Connected）；"把 DSH 当成独立 bot 接进微信/工作台"尚未做端到端验证，接之前先确认：走 `/dsh/` Web 还是 `/talk` 接口、用哪套 token、要不要单独建微信应用。别自作主张建应用或改绑定，等主人拍板具体形态。
 
+**2026-11-27 最新进展（已落地，覆盖上面"尚未验证"的说法）**：
+- 无密码网页入口：`/chat/` 和 `/dsh/` 的 nginx basic auth 已删（备份 `/etc/nginx/conf.d/deploy.conf.bak-noauth-20261127`）。DSH Web 应用层 token 强制存在，无免鉴权开关，token 只藏在链接/cookie，值不回显（见 `/opt/data/.dsh_url`）。旧 `/chat/` 浏览器缓存了 401 弹窗，另加干净别名 `/s/`（同页面、无缓存）给手机用。
+- 聊天页 `/s/`（原 `/chat/`）：前端文件宿主机 `/srv/www/chat/index.html`，已重做为深色气泡 UI + "思考中"动画 + `stream:false`，API 走隐藏路径 `/chat/api-.../`（值不回显），实测 200。
+- **智能体聚合工作台**：`http://120.53.91.20/desk/`，无密码，nginx 别名指向 `/srv/www/desk/index.html`，一个页面内 iframe 切换「她(Hermes) `/s/`」和「DSH `/dsh/?token=...`」两个智能体，手机电脑自适应。注意：企业微信不是第三个智能体，是 DSH 的接入通道——早期版本误放了"企业微信智能体"卡片，已删。
+- **企业微信绑 DSH**：选型 `xmanrui/dsh-im`（★3834，DSH 官方生态 IM 网关插件），已 `dsh plugin --profile web add -w @xmanrui/dsh-im` 装到 web profile（v5.10.0，`dsh plugin --profile web list` 可见），依赖 pnpm（已装到 `/opt/data/.dsh_npm`，因系统 npm 全局目录只读）。企微智能机器人走 WebSocket 长连接、自建应用走 HTTP 回调（30987 端口或 nginx `/wecom-app-callback/` 反代），均**无需扫码通道**：用"已有机器人凭据"手动填。重启 web 后插件生效（脚本 `/opt/data/cache/start_dsh.sh`）。**当前卡点**：需要主人提供企业微信机器人 Bot ID + Secret（或自建应用 CorpID/AgentID/Secret + Token + EncodingAESKey）——管理员权限只有本人有，凭据发来后即可在 Web 设置 → IM机器人 里接通并点亮工作台。
+
 ## 4. 凭据与 API（只给路径，值自己去读；读完别在聊天回显）
 
 | 凭据 | 位置（均在容器内，权限 600） | 用途 |

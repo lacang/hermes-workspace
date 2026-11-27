@@ -43,9 +43,17 @@ static void drop_device(void) {
 static bool try_addr(uint8_t addr) {
     i2c_device_config_t dc = { .dev_addr_length = I2C_ADDR_BIT_LEN_7, .device_address = addr, .scl_speed_hz = 400000 };
     if (i2c_master_bus_add_device(board_i2c_bus(), &dc, &s_dev) != ESP_OK) { s_dev = NULL; return false; }
-    uint8_t who = 0;
-    if (rd(0x75, &who, 1) && (who == 0x19 || who == 0x68 || who == 0x71)) {
+    uint8_t who = 0, chip = 0;
+    bool who_ok = rd(0x75, &who, 1);
+    rd(0x00, &chip, 1);  // BMI270 CHIP_ID=0x24
+    ESP_LOGI(TAG, "probe @0x%02X: reg0x75=0x%02X(%s) reg0x00=0x%02X", addr,
+             who, who_ok?"ok":"fail", chip);
+    if (who_ok && (who == 0x19 || who == 0x68 || who == 0x71)) {
         ESP_LOGI(TAG, "MPU6886 found @0x%02X WHO=0x%02X", addr, who);
+        return true;
+    }
+    if (chip == 0x24) {
+        ESP_LOGI(TAG, "BMI270 found @0x%02X CHIP_ID=0x24", addr);
         return true;
     }
     drop_device();

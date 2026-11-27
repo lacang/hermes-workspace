@@ -36,6 +36,7 @@ permalink: vault/project-index
 | PROJ-2026-004 | 创作者情报工作站 | 进行中 | P2 | `01_Projects/Active/PROJ-2026-004-创作者情报工作站/` | 2026-11-15 |
 | **PROJ-2026-005** | **个人IP与一人公司** | **启动** | **P0** | `01_Projects/Active/PROJ-2026-005-个人IP与一人公司/` | 2026-11-15 |
 | PROJ-2026-006 | NIPO 网络隐私暴露与行为可观测性研究平台 | P1 执行中（最小闭环实跑通过） | P0 | `01_Projects/Active/PROJ-2026-006-NIPO网络隐私暴露与行为可观测性研究平台/` | 2026-11-25 |
+| PROJ-2026-007 | ADV 多系统底座与中文智能硬件实验平台 | 进行中（P0 启动） | P0 | `01_Projects/Active/PROJ-2026-007-ADV多系统底座与中文智能硬件实验平台/` | 2026-11-28 |
 | H7（非标准编号） | Hermes Evolution（自升级审计与隔离验证） | 进行中（P0–P2 完成，P3 生产变更阻塞待批准） | P1 | `09_Projects/Hermes_Evolution/PROJECT.md` | 2026-11-25 |
 
 > **H7 说明**：这是 Hermes 自我升级项目，编号不走 PROJ 序列、目录不在 `01_Projects/`（刻意隔离，见其 PROJECT.md 的 L0–L3 分层与生产边界）。P3 要做生产变更（升级/config 补丁/插件），需用户批准，未批前一律停在 BLOCKERS。

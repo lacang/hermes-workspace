@@ -165,6 +165,26 @@ class MockWebSocket:
         self.sent.append(json.loads(data) if isinstance(data, str) else data)
 
 
+class MockLogger:
+    def __init__(self):
+        self._tag = None
+
+    def bind(self, tag=None, **kw):
+        return self
+
+    def info(self, msg, *a, **k):
+        pass
+
+    def debug(self, msg, *a, **k):
+        pass
+
+    def warning(self, msg, *a, **k):
+        pass
+
+    def error(self, msg, *a, **k):
+        pass
+
+
 class MockTTS:
     def __init__(self):
         self.tts_audio_first_sentence = True
@@ -182,7 +202,9 @@ class MockConnection:
         self.current_speaker = None
         self.client_is_speaking = False
         self.calling = False
+        self.close_after_chat = False
         self.tts = MockTTS()
+        self.logger = MockLogger()
 
     def clearSpeakStatus(self):
         self.client_is_speaking = False

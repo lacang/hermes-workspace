@@ -4,6 +4,19 @@
   "_最后校准": "2026-11-26T10:30+08:00",
   "projects": [
     {
+      "id": "PROJ-2026-007",
+      "name": "ADV 多系统底座与中文智能硬件实验平台（ADV-MSP）",
+      "priority": "P0",
+      "active": true,
+      "last_progress": "2026-11-28T04:20:00+08:00",
+      "stuck": "P0 001/003/004 已完成并留证：Bruce 1.17、Flipper 移植版 1.16P1、ADV 8MB 无法双驻留（需 SD 仓库+按需烧录）、Mac 已装 esptool；002 缺真机读数（ADV 未接 Mac）。下一步 P1 架构与 008 Mac Agent 原型。",
+      "path_suggestion": "先 P0 真实环境调查 + P1 架构设计 + Mac Agent 原型；R3/R4 真机操作须主人确认",
+      "waiting_user": false,
+      "direction_type": false,
+      "waiting_external": false,
+      "nag_enabled": true
+    },
+    {
       "id": "PROJ-2026-006",
       "name": "NIPO 网络隐私可观测平台（WiFi 信号线）",
       "priority": "P0",

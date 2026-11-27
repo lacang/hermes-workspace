@@ -1,0 +1,7 @@
+dependencies:
+  esp_lcd_touch:
+    public: true
+    version: ^1.1.0
+  idf: '>=5.0'
+description: ESP LCD Touch CST816S for M5StopWatch C152
+version: 1.0.0

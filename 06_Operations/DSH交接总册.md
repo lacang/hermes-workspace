@@ -52,6 +52,8 @@ type: note
 
 主机：120.53.91.20（腾讯云，公网 IPv4，**全站 HTTP 无证书**）；容器 IP 常为 172.17.0.2（硬编码在 deploy.conf，换机器要重算）。
 
+**微信/工作台怎么接 DSH（回答"把智能体接到微信+工作台、能不能绑混元 key"）**：DSH Web 是 `http://120.53.91.20/dsh/`，basic auth + URL token 双重（值见 `/opt/data/.dsh_url`，别在聊天回显）。它本身绑的是 DeepSeek；混元 hy4-flash 是**主会话 Hermes 的 provider**，不是 DSH 的——要 DSH 也用混元，得在 DSH 侧改它的 model/provider 配置，不是复用主会话的 key。微信侧当前确认可用的是**主会话主动投递**（D13/cron → 本微信会话，weixin Connected）；"把 DSH 当成独立 bot 接进微信/工作台"尚未做端到端验证，接之前先确认：走 `/dsh/` Web 还是 `/talk` 接口、用哪套 token、要不要单独建微信应用。别自作主张建应用或改绑定，等主人拍板具体形态。
+
 ## 4. 凭据与 API（只给路径，值自己去读；读完别在聊天回显）
 
 | 凭据 | 位置（均在容器内，权限 600） | 用途 |
@@ -99,12 +101,13 @@ type: note
 
 ## 8. 当前在推项目（接手时从这里续）
 
-- **手表 StopWatch C152（第一优先级，第一版表盘已稳定跑，触摸/IMU 待适配）**：soRound_os 成熟圆屏表盘引擎移植。镜像编译成功（`GeekTool.bin` 6.55MB，7 段合法），16MB 分区双 OTA 各 7MB，IDF v5.5.1 + 编译器 esp-14.2.0_20241119。刷机脚本 `soround_flash_v6.py`（动态分块避开 esptool 把首字节 `0x3a` 误判 HEX 的坑），已整包刷入并 verify OK。启动日志确认：**屏幕 CO5300 + LVGL 表盘 + PSRAM 8MB 稳定显示，不再重启**。
-  - **2026-11-27 深夜进展**：原触摸初始化用 `ESP_ERROR_CHECK`，C152 上触摸探测失败就 assert→abort→无限重启。已把 `main/display.c` 的 `touch_init()` 两处 `ESP_ERROR_CHECK` 改成非致命（失败仅 `ESP_LOGW` 并返回 false），重编译重刷后 abort/backtrace 归零，`startup check=TOUCH err=ESP_ERR_NO_MEM` 走非致命分支——**第一版表盘稳定，核心目标达成**。
-  - **I2C 引脚尝试**：`main/board_config.h` 的 `I2C_SDA/SCL` 已从 15/14 改成 **47/48**（依据 M5Unified 引脚表 board_M5StopWatch 行：内部 I2C SCL=GPIO48/SDA=GPIO47）。改后 I2C 从"完全无响应(timeout)"变成"有设备但地址对不上(NACK)"，方向有依据，但触摸 CST9217、IMU QMI8658 仍未通。
-  - **剩余 bug（根因已定位，属硬件适配深水区）**：C152 的触摸/IMU 供电与复位走 IOExpander M5IOE1（官方底座 `codex-micro-stopwatch/src/main.cpp` 注释：面板复位=IOE1 G4/物理 G5、共享 L3B 电源轨=G8，触摸控制器靠这条轨供电），而 soRound 是为**小智 ESP32-S3-Touch-AMOLED-1.75C** 写的（触摸复位直连 GPIO2、无 IO 扩展器）。两套硬件抽象不同——**需给 soRound 补 M5IOE1 IO 扩展器初始化 + 触摸/IMU 地址适配 + 供电轨控制**，不是改引脚号能解决。IMU 读取任务在触摸失败后仍周期性轮询（I2C NACK 刷屏、费电但表盘不崩），彻底修需一并停掉或适配。
-  - 勘误：早前记录"C152 I2C SDA=2/SCL=1"不准，那是外部 PortA；**内部 I2C 实为 SDA=47/SCL=48**（已按此改）。
-  - 参照/脚本：官方底座 `stopwatch-src/codex-micro-stopwatch/src/main.cpp`；自检 `soround_selftest.py`，判活标签 `CO5300 panel ready`/`CST9217 touch ready`/`QMI8658 ready`/`GeekTwin`；一条龙脚本 `cache/compile_flash_verify_all.sh`（编译→刷机→验证）；设备端口 `/dev/cu.usbmodem14201`（Mac 上）。
+- **手表 StopWatch C152（第一优先级，第一版表盘已跑通并持续迭代，屏幕/触摸/IMU/音频全部按官方方案适配完毕）**：soRound_os 成熟圆屏表盘引擎移植。镜像 `GeekTool.bin` 约 6.6MB，16MB 分区双 OTA 各 7MB，IDF v5.5.1 + 编译器 esp-14.2.0_20241119。刷机脚本 `soround_flash_v6.py`（动态分块避开 esptool 把首字节 `0x3a` 误判 HEX 的坑），一条龙 `cache/final_build_flash_verify.sh`（编译→推 bin→刷机→抓日志），设备端口 `/dev/cu.usbmodem14201`（Mac 上）。
+  - **真机已确认（2026-11-27）**：屏幕 CO5300 + LVGL 表盘 + PSRAM 8MB 稳定显示；启动日志 `startup core=OK`、`startup check=OK`、`home frame=1`、`GeekTool M2a up`，零 `abort/backtrace/Guru/assert`。第一版表盘核心目标已达成。
+  - **四个错芯片/错引脚根因全部修掉**（soRound 原本是给小智 1.75C 写的，全按官方 `M5GFX Panel_StopWatch` / `M5Unified board_M5StopWatch` 重配）：① 屏幕 QSPI 从 12/38/4/5/6/7 改官方 39/40/41/42/46/45，468×468 + offset_x=6 + 官方 CO5300 init；② IOE1 = PI4IOE5V6408@0x4F，补官方供电/复位序列（含 MUX_CTR），否则物理黑屏；③ 触摸 CST9217→**CST816S**@0x15（自建组件 `components/esp_lcd_touch_cst816s/`，8 位寄存器，raw×2 映射），日志 `CST816S touch ready`；④ IMU QMI8658→**BMI270**@0x68（CHIP_ID=0x24，官方 8192B config 上传流程），日志 `BMI270 ready`。
+  - **触摸坐标镜像修复（commit 832a834）**：旧 1.75C 残留 `mirror_x/y=1`，框架 `esp_lcd_touch_get_coordinates()` 会做 `x=467-x` 软件镜像，点左上报右下；官方 `offset_rotation=0`，已改 0/0 并刷机验证。
+  - **音频移植官方方案（commit d1839a2）**：C152 只有一颗 ES8311@0x18 同时管喇叭和麦克风，没有 ES7210（I2C 扫描无 0x40）。旧的 ES7210 + AXP2101 供电 + 引脚 16/9/45/8/10 全是小智 1.75C 的错配。已改：麦克风 ES8311 ADC + I2S1、引脚官方 18/17/15/21/16、PA/供电走 IOE1 G10/G3；编译 `BUILD_OK 0x68e1c0`，刷机 `allok=True`，启动零崩溃。**音频是否真出声/收音需主人回家进 app 实测**（音频是 app 级初始化，开机日志不触发）。
+  - **遗留未验证项**：触摸 raw×2 精度、各 App 的 IMU 方向、音频出声/收音、Wi-Fi/BLE 全 App（需真机）。NACK 噪音约 928 条/30s 属 lvgl_port 轮询 + CST816S 睡眠不应答，非致命，未用 INT 门控（怕漏首次触摸）。
+  - 判活标签更新：`CO5300 ready`/`CST816S touch ready`/`BMI270 ready`/`startup check=OK`；详细排障结论见 `03_Research/设备/C152-功能审计.md` 和技能库 `m5stack-firmware/references/soround-c152-porting.md`。
 - **DSH 平权交接**：本册即交付物；配套更新 `灾后重建手册.md` 增量节 E。
 - **旧线保留**：Cardputer ADV 应用机（SD 卡存包 + M5Launcher，GhostESP 是包之一，只刷自家测试卡）、路由器 5G ch36/40MHz 已优化、对讲走现有 `/talk`（设备令牌见凭据）。
 

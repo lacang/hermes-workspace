@@ -119,6 +119,7 @@ type: note
 
 ## 9. 已知坑速查（血泪清单）
 
+- **Gateway 重启会连带掐断当前微信会话**（主人正靠微信对话）；s6 监管进程（镜像自带，非人工配置）会在主程序退出后自动拉起。重启/改 `.env` 必须一次写对：`WECOM_DM_POLICY=open` 必须配 `WECOM_ALLOW_ALL_USERS=true`，否则启动直接拒绝退出——日志 `Refusing to start: wecom has dm_policy/group_policy set to 'open' but neither ... is enabled`，微信一起挂。2026-11-27 因漏写此开关断线约 27 分钟（15:35→16:02），s6 反复拉起失败直到补全。验证看 `gateway.log` 的 `✓ wecom connected` + `Connected to wss://openws.work.weixin.qq.com`，心跳 ping 无害。详情见技能 `wecom-aibot-binding`。
 - YAML 裸 `off` 会被解析成布尔 false；审批关闭必须写 `approvals.mode: "off"`（带引号）。
 - esptool 4.7 把首字节 `0x3a` 的文件误判成 Intel HEX 去文本解析 → UnicodeDecodeError；分块写要大小块避开，且子进程用 bytes 捕获输出（别用 text=True）。
 - esptool verify 成功标志是 `verify OK (digest matched)` / `Hash of data verified.`，不是 `verify OK` 单串。

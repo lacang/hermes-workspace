@@ -1,0 +1,207 @@
+{
+  "schema": "adv-msp/test-report@1",
+  "run_id": "7e21f8a4-ce8e-45e0-a179-1a9f52461a11",
+  "manifest_id": "bruce-zh",
+  "manifest_version": "1.17-zh",
+  "commit": "device-snapshot-20261128",
+  "artifact_sha256": "c19c544a9ea3bb338cd20b0e50476a84d19e69dbb2022706da8fe6a410b82ee4",
+  "started_at": "2026-11-28T14:26:44+08:00",
+  "finished_at": "2026-11-28T14:26:46+08:00",
+  "host": "sunxuanbodeMBP",
+  "agent_verified": true,
+  "agent_mode": "ssh",
+  "device_serial": null,
+  "tests": [
+    {
+      "name": "manifest_schema_valid",
+      "kind": "precondition",
+      "status": "pass",
+      "duration_ms": 1,
+      "evidence": "manifest 通过 firmware-manifest.schema 校验"
+    },
+    {
+      "name": "build_present",
+      "kind": "precondition",
+      "status": "pass",
+      "duration_ms": 0,
+      "evidence": "backups/adv_full_8mb_20261128.bin 存在且 bytes=8388608 与 manifest 一致",
+      "detail": {
+        "artifact": "backups/adv_full_8mb_20261128.bin",
+        "role": "merged"
+      }
+    },
+    {
+      "name": "artifact_hash_match",
+      "kind": "precondition",
+      "status": "pass",
+      "duration_ms": 8,
+      "evidence": "sha256 一致: c19c544a9ea3bb338cd20b0e50476a84d19e69dbb2022706da8fe6a410b82ee4",
+      "detail": {
+        "artifact": "backups/adv_full_8mb_20261128.bin",
+        "role": "merged"
+      }
+    },
+    {
+      "name": "device_connected",
+      "kind": "device",
+      "status": "pass",
+      "duration_ms": 541,
+      "evidence": "发现设备: /dev/cu.usbmodem14201",
+      "detail": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "pass",
+            "evidence": "发现设备: /dev/cu.usbmodem14201",
+            "ports": [
+              {
+                "device": "/dev/cu.Bluetooth-Incoming-Port",
+                "description": "Bluetooth"
+              },
+              {
+                "device": "/dev/cu.BoseRevolveSoundLink",
+                "description": "Bluetooth speaker"
+              },
+              {
+                "device": "/dev/cu.usbmodem14201",
+                "description": "USB serial device"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "boot_log_clean",
+      "kind": "device",
+      "status": "skip",
+      "duration_ms": 0,
+      "reason": "serial_read 出错，无证据可判定: 'SSHAgent' object has no attribute 'serial_read'"
+    },
+    {
+      "name": "device-comm",
+      "kind": "capability",
+      "status": "pass",
+      "duration_ms": 0,
+      "evidence": "manifest evidence 1 条",
+      "detail": {
+        "declared": "L2",
+        "evidence": [
+          "esptool stub/flash_id/read_flash 全部正常"
+        ]
+      }
+    },
+    {
+      "name": "u219-pinmap",
+      "kind": "capability",
+      "status": "pass",
+      "duration_ms": 0,
+      "evidence": "manifest evidence 1 条",
+      "detail": {
+        "declared": "L1",
+        "evidence": [
+          "官方 PinMap + E_SW1驱动来源.md"
+        ]
+      }
+    },
+    {
+      "name": "subghz-433",
+      "kind": "capability",
+      "status": "skip",
+      "duration_ms": 0,
+      "reason": "无证据（无 manifest evidence，且无功能测试 op）",
+      "detail": {
+        "declared": "L0"
+      }
+    },
+    {
+      "name": "subghz-band-switch",
+      "kind": "capability",
+      "status": "skip",
+      "duration_ms": 0,
+      "reason": "无证据（无 manifest evidence，且无功能测试 op）",
+      "detail": {
+        "declared": "L1"
+      }
+    },
+    {
+      "name": "nfc-read",
+      "kind": "capability",
+      "status": "skip",
+      "duration_ms": 0,
+      "reason": "无证据（无 manifest evidence，且无功能测试 op）",
+      "detail": {
+        "declared": "L0"
+      }
+    },
+    {
+      "name": "ir-tx",
+      "kind": "capability",
+      "status": "skip",
+      "duration_ms": 0,
+      "reason": "无证据（无 manifest evidence，且无功能测试 op）",
+      "detail": {
+        "declared": "L0"
+      }
+    },
+    {
+      "name": "keyboard-tca8418",
+      "kind": "capability",
+      "status": "skip",
+      "duration_ms": 0,
+      "reason": "无证据（无 manifest evidence，且无功能测试 op）",
+      "detail": {
+        "declared": "L0"
+      }
+    }
+  ],
+  "capability_results": {
+    "device-comm": {
+      "level_reached": "L1",
+      "basis": [
+        "manifest_evidence"
+      ],
+      "declared": "L2",
+      "downgrade": true
+    },
+    "u219-pinmap": {
+      "level_reached": "L1",
+      "basis": [
+        "manifest_evidence"
+      ],
+      "declared": "L1"
+    },
+    "subghz-433": {
+      "level_reached": "L0",
+      "basis": [],
+      "declared": "L0"
+    },
+    "subghz-band-switch": {
+      "level_reached": "L0",
+      "basis": [],
+      "declared": "L1",
+      "downgrade": true
+    },
+    "nfc-read": {
+      "level_reached": "L0",
+      "basis": [],
+      "declared": "L0"
+    },
+    "ir-tx": {
+      "level_reached": "L0",
+      "basis": [],
+      "declared": "L0"
+    },
+    "keyboard-tca8418": {
+      "level_reached": "L0",
+      "basis": [],
+      "declared": "L0"
+    }
+  },
+  "verdict": "INCOMPLETE",
+  "warnings": [
+    "能力 'device-comm' 声明 L2，实测推导 L1，downgrade=true",
+    "能力 'subghz-band-switch' 声明 L1，实测推导 L0，downgrade=true",
+    "提示: 本版已将脏关键词收紧为异常复位码（rst:0x10/14/20/28/30）与 panic，正常上电 POWERON_RESET(rst:0x1)、深度睡眠唤醒(rst:0x4) 不再误伤"
+  ]
+}

@@ -40,7 +40,7 @@
           "role": { "enum": ["app", "merged", "bootloader", "partitions", "data", "sdcard"] },
           "file": { "type": "string" },
           "bytes": { "type": "integer" },
-          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "sha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$", "description": "null = 未构建/未计算，不允许 UNVERIFIED 这类占位字符串" },
           "offset": { "type": "string", "description": "烧录地址，如 0x0" }
         }
       }

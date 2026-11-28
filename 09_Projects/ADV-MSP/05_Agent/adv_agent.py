@@ -259,7 +259,16 @@ def op_serial_read(args, timeout_s):
     except ImportError:
         raise OpError(ERR_NOT_IMPLEMENTED, "pyserial 未安装，无法串口读取")
     try:
-        ser = serial.Serial(port, baud, timeout=1)
+        # 关键：ESP32-S3 原生 USB-Serial-JTAG 在 pyserial 默认拉 DTR/RTS 时
+        # 会被拽进 download 模式（boot:0x23），应用层日志全无。
+        # 用不驱动引脚的方式打开，只读，不复位。
+        ser = serial.Serial()
+        ser.port = port
+        ser.baudrate = baud
+        ser.timeout = 1
+        ser.dtr = None  # type: ignore[assignment]
+        ser.rts = None  # type: ignore[assignment]
+        ser.open()
     except Exception as e:
         raise OpError(ERR_CMD_FAILED, "打开串口失败 %s: %s" % (port, e))
     lines = []

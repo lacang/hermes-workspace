@@ -1,0 +1,124 @@
+{
+ "id": "bruce-zh",
+ "name": "Bruce 中文内嵌汉化版",
+ "version": "1.17-zh",
+ "vendor": "BruceDevices + 定制汉化",
+ "license": {
+  "spdx": "AGPL-3.0",
+  "redistributable": true,
+  "notes": "上游 AGPL-3.0，汉化为内嵌字符串替换（355 条中文界面串，证据见 01_调研/F_真机现状.md）"
+ },
+ "target": {
+  "chip": "ESP32-S3FN8",
+  "flash_mb": 8,
+  "psram": false,
+  "boards": [
+   "m5stack-cardputer-adv"
+  ]
+ },
+ "artifacts": [
+  {
+   "role": "merged",
+   "file": "backups/adv_full_8mb_20261128.bin",
+   "bytes": 8388608,
+   "sha256": "c19c544a9ea3bb338cd20b0e50476a84d19e69dbb2022706da8fe6a410b82ee4",
+   "offset": "0x0",
+   "note": "设备当前完整 8MB 镜像，2026-11-28 备份，可整片恢复"
+  }
+ ],
+ "build": {
+  "system": "platformio",
+  "pio_env": "m5stack-cardputer",
+  "repo": "https://github.com/BruceDevices/firmware",
+  "commit": "device-snapshot-20261128",
+  "idf_version": "5.5.4",
+  "build_host": "device-extracted",
+  "note": "非本机构建，直接取自设备"
+ },
+ "flash": {
+  "mode": "dio",
+  "baud": 460800,
+  "layout": "factory 4.88MB + spiffs 3MB（实测无 OTA）",
+  "app_slot_bytes": 5111808
+ },
+ "localization": {
+  "lang": "zh-CN",
+  "has_i18n_framework": false,
+  "string_sources": [
+   "src/**/*.cpp"
+  ],
+  "string_count": 355,
+  "coverage": 0.05,
+  "base_version": "1.17",
+  "evidence": "01_调研/F_真机现状.md（flash 提取 355 条 UTF-8 中文串）"
+ },
+ "capabilities": {
+  "subghz": true,
+  "subghz_bands": [
+   315,
+   433,
+   868,
+   915
+  ],
+  "nrf24": true,
+  "nfc": true,
+  "ir_tx": true,
+  "ir_rx": true,
+  "wifi": true,
+  "ble": true,
+  "audio": true,
+  "sdcard": true,
+  "keyboard-tca8418": true
+ },
+ "pins": {
+  "cc1101-cs": 5,
+  "cc1101-gdo0": 15,
+  "cc1101-sw0": 13,
+  "note": "与官方 U219 一致；SW1 = CC1101 GDO2/IOCFG2（01_调研/E_SW1驱动来源.md）"
+ },
+ "verification": {
+  "built": true,
+  "flashed_on_device": true,
+  "functional_verified": false,
+  "date": "2026-11-28",
+  "device_serial": "b8:1f:3f:70:c4:68",
+  "evidence": [
+   "esptool chip_id/flash_id 握手正常（L2）",
+   "flash 提取 Bruce/1.17/355 条中文串确认身份",
+   "分区表实测 factory 0x10000 4.88MB + spiffs 0x4f0000 3MB"
+  ],
+  "capabilities": {
+   "device-comm": {
+    "level": "L2",
+    "evidence": [
+     "esptool stub/flash_id/read_flash 全部正常"
+    ]
+   },
+   "u219-pinmap": {
+    "level": "L1",
+    "evidence": [
+     "官方 PinMap + E_SW1驱动来源.md"
+    ]
+   },
+   "subghz-433": {
+    "level": "L0",
+    "notes": "待用户真机收发验证（L3）"
+   },
+   "subghz-band-switch": {
+    "level": "L1",
+    "notes": "代码路径确认（rf_utils.cpp:432-446），未真机"
+   },
+   "nfc-read": {
+    "level": "L0"
+   },
+   "ir-tx": {
+    "level": "L0"
+   },
+   "keyboard-tca8418": {
+    "level": "L0"
+   }
+  }
+ },
+ "risk": "R3",
+ "notes": "这是设备当前固件的快照档案，不是待烧录物。恢复烧录走 flash op + confirm_token。"
+}

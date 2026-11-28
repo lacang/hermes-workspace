@@ -3,7 +3,7 @@ audience: 人+机器
 permalink: vault/project-adv-msp
 编号: PROJ-2026-007
 项目代号: ADV-MSP
-状态: 进行中（P0 启动）
+状态: 进行中（P0/P1 已完成，待进 P2）
 优先级: P0
 建立: 2026-11-28
 最近更新: 2026-11-28

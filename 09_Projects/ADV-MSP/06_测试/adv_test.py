@@ -24,8 +24,14 @@ import json
 import shutil
 import subprocess
 import sys
+import time
 import uuid
 from pathlib import Path
+
+# device 类测试重试：USB 重新枚举窗口（esptool 硬复位后 1-3s）会假阴性，
+# 有限重试 + 每次留痕（P1 修复，2026-11-28）
+DEVICE_RETRY = 4
+DEVICE_RETRY_DELAY = 2.0
 
 try:
     import jsonschema
@@ -38,7 +44,10 @@ LEVEL_ORDER = {"L0": 0, "L1": 1, "L2": 2, "L3": 3, "L4": 4}
 # 启动日志脏关键词（契约第四节：Guru Meditation / rst:0x / watchdog）
 # 注意：字面按契约实现。"rst:0x" 也会命中正常的 POWERON_RESET（rst:0x1），
 # 属契约定义本身过宽，框架忠实照做并在 warnings 里提示。
-CRASH_KEYWORDS = ["guru meditation", "rst:0x", "watchdog"]
+# 只匹配异常复位：正常上电 rst:0x1(POWERON_RESET)/0x3/0x4(DEEPSLEEP)/0x5/0x8 放行，
+# 看门狗与 panic 一律脏。'"rst:0x"' 粗匹配已废弃（会误伤 POWERON_RESET）。
+CRASH_KEYWORDS = ["guru meditation", "panic", "abort()", "rst:0x10", "rst:0x14",
+                  "rst:0x20", "rst:0x28", "rst:0x30", "Guru Meditation"]
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_SCHEMA = SCRIPT_DIR.parent / "03_固件" / "firmware-manifest.schema.json"
@@ -115,7 +124,7 @@ class SSHAgent:
         req = {"op": op, "args": args, "timeout_s": timeout_s,
                "request_id": uuid.uuid4().hex}
         cmd = ["ssh", "-F", self.ssh_config, self.ssh_target,
-               f"python3 {self.agent_script}"]
+               f"python3 {self.agent_script} --once"]
         try:
             proc = subprocess.run(
                 cmd, input=json.dumps(req), capture_output=True, text=True,
@@ -139,6 +148,16 @@ class SSHAgent:
         if r.get("ok") and isinstance(r.get("result"), list):
             return r["result"]
         return []
+
+    def serial_read(self, port, seconds, baud):
+        r = self._call("serial_read", {"port": port, "seconds": seconds, "baud": baud})
+        if not r.get("ok"):
+            err = r.get("error") or {}
+            return {"lines": [], "_error": err.get("message") or str(err)}
+        res = r.get("result")
+        if not isinstance(res, dict):
+            return {"lines": [], "_error": "serial_read 响应 result 非对象"}
+        return res
 
 
 # ---------------------------------------------------------------------------
@@ -217,17 +236,30 @@ def run_device_tests(agent, manifest, device_serial_hint=None):
     """device：device_connected（port_list）、boot_log_clean（serial_read）。"""
     tests = []
 
-    # device_connected
+    # device_connected（含 USB 重新枚举窗口重试：每次尝试留痕）
     t0 = datetime.datetime.now()
-    ports = _safe_agent(agent, "port_list")
-    if isinstance(ports, dict) and ports.get("_error"):
-        status, evidence = "fail", f"agent port_list 出错: {ports['_error']}"
-    elif isinstance(ports, list) and ports:
-        status, evidence = "pass", f"发现设备: {ports[0].get('device', '<unknown>')}"
-    else:
-        status, evidence = "fail", "port_list 为空，未发现设备"
+    attempts, last_status, last_evidence = [], "fail", "未尝试"
+    ports = []
+    for attempt in range(1, DEVICE_RETRY + 1):
+        ports = _safe_agent(agent, "port_list")
+        if isinstance(ports, dict) and ports.get("_error"):
+            last_status, last_evidence = "fail", f"agent port_list 出错: {ports['_error']}"
+        elif isinstance(ports, list) and ports:
+            _usb = next((x for x in ports if "usb" in str(x.get("device", "")).lower()), None)
+            _pick = _usb or ports[0]
+            last_status, last_evidence = "pass", f"发现设备: {_pick.get('device', '<unknown>')}"
+        else:
+            last_status, last_evidence = "fail", "port_list 为空，未发现设备"
+        attempts.append({"attempt": attempt, "status": last_status,
+                         "evidence": last_evidence,
+                         "ports": ports if isinstance(ports, list) else None})
+        if last_status == "pass":
+            break
+        if attempt < DEVICE_RETRY:
+            time.sleep(DEVICE_RETRY_DELAY)
+    status, evidence = last_status, last_evidence
     tests.append(_test("device_connected", "device", status, t0, evidence=evidence,
-                       detail={"ports": ports}))
+                       detail={"attempts": attempts}))
 
     # boot_log_clean（设备不在则跳过串口读取）
     if status != "pass":
@@ -236,7 +268,8 @@ def run_device_tests(agent, manifest, device_serial_hint=None):
         return tests, None
 
     t0 = datetime.datetime.now()
-    port = ports[0].get("device")
+    _usb = next((x for x in ports if "usb" in str(x.get("device", "")).lower()), None)
+    port = (_usb or ports[0]).get("device")
     log = _safe_agent(agent, "serial_read", {"port": port, "seconds": 5, "baud": 115200})
     if isinstance(log, dict) and log.get("_error"):
         tests.append(_test("boot_log_clean", "device", "skip", t0,
@@ -251,7 +284,7 @@ def run_device_tests(agent, manifest, device_serial_hint=None):
     elif not lines:
         status, evidence = "skip", "serial_read 返回空日志，无证据可判定"
     else:
-        status, evidence = "pass", f"启动日志干净（{len(lines)} 行，无 Guru Meditation/rst:0x/watchdog）"
+        status, evidence = "pass", f"启动日志干净（{len(lines)} 行，无异常复位/panic 关键词）"
     tests.append(_test("boot_log_clean", "device", status, t0, evidence=evidence,
                        detail={"lines": lines[:20]}))
     return tests, None
@@ -437,10 +470,10 @@ def run(args):
         verdict = "FAIL"
         warnings.append(f"闸门违反（raise，未静默放过）: {gate_violation}")
 
-    # 契约第六节字面过宽的提示
+    # 脏关键词收紧说明（见 CRASH_KEYWORDS）
     warnings.append(
-        "提示: 'rst:0x' 作为脏关键词会命中正常 POWERON_RESET(rst:0x1) 行，"
-        "建议收紧为 rst:0x10/重复 reset/panic 等异常复位")
+        "提示: 本版已将脏关键词收紧为异常复位码（rst:0x10/14/20/28/30）与 panic，"
+        "正常上电 POWERON_RESET(rst:0x1)、深度睡眠唤醒(rst:0x4) 不再误伤")
 
     # artifact_sha256：真实计算，文件不存在则 null
     artifact_sha256 = None

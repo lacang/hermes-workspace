@@ -19,9 +19,9 @@
     {
       "role": "app",
       "file": "Bruce-m5stack-cardputer.bin",
-      "bytes": 4564256,
-      "sha256": "UNVERIFIED",
-      "offset": "0x10000"
+      "bytes": 4566512,
+      "sha256": "01f4d48a71a6f0419f74a490ae02bec2b9130705357687d065569793d5c9ce57",
+      "offset": "0x0"
     }
   ],
   "build": {
@@ -59,8 +59,14 @@
   "pins": {},
   "pins_note": "CS=5 GDO0=15 SW0=13 与官方 U219 PinMap 一致，见 01_调研/D_U219引脚仲裁.md",
   "verification": {
-    "built": false,
-    "flashed_on_device": false,
+    "built": true,
+    "built_at": "2026-11-29",
+    "build_evidence": "platformio run -e m5stack-cardputer SUCCESS 943s, BUILD_EXIT=0, merge-bin 4566512B, sha256 01f4d48a71a6f0419f74a490ae02bec2b9130705357687d065569793d5c9ce57",
+    "flashed_on_device": true,
+    "flashed_at": "2026-11-29",
+    "flash_evidence": "esptool write_flash 0x0 4566512B @460800, FLASH_EXIT=0, Hash of data verified, hard_reset",
+    "boot_verified": true,
+    "boot_evidence": "真机启动日志 boot:0x2b SPI_FAST_FLASH_BOOT, Found 3 I2C devices (0x18/0x34/0x69), TCA8418@0x34 初始化, stage=first-mainMenu, 无 panic",
     "functional_verified": false,
     "evidence": ["U219 pin map 与官方一致：L1 知识确认，非硬件验证"],
     "capabilities": {
@@ -69,7 +75,7 @@
       "subghz-band-switch": { "level": "L0", "notes": "SW1 驱动来源未知，315/868 抖动未验" },
       "nfc-read": { "level": "L0" },
       "ir-tx": { "level": "L0" },
-      "keyboard-tca8418": { "level": "L0", "notes": "运行时 I2C 探测逻辑只在源码层确认" },
+      "keyboard-tca8418": { "level": "L1", "notes": "真机启动日志 Found 3 I2C devices, TCA8418@0x34 初始化, 到 first-mainMenu（探测到但未做按键操作）" },
       "wifi": { "level": "L0" },
       "sdcard": { "level": "L0" }
     }

@@ -1,0 +1,93 @@
+{
+  "id": "cardputerzero",
+  "name": "CardputerZero",
+  "version": "2026-07-11",
+  "vendor": "JulesHerve",
+  "license": {
+    "spdx": "MIT",
+    "url": "https://github.com/JulesHerve/CardputerZero",
+    "redistributable": true,
+    "notes": "按仓库 LICENSE，自用编译"
+  },
+  "target": {
+    "chip": "ESP32-S3",
+    "flash_mb": 8,
+    "psram": false,
+    "boards": ["cardputer-adv"]
+  },
+  "artifacts": [
+    {
+      "role": "merged",
+      "file": "CardputerZero-cardputer-adv.bin",
+      "bytes": 2178976,
+      "sha256": "c50dda587be1882bb018a902956a357e0161b7afa52fcca0334aa69ed2537c31",
+      "offset": "0x0"
+    }
+  ],
+  "build": {
+    "system": "platformio",
+    "pio_env": "cardputer-adv",
+    "framework": "arduino",
+    "repo": "https://github.com/JulesHerve/CardputerZero",
+    "commit": "HEAD",
+    "source_repo_local": "/opt/data/cache/scratch/advmsp/repos/CardputerZero"
+  },
+  "flash": {
+    "mode": "qio",
+    "memory_type": "qio_opi",
+    "baud": 1500000,
+    "layout": "partitions.csv",
+    "app_slot_bytes": 5963776
+  },
+  "localization": {
+    "lang": "en",
+    "has_i18n_framework": false,
+    "string_sources": ["src/**/*.cpp", "src/**/*.h"],
+    "coverage": 0
+  },
+  "capabilities": {
+    "subghz": true,
+    "subghz_bands": [315, 433, 868, 915],
+    "nfc": true,
+    "nfc_chip": "ST25R3916",
+    "nfc_tags": ["NTAG203", "MIFARE Classic 1K"],
+    "nfc_features": ["read", "identify", "memory-dump-over-usb", "log-to-sd"],
+    "ir_tx": true,
+    "ir_rx": true,
+    "wifi_scan": true,
+    "ble_scan": true,
+    "usb_macro": true
+  },
+  "pins": {
+    "nfc_cs": 6,
+    "nfc_irq": 4,
+    "nfc_spi_sclk": 40,
+    "nfc_spi_mosi": 14,
+    "nfc_spi_miso": 39,
+    "note": "与 U219 官方 ST25R3916 PinMap 一致，config.h 硬编码 PIN_NFC_CS=6/PIN_NFC_IRQ=4"
+  },
+  "verification": {
+    "built": true,
+    "built_at": "2026-11-29",
+    "build_evidence": "platformio run -e cardputer-adv SUCCESS 709s BUILD_EXIT=0, Flash 35.4% (2113077B/5963776B), RAM 29.9%, merge-bin 2171808B sha256 c50dda587be1882bb018a902956a357e0161b7afa52fcca0334aa69ed2537c31",
+    "flashed_on_device": true,
+    "flashed_at": "2026-11-29",
+    "flash_evidence": "esptool write_flash 0x0 2178976B @460800, 100%, Hash of data verified, hard_reset; 烧录前擦除并校验 Mac 侧 sha256 c50dda5... 一致",
+    "boot_verified": false,
+    "boot_note": "烧录后 USB 重新枚举为新 CDC 设备（VID 303a PID 1001 SN B81F3F70C468），证明固件运行；该固件 USB_MODE=0 走 TinyUSB CDC 不吐 UART 启动日志，esptool 无法再连属预期，非故障。屏幕实际显示待用户目视确认",
+    "functional_verified": false,
+    "evidence": [
+      "U219 ST25R3916 引脚与官方一致：config.h PIN_NFC_CS=6/PIN_NFC_IRQ=4，源码级确认",
+      "NFC 功能（读 UID/类型/ATQA/SAK、MIFARE Classic 1K、内存 dump）来自 README 与 apps/nfc.h，未上机验证",
+      "2026-11-29 已全片烧录到 ADV（MAC b8:1f:3f:70:c4:68），USB 重枚举成功"
+    ],
+    "capabilities_levels": {
+      "u219-pinmap": {"level": "L1", "evidence": ["config.h 源码硬编码 CS=6 IRQ=4", "docs.m5stack.com Cap_CC1101 PinMap"]},
+      "nfc-st25r3916": {"level": "L0", "notes": "驱动存在且引脚对，未上机读卡"},
+      "subghz-433": {"level": "L0"},
+      "ir": {"level": "L0"}
+    }
+  },
+  "risk": "R1",
+  "notes": "专为 Cardputer Adv + U219 打造，NFC 走 ST25R3916 SPI（CS=6/IRQ=4），是接上 U219 NFC 的固件方案。编译完成未刷入；覆盖 Bruce 前须备份+告知+授权。"
+}

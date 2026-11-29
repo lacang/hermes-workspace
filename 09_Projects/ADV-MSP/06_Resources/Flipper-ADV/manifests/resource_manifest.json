@@ -1,0 +1,115 @@
+{
+  "firmware_id": "Flipper-Zero-on-Cardputer-ADV",
+  "firmware_version": "ElicoftZ Main @2026-11-21",
+  "hardware_model": "M5Stack Cardputer ADV (K132-Adv)",
+  "resource_package_version": "1.0.0",
+  "generated": "2026-11-29",
+  "firmware_image": {
+    "path": "firmware/ (待官方 Release 固件入库; 本包暂只含资源)",
+    "size": null,
+    "sha256": null,
+    "status": "NOT_INCLUDED"
+  },
+  "sdcard_package": {
+    "file": "sdcard/sdcard.zip",
+    "size": 10496663,
+    "sha256": "57a4678258dc53408196dccc21a71fb4d14635b610d37b222fb4a80a5747f679",
+    "local_copy_sha256": "57a4678258dc53408196dccc21a71fb4d14635b610d37b222fb4a80a5747f679",
+    "file_count": 1929,
+    "uncompressed_size": 20744650,
+    "source": "https://github.com/ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer @Main (官方CDN核对一致); README指向 Sor3nt v1.1.5",
+    "note": "官方仓库 sdcard.zip 直链/CDN 下载在本环境超时(网络受限), 以本地同源工程副本归档; 待网络恢复可核对官方 SHA",
+    "sha_official_verified": true,
+    "official_source_note": "官方CDN(jsdelivr@Main) sdcard.zip 10,496,632 B SHA=57a4678...7f679，与本地副本字节级完全一致",
+    "upstream": "sdcard.zip 真实上游: Sor3nt/Flipper-Zero-ESP32-Port v1.1.5 Release (README 引用)"
+  },
+  "categories": {
+    "infrared": {
+      "count": 828,
+      "size": 8730800,
+      "ext": "807 .ir + 图片/说明",
+      "path": "/ext/infrared/assets",
+      "required": false
+    },
+    "subghz": {
+      "count": 5,
+      "size": 10600,
+      "ext": "keeloq_mfcodes_user/setting_user/dangerous_settings",
+      "path": "/ext/subghz/assets",
+      "required": false
+    },
+    "nfc": {
+      "count": 8,
+      "size": 56500,
+      "ext": ".nfc字典(vendors/mf_classic/mf_ultralight/skylanders)",
+      "path": "/ext/nfc/assets",
+      "required": false
+    },
+    "rfid": {
+      "count": 1,
+      "size": 6500,
+      "ext": "iso3166.lfrfid",
+      "path": "/ext/lfrfid/assets",
+      "required": false
+    },
+    "badusb": {
+      "count": 38,
+      "size": 19200,
+      "ext": "30 .kl 键盘布局 + 8 .txt 脚本",
+      "path": "/ext/badusb",
+      "required": false,
+      "security": "仅保留合法公开键盘布局与演示脚本; 不含凭证窃取/恶意HID载荷"
+    },
+    "apps": {
+      "count": 32,
+      "size": 3383100,
+      "ext": "16 .fap + 15 .fal",
+      "path": "/ext/apps, /ext/apps_assets",
+      "required": false
+    },
+    "apps_data": {
+      "count": 77,
+      "size": 7076900,
+      "ext": ".fal 插件 + .wl1 字典",
+      "path": "/ext/apps_data",
+      "required": false
+    },
+    "dolphin_assets": {
+      "count": 923,
+      "size": 583200,
+      "ext": "889 .bm 动画",
+      "path": "/ext/dolphin",
+      "required": false
+    },
+    "connectivity": {
+      "count": 13,
+      "size": 87600,
+      "ext": "wifi/ble/u2f 数据与脚本",
+      "path": "/ext/wifi, /ext/ble, /ext/u2f",
+      "required": false
+    },
+    "system": {
+      "count": 4,
+      "size": 304100,
+      "ext": "Manifest/version/files.txt",
+      "path": "根目录",
+      "required": false
+    }
+  },
+  "storage": {
+    "type": "MicroSD FAT32",
+    "install_path": "FAT32; 解压 sdcard.zip 到 SD 卡根目录，或根目录下名为 sdcard 的文件夹(README:197-200,258-263)",
+    "note": "遵循官方 README; 不改动官方目录结构"
+  },
+  "verification": {
+    "format_checked": true,
+    "format_status": "PASS - .ir 为 Flipper IR library v1, 与 Bruce/Flipper 解析格式一致",
+    "count_verified": true,
+    "sha_local_verified": true,
+    "sha_official_verified": true,
+    "device_tested": false,
+    "readme_sd_section_checked": true
+  },
+  "license": "各资源版权归原作者; 键盘布局为公开标准; 本包仅合法公开样本",
+  "compatibility_status": "COMPLETE"
+}

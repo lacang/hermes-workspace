@@ -1,0 +1,67 @@
+=== 时间: 2026-11-29 14:43:25 ===
+
+=== 1. 复跑翻译引擎(PHRASES 修正后) ===
+现成译文并入: 367
+规则新翻译: 772
+总词条: 1156
+写: /opt/data/cache/scratch/dolphin_real/components/gui/zh_dict.c
+
+=== 2. 质量复检(正确解码) ===
+总词条: 1156 半中半英: 124
+   ESC 取消
+   - HID 服务
+   #SubGHz低频射频_原始_数据:
+   5V 在 GPIO
+   已激活 (ACTIVATED)
+   存在 AVRCP 服务:
+   添加CRC
+   BLE 数据
+   BLE 泛洪 不可用
+   BLE:开
+   BLE_编号
+   BadUSB 人机接口设备
+   恶意USB
+   用pogo探针连接钥匙
+   当前: Current:
+   数据交换 (DATAEXCHANGE)
+   停用 (DEACTIVATION)
+   设备存在 CVE-2025-36911 漏洞
+   关闭大FAP模式
+   EAPOL/握手包
+
+=== 3. 字典是否真接进显示链路 ===
+/opt/data/cache/scratch/dolphin_real/components/gui/zh_dict.c:1:#include "zh_dict.h"
+/opt/data/cache/scratch/dolphin_real/components/gui/zh_dict.c:1165:const char* zh_lookup(const char* text) {
+/opt/data/cache/scratch/dolphin_real/components/gui/zh_dict.h:6:const char* zh_lookup(const char* text);
+/opt/data/cache/scratch/dolphin_real/components/gui/canvas.c:3:#include "zh_dict.h"
+/opt/data/cache/scratch/dolphin_real/components/gui/canvas.c:199:    const char* zh = zh_lookup(str);
+/opt/data/cache/scratch/dolphin_real/components/gui/canvas.c:215:    const char* zh = zh_lookup(str);
+/opt/data/cache/scratch/dolphin_real/components/gui/CMakeLists.txt:5:        "zh_dict.c"
+(以上为空说明字典只是落盘、没接进UI)
+
+=== 4. 字库汉字支持(上一轮可行性报告) ===
+=== GUI 主字体文件(.font) ===
+/opt/data/cache/scratch/dolphin_real/applications_user/flipper-zero_authenticator/totp/assets/fonts/03.font
+/opt/data/cache/scratch/dolphin_real/applications_user/flipper-zero_authenticator/totp/assets/fonts/01.font
+/opt/data/cache/scratch/dolphin_real/applications_user/flipper-zero_authenticator/totp/assets/fonts/07.font
+/opt/data/cache/scratch/dolphin_real/applications_user/flipper-zero_authenticator/totp/assets/fonts/04.font
+/opt/data/cache/scratch/dolphin_real/applications_user/flipper-zero_authenticator/totp/assets/fonts/06.font
+/opt/data/cache/scratch/dolphin_real/applications_user/flipper-zero_authenticator/totp/assets/fonts/08.font
+/opt/data/cache/scratch/dolphin_real/applications_user/flipper-zero_authenticator/totp/assets/fonts/09.font
+/opt/data/cache/scratch/dolphin_real/applications_user/flipper-zero_authenticator/totp/assets/fonts/05.font
+/opt/data/cache/scratch/dolphin_real/applications_user/flipper-zero_authenticator/totp/assets/fonts/02.font
+/opt/data/cache/scratch/dolphin_real/applications_user/flipper-zero_authenticator/totp/assets/fonts/00.font
+=== 字体目录 ===
+=== GUI 如何加载字体 ===
+/opt/data/cache/scratch/dolphin_real/applications/services/gui/modules/widget_elements/widget_element_text_scroll.c:53:    new_line.font = line->font;
+/opt/data/cache/scratch/dolphin_real/applications/services/gui/modules/widget_elements/widget_element_text_scroll.c:70:            line_tmp.font = FontSecondary;
+/opt/data/cache/scratch/dolphin_real/applications/services/gui/modules/widget_elements/widget_element_text_scroll.c:78:        canvas_set_font(canvas, line_tmp.font);
+/opt/data/cache/scratch/dolphin_real/applications/services/gui/modules/widget_elements/widget_element_text_scroll.c:79:        const CanvasFontParameters* params = canvas_get_font_params(canvas, line_tmp.font);
+/opt/data/cache/scratch/dolphin_real/applications/services/gui/canvas.c:124:    if(canvas->fb.font == u8g2_font_haxrcorp4089_tr) {
+/opt/data/cache/scratch/dolphin_real/components/gui/modules/widget_elements/widget_element_text_scroll.c:54:    new_line.font = line->font;
+/opt/data/cache/scratch/dolphin_real/components/gui/modules/widget_elements/widget_element_text_scroll.c:71:            line_tmp.font = FontSecondary;
+/opt/data/cache/scratch/dolphin_real/components/gui/modules/widget_elements/widget_element_text_scroll.c:79:        canvas_set_font(canvas, line_tmp.font);
+/opt/data/cache/scratch/dolphin_real/components/gui/modules/widget_elements/widget_element_text_scroll.c:80:        const CanvasFontParameters* params = canvas_get_font_params(canvas, line_tmp.font);
+/opt/data/cache/scratch/dolphin_real/components/gui/canvas.c:130:    if(canvas->fb.font == u8g2_font_haxrcorp4089_tr) {
+=== 字体格式解析源码 ===
+=== 字体二进制头部(判断码点范围) ===

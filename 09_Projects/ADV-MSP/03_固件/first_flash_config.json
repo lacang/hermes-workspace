@@ -1,0 +1,90 @@
+{
+  "config_version": "1.0",
+  "created": "2026-11-29",
+  "purpose": "小海豚 Dolphin-U219 / Cardputer ADV 中文候选固件首次烧录配置（唯一事实源）",
+  "device": {
+    "name": "M5Stack Cardputer ADV (K132-Adv)",
+    "codename": "小海豚 Dolphin-U219",
+    "chip": "esp32s3",
+    "flash_size": "8MB",
+    "psram": false,
+    "usb": "原生 USB Serial/JTAG (VID 0x303a PID 0x1001)，无 DTR/RTS 自动下载电路，须物理进 Download 模式"
+  },
+  "flash_params": {
+    "chip": "esp32s3",
+    "flash_mode": "dio",
+    "flash_size": "8MB",
+    "flash_freq": "80m"
+  },
+  "layout": [
+    {
+      "file": "bootloader.bin",
+      "offset": "0x0",
+      "role": "bootloader"
+    },
+    {
+      "file": "partition-table.bin",
+      "offset": "0x8000",
+      "role": "partition table（单 factory，无 OTA，无需 boot_app0）"
+    },
+    {
+      "file": "furi_esp32.bin",
+      "offset": "0x10000",
+      "role": "app（含中文）"
+    }
+  ],
+  "artifacts": {
+    "merged": {
+      "file": "Dolphin-U219-CardputerADV-ZH-v1.0.0-full-8MB.bin",
+      "bytes": 3295376,
+      "sha256": "4c29a51cc92e93c985f5b7eeb66cbf8796cc66c43443fe8f6de7aebaa6912c92",
+      "write_offset": "0x0",
+      "source_in_container": "/opt/data/workspace/03_Research/设备/Dolphin-U219-CardputerADV-ZH-v1.0.0-full-8MB.bin"
+    },
+    "backup": {
+      "file": "adv_full_8mb_20261128.bin",
+      "bytes": 8388608,
+      "sha256": "c19c544a9ea3bb338cd20b0e50476a84d19e69dbb2022706da8fe6a410b82ee4",
+      "write_offset": "0x0",
+      "source_in_container": "/opt/data/workspace/09_Projects/ADV-MSP/03_固件/backups/adv_full_8mb_20261128.bin",
+      "note": "原始 8MB 回滚镜像，只在回滚时使用，绝不用它覆盖首刷前备份"
+    }
+  },
+  "host": {
+    "esptool_min": "4.0",
+    "esptool_checked": "v4.7.0（现场 Mac 2026-11-29 只读确认，Python 3.9.6）",
+    "port_env": "PORT=/dev/cu.usbmodemXXXX（现场确认，重插会变）",
+    "firmware_dir": "firmware",
+    "log_file": "first_flash.log",
+    "note": "现场 Mac 需把 merged/backup 两个 bin 放到脚本同目录 firmware/ 下；容器内源路径仅用于打包/核对"
+  },
+  "download_mode": {
+    "steps": [
+      "机身电源开关拨 OFF",
+      "按住 G0 键",
+      "插入 Type-C 通电",
+      "松开 G0 键"
+    ],
+    "note": "原生 USB 无自动下载电路，esptool 软件复位进不去，必须物理按键",
+    "verify": "esptool flash_id 能读到 Flash ID 才继续"
+  },
+  "gates": {
+    "default_action": "check（只读）",
+    "require_port_env_for_write": true,
+    "require_confirm_flag_for_write": true,
+    "identify_before_write": true,
+    "stop_on_identify_fail": true,
+    "verify_sha_before_write": true,
+    "no_auto_erase": true,
+    "no_auto_flash": true,
+    "no_partial_params_guess": true
+  },
+  "verification_state": {
+    "build_verified": true,
+    "static_verified": true,
+    "flash_layout_verified": true,
+    "flash_verified": false,
+    "functional_verified": false
+  },
+  "authorization": "用户授权首刷准备与配置写入；实际写 Flash 须用户在设备旁确认，禁止自动刷机。READY 仅指准备就绪，不代表已烧录或功能正常。"
+}

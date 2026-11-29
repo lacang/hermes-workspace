@@ -1,0 +1,55 @@
+{
+  "firmware_id": "Dolphin-U219-CardputerADV-ZH",
+  "firmware_version": "v1.0.0",
+  "hardware_model": "M5Stack Cardputer ADV (K132-Adv), ESP32-S3, 8MB",
+  "resource_package_version": "1.0.0",
+  "generated": "2026-11-29",
+  "firmware_image": {
+    "path": "firmware/Dolphin-U219-CardputerADV-ZH-v1.0.0-full-8MB.bin",
+    "size": 3295376,
+    "sha256": "4c29a51cc92e93c985f5b7eeb66cbf8796cc66c43443fe8f6de7aebaa6912c92"
+  },
+  "storage_layout": {
+    "internal_flash": "NVS(0x9000) + PHY_INIT(0xf000) + single factory app(0x10000, 6MB); no OTA, no LittleFS partition",
+    "littlefs": "NOT PRESENT - do not write",
+    "sdcard": "FAT32 via /sdcard VFS; /ext/ maps to /sdcard/"
+  },
+  "resources": [
+    {
+      "name": "中文字典",
+      "type": "compiled-in",
+      "install_path": "编入固件 (zh_dict.c)",
+      "storage": "internal_flash",
+      "compat": "BUILT_IN"
+    },
+    {
+      "name": "中文点阵字体 wqy12 GB2312",
+      "type": "compiled-in",
+      "install_path": "编入固件 (u8g2_fonts.c)",
+      "storage": "internal_flash",
+      "compat": "BUILT_IN"
+    },
+    {
+      "name": "Flipper 格式 SD 资源参考包",
+      "type": "sdcard-reference",
+      "file": "sdcard/sdcard.zip",
+      "file_count": 1929,
+      "uncompressed_size": 20744650,
+      "sha256": "57a4678258dc53408196dccc21a71fb4d14635b610d37b222fb4a80a5747f679",
+      "install_path": "解压到 FAT32 SD 卡根目录 /sdcard/",
+      "storage": "sdcard",
+      "compat": "SD_TEMPLATE",
+      "note": "同源工程 sdcard.zip，官方CDN核对一致；/ext->/sdcard映射源码确认；真机读取路径未实测(非本任务范围)"
+    }
+  ],
+  "verification": {
+    "build_verified": true,
+    "static_verified": true,
+    "flash_layout_verified": true,
+    "flash_verified": false,
+    "functional_verified": false
+  },
+  "source": "本地 Dolphin 中文工程 (源自 ElicoftZ/Flipper-Zero-meets-M5Stack-Cardputer) + 官方 sdcard.zip",
+  "license": "Bruce GPL-3.0 系; sdcard.zip 第三方资源版权归原作者, 仅本地归档参考",
+  "compatibility_status": "COMPLETE"
+}

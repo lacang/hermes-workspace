@@ -1,0 +1,39 @@
+{
+  "before": {
+    "drawn": 256,
+    "covered": 231,
+    "pct": 90.2
+  },
+  "after": {
+    "drawn": 256,
+    "covered": 232,
+    "pct": 90.6
+  },
+  "uncovered_intentional": [
+    ">>>======[TPP]======<<<",
+    "ASK",
+    "BOOT",
+    "CPU",
+    "ID",
+    "KiB.",
+    "MIFARE MFkey32",
+    "MouseJacker",
+    "PSK",
+    "ProtoPirate v",
+    "RK",
+    "RND",
+    "RSSI",
+    "RX:",
+    "SSID",
+    "SSID:",
+    "TX",
+    "TX:",
+    "UI",
+    "ZeroFIDO",
+    "discord.gg/thepirates",
+    "gmail.com",
+    "s.kalatoz",
+    "tama_p1/rom.bin"
+  ],
+  "hardcoded_labels_reverted_to_english": "3个源文件13处 submenu 标签 + loader header + 9个 application.fam name 已恢复英文原文，统一经 hook 输出 English（中文）"
+}

@@ -1,0 +1,7 @@
+6d41ebe197fd118b83c9a1fb722f03da67f7875a7807813ed25d3d6dd9977be7  ./Bruce-ZH/manifests/resource_manifest.json
+57a4678258dc53408196dccc21a71fb4d14635b610d37b222fb4a80a5747f679  ./Bruce-ZH/sdcard/sdcard.zip
+4c29a51cc92e93c985f5b7eeb66cbf8796cc66c43443fe8f6de7aebaa6912c92  ./Bruce-ZH/firmware/Dolphin-U219-CardputerADV-ZH-v1.0.0-full-8MB.bin
+d8d2d2a5d0162ae60d6784da72ffc08ae5123987d5b4c2ec99e44a392a80884b  ./Flipper-ADV/manifests/resource_manifest.json
+c4f41c00f441f7e7ab803796f64ceca6d9b27f1396f66d3af857096e8f1f41c4  ./Flipper-ADV/system/README_ElicoftZ.md
+57a4678258dc53408196dccc21a71fb4d14635b610d37b222fb4a80a5747f679  ./Flipper-ADV/sdcard/sdcard.zip
+55dcf3c11fb74368c97195d85c18648bd70ebd2b8b88573abbb93561d4b9f8c4  ./checksums_ALL.txt

@@ -1,0 +1,25 @@
+=== GUI 主字体文件(.font) ===
+/opt/data/cache/scratch/dolphin_real/applications_user/flipper-zero_authenticator/totp/assets/fonts/03.font
+/opt/data/cache/scratch/dolphin_real/applications_user/flipper-zero_authenticator/totp/assets/fonts/01.font
+/opt/data/cache/scratch/dolphin_real/applications_user/flipper-zero_authenticator/totp/assets/fonts/07.font
+/opt/data/cache/scratch/dolphin_real/applications_user/flipper-zero_authenticator/totp/assets/fonts/04.font
+/opt/data/cache/scratch/dolphin_real/applications_user/flipper-zero_authenticator/totp/assets/fonts/06.font
+/opt/data/cache/scratch/dolphin_real/applications_user/flipper-zero_authenticator/totp/assets/fonts/08.font
+/opt/data/cache/scratch/dolphin_real/applications_user/flipper-zero_authenticator/totp/assets/fonts/09.font
+/opt/data/cache/scratch/dolphin_real/applications_user/flipper-zero_authenticator/totp/assets/fonts/05.font
+/opt/data/cache/scratch/dolphin_real/applications_user/flipper-zero_authenticator/totp/assets/fonts/02.font
+/opt/data/cache/scratch/dolphin_real/applications_user/flipper-zero_authenticator/totp/assets/fonts/00.font
+=== 字体目录 ===
+=== GUI 如何加载字体 ===
+/opt/data/cache/scratch/dolphin_real/applications/services/gui/modules/widget_elements/widget_element_text_scroll.c:53:    new_line.font = line->font;
+/opt/data/cache/scratch/dolphin_real/applications/services/gui/modules/widget_elements/widget_element_text_scroll.c:70:            line_tmp.font = FontSecondary;
+/opt/data/cache/scratch/dolphin_real/applications/services/gui/modules/widget_elements/widget_element_text_scroll.c:78:        canvas_set_font(canvas, line_tmp.font);
+/opt/data/cache/scratch/dolphin_real/applications/services/gui/modules/widget_elements/widget_element_text_scroll.c:79:        const CanvasFontParameters* params = canvas_get_font_params(canvas, line_tmp.font);
+/opt/data/cache/scratch/dolphin_real/applications/services/gui/canvas.c:124:    if(canvas->fb.font == u8g2_font_haxrcorp4089_tr) {
+/opt/data/cache/scratch/dolphin_real/components/gui/modules/widget_elements/widget_element_text_scroll.c:54:    new_line.font = line->font;
+/opt/data/cache/scratch/dolphin_real/components/gui/modules/widget_elements/widget_element_text_scroll.c:71:            line_tmp.font = FontSecondary;
+/opt/data/cache/scratch/dolphin_real/components/gui/modules/widget_elements/widget_element_text_scroll.c:79:        canvas_set_font(canvas, line_tmp.font);
+/opt/data/cache/scratch/dolphin_real/components/gui/modules/widget_elements/widget_element_text_scroll.c:80:        const CanvasFontParameters* params = canvas_get_font_params(canvas, line_tmp.font);
+/opt/data/cache/scratch/dolphin_real/components/gui/canvas.c:130:    if(canvas->fb.font == u8g2_font_haxrcorp4089_tr) {
+=== 字体格式解析源码 ===
+=== 字体二进制头部(判断码点范围) ===

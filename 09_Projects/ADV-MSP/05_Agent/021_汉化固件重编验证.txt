@@ -1,0 +1,23 @@
+=== 小海豚 U219 ST25R3916 + 深度汉化 重编 2026-11-29 14:44:02 ===
+目标：把 1156 条中文字典 + wqy12 文泉驿字库编进固件，出独立新包
+
+=== 1. 执行编译(复用已验证的 NFC 构建脚本) ===
+
+=== 2. 编译结果判定(看日志不看退出码) ===
+-- BUILD_RC --
+BUILD_RC=0
+-- 错误汇总 --
+-- wqy12 字体是否进链接 --
+-- 产物 --
+-rw-r--r-- 1 hermes hermes 3.1M Nov 29 14:48 /tmp/dolphin_build_u219/furi_esp32.bin
+
+=== 3. ELF 符号验证(汉化层真的在二进制里) ===
+zh_lookup 符号: 2
+wqy12 字库符号: 1
+-- 中文字串样本 --
+
+=== 4. 入库(独立新包，不覆盖旧版) ===
+-rw-r--r-- 1 hermes hermes 3.1M 2026-11-29 14:48 /opt/data/workspace/03_Research/设备/Dolphin-U219-cardputer_adv-ST25R3916-汉化.bin
+SHA256: 53e65aba0ce7e2fcc6f597497cb44ec9edc0263c09a0beefd31a695654ecbb5d
+
+=== 结束 2026-11-29 14:48:02 ===

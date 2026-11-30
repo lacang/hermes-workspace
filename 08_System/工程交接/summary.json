@@ -1,0 +1,30 @@
+{
+  "stamp": "2026-11-30 19:20",
+  "sections": {
+    "C152 主工程": {
+      "total": 22,
+      "bytes": 174082
+    },
+    "ADV-MSP 主工程": {
+      "total": 330,
+      "bytes": 184816547
+    },
+    "设备散落资料": {
+      "total": 18278,
+      "bytes": 888043941
+    }
+  },
+  "bruce": 658,
+  "dolphin": 33,
+  "sensitive_hits": 29,
+  "git": {
+    "dirty_files": 11,
+    "unpushed": "0"
+  },
+  "outputs": [
+    "00_盘点报告.md",
+    "01_文档索引.md",
+    "02_任务台账.md",
+    "03_C152_Codex交接书.md"
+  ]
+}

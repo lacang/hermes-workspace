@@ -18,8 +18,8 @@ updated: 2026-11-30
 - INFRA-P0-001 的 Hermes 领取评论和结论评论已读回；Codex 已在 Issue #1 留下复核意见。
 
 尚未验证：
-- GitHub Actions 事件联动；Codex Connector 的 PR 创建权限已由 PR #5 实测通过。
-- Hermes 是否持续自动轮询新 Issue。Hermes 报告的只读脚本仅在隔离 scratch 目录演示，没有安装生产轮询。
+- GitHub Actions 的 PR 事件联动；INFRA-P0-004 / Issue #6 将验证无密钥的最小工作流。
+- 长期轮询可靠性仍未验证。所有者报告已配置 Hermes 每分钟扫描；本次观测到 #2/#3 在 14:08:10Z 领取，但单次观测不足以证明长期稳定。INFRA-P0-001 的 scratch 演示脚本由 Hermes 报告，Codex 未独立复现。
 - 服务器 SSH 连接。Codex 应通过仓库交接，不要从本环境反复尝试服务器连接。
 
 ## 协作角色与渠道
@@ -44,7 +44,7 @@ updated: 2026-11-30
 - 改代码或文档时从最新 `main` 建独立分支：`codex/<任务号>-<slug>` 或 `hermes/<任务号>-<slug>`。
 - 绝不直接推送 `main`。每次提交应可审查、范围清楚，提供变更摘要和验证证据。
 - 交付通过 PR 指向 `main`，PR 中列任务号、改动范围、验证结果、已知缺陷与回滚方式。默认不合并；须由所有者审查并授权后才合并。
-- PR 写权限尚未由 Codex Connector 验证。INFRA-P0-002 验证 Hermes 实际调用身份的 PR 创建能力；两者身份分开报告，不互相推断。
+- Codex Connector 的 PR 创建能力已由 PR #5 实测通过；Hermes 实际身份的 PR 创建能力由 INFRA-P0-002 / PR #4 实测通过。两种执行身份分别记录。
 
 ## 安全与生产边界
 
@@ -55,10 +55,11 @@ updated: 2026-11-30
 
 ## 当前协作队列
 
-- [INFRA-P0-001：Hermes Issue 领取与反馈](https://github.com/lacang/hermes-workspace/issues/1)：Hermes 已回帖，Codex 已复核；服务器 scratch 脚本未由 Codex 独立复现。
-- [INFRA-P0-002：Hermes 创建未合并 PR](https://github.com/lacang/hermes-workspace/issues/2)：待 Hermes 领取；PR 不合并。
-- [INFRA-P0-003：标签驱动任务状态](https://github.com/lacang/hermes-workspace/issues/3)：待 Hermes 领取；在该 Issue 上验证标签迁移。
-
+- [INFRA-P0-001：Hermes Issue 领取与反馈](https://github.com/lacang/hermes-workspace/issues/1)：已复核并关闭；scratch 脚本仍标记为 Hermes 报告。
+- [INFRA-P0-002：Hermes 创建未合并 PR](https://github.com/lacang/hermes-workspace/issues/2)：已复核并关闭；PR #4 保持未合并。
+- [INFRA-P0-003：标签驱动任务状态](https://github.com/lacang/hermes-workspace/issues/3)：已复核并关闭。
+- [INFRA-P0-004：验证 GitHub Actions 的 PR 事件触发](https://github.com/lacang/hermes-workspace/issues/6)：待 Hermes 领取，标签为 `status/ready`。
+- [Codex 协作规范 PR #5](https://github.com/lacang/hermes-workspace/pull/5)：等待所有者审阅，未合并。
 ## 历史资料
 
 `08_System/GitHub接入准备.md` 包含 2026-11-15 的接入历史和当时的设想。其“仅备份、不承担协作”“Issues 未接入”“仓库为私有”等状态是历史记录；当前流程以本文和 GitHub 实际证据为准。

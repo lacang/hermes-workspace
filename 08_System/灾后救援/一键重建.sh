@@ -2,8 +2,8 @@
 # ==============================================================================
 # Hermes 一键重建（自包含版）
 # 用法：新机器装好 Ubuntu 22/24，把本文件传上去，执行：
-#         sudo bash 一键重建.sh            # 真正重建
-#         sudo bash 一键重建.sh --verify   # 自检：只下载解密校验，不铺回、不起服务
+#         bash 一键重建.sh            # 真正重建（脚本自动提权，无需手动 sudo）
+#         bash 一键重建.sh --verify   # 自检：只下载解密校验，不铺回、不起服务
 # 本文件内嵌了解密密钥 + 百度云登录态，等同于全部数据的钥匙，请勿外传/发群/公开。
 # ==============================================================================
 set -euo pipefail
@@ -13,8 +13,11 @@ VERIFY=0
 
 echo "========== Hermes 一键重建 =========="
 
-# 0) 环境检查
-if [ "$(id -u)" != "0" ]; then echo "请用 sudo 或 root 运行：sudo bash $0"; exit 1; fi
+# 0) 环境检查：非 root 自动提权，用户直接 bash 本文件即可
+if [ "$(id -u)" != "0" ]; then
+  echo "需要 root 权限写系统目录，正在自动提权（若系统要求，请输入当前用户密码一次）..."
+  exec sudo bash "$0" "$@"
+fi
 grep -qE 'Ubuntu 2[24]' /etc/os-release 2>/dev/null || echo "注意：非 Ubuntu 22/24，可能不兼容"
 
 # 1) 从本文件尾部提取内嵌救援包
@@ -45,7 +48,7 @@ echo "[2/6] 基础软件就绪"
 mkdir -p /root/.config/BaiduPCS-Go
 cp "$R/pcs_config.json" /root/.config/BaiduPCS-Go/pcs_config.json
 if ! "$BPCS" who 2>/dev/null | grep -q '用户'; then
-  echo "百度登录态失效：需重新登录 BaiduPCS-Go，并更新本文件内嵌的 pcs_config.json"
+  echo "百度登录态失效：请把手机上最新版的一键重建.sh 重新下载后覆盖本文件再跑（无需你配置任何东西）"
   exit 1
 fi
 echo "[3/6] 百度云已连接"

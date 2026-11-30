@@ -18,7 +18,7 @@ updated: 2026-11-30
 - INFRA-P0-001 的 Hermes 领取评论和结论评论已读回；Codex 已在 Issue #1 留下复核意见。
 
 尚未验证：
-- Codex Connector 的 PR 创建权限与 GitHub Actions 事件联动。
+- GitHub Actions 事件联动；Codex Connector 的 PR 创建权限已由 PR #5 实测通过。
 - Hermes 是否持续自动轮询新 Issue。Hermes 报告的只读脚本仅在隔离 scratch 目录演示，没有安装生产轮询。
 - 服务器 SSH 连接。Codex 应通过仓库交接，不要从本环境反复尝试服务器连接。
 

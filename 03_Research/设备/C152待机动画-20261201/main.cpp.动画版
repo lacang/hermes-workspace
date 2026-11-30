@@ -1,0 +1,144 @@
+#include <M5Unified.h>
+#include <cstdlib>
+#include "idle_frames.h"
+
+namespace {
+constexpr int kTouchThreshold = 35;
+constexpr uint32_t kFrameIntervalMs = 700;  // 每帧停留 700ms
+
+bool touch_active = false;
+int touch_start_x = 0;
+int touch_start_y = 0;
+int touch_x = 0;
+int touch_y = 0;
+char last_gesture[24] = "NONE";
+char last_button[16] = "NONE";
+
+// 动画状态
+int current_frame = 0;
+uint32_t last_frame_ms = 0;
+bool show_diag = false;          // 触摸/按键时临时切到诊断界面
+uint32_t diag_until_ms = 0;
+
+// 把一张 jpg 居中、等比缩放画到全屏
+void draw_frame(int index) {
+  const IdleFrame& f = idle_frames[index];
+  M5.Display.drawJpg(f.data, f.len, 0, 0, M5.Display.width(), M5.Display.height());
+}
+
+void draw_diag() {
+  const int width = M5.Display.width();
+  const int height = M5.Display.height();
+  M5.Display.startWrite();
+  M5.Display.fillScreen(TFT_BLACK);
+  M5.Display.setTextSize(2);
+  M5.Display.setTextColor(TFT_WHITE, TFT_BLACK);
+  M5.Display.drawCenterString("C152 IDLE ANIM", width / 2, 42);
+  M5.Display.drawCenterString("8 FRAMES PLAYING", width / 2, 78);
+  M5.Display.drawFastHLine(36, 112, width - 72, TFT_DARKGREY);
+
+  char line[48];
+  snprintf(line, sizeof(line), "BUTTON: %s", last_button);
+  M5.Display.drawString(line, 38, 132);
+  snprintf(line, sizeof(line), "GESTURE: %s", last_gesture);
+  M5.Display.drawString(line, 38, 176);
+  snprintf(line, sizeof(line), "FRAME: %d / 8", current_frame + 1);
+  M5.Display.drawString(line, 38, 220);
+
+  if (touch_active) {
+    snprintf(line, sizeof(line), "X:%03d Y:%03d", touch_x, touch_y);
+    M5.Display.drawString(line, 38, 264);
+  }
+  M5.Display.drawCenterString("TOUCH AGAIN - BACK TO ANIM", width / 2, height - 48);
+  M5.Display.endWrite();
+}
+
+void finish_gesture() {
+  const int dx = touch_x - touch_start_x;
+  const int dy = touch_y - touch_start_y;
+  const int abs_dx = std::abs(dx);
+  const int abs_dy = std::abs(dy);
+
+  if (abs_dx < kTouchThreshold && abs_dy < kTouchThreshold) {
+    snprintf(last_gesture, sizeof(last_gesture), "TAP");
+  } else if (abs_dx >= abs_dy) {
+    snprintf(last_gesture, sizeof(last_gesture), "%s",
+             dx < 0 ? "SWIPE LEFT" : "SWIPE RIGHT");
+  } else {
+    snprintf(last_gesture, sizeof(last_gesture), "%s",
+             dy < 0 ? "SWIPE UP" : "SWIPE DOWN");
+  }
+}
+}  // namespace
+
+void setup() {
+  auto config = M5.config();
+  M5.begin(config);
+  Serial.begin(115200);
+
+  Serial.printf("[diag] board=%d brightness_before=%d\n", (int)M5.getBoard(), M5.Display.getBrightness());
+  M5.Display.wakeup();
+  M5.Display.setBrightness(255);
+  Serial.printf("[diag] brightness_after=%d\n", M5.Display.getBrightness());
+
+  M5.Display.setRotation(0);
+  last_frame_ms = millis();
+  draw_frame(0);
+  Serial.println("C152 idle animation ready - 8 frames");
+}
+
+void loop() {
+  M5.update();
+  uint32_t now = millis();
+
+  // 触摸/按键 -> 临时显示诊断 3 秒，然后自动回到动画
+  if (M5.BtnA.wasPressed()) {
+    snprintf(last_button, sizeof(last_button), "A");
+    Serial.println("BUTTON A");
+    show_diag = true; diag_until_ms = now + 3000;
+  }
+  if (M5.BtnB.wasPressed()) {
+    snprintf(last_button, sizeof(last_button), "B");
+    Serial.println("BUTTON B");
+    show_diag = true; diag_until_ms = now + 3000;
+  }
+
+  const auto touch_count = M5.Touch.getCount();
+  if (touch_count > 0) {
+    const auto point = M5.Touch.getDetail(0);
+    if (!touch_active) {
+      touch_active = true;
+      touch_start_x = point.x;
+      touch_start_y = point.y;
+      snprintf(last_gesture, sizeof(last_gesture), "TRACKING");
+      show_diag = true;
+    }
+    touch_x = point.x;
+    touch_y = point.y;
+    diag_until_ms = now + 3000;
+  } else if (touch_active) {
+    finish_gesture();
+    touch_active = false;
+    Serial.printf("%s: (%d,%d) -> (%d,%d)\n",
+                  last_gesture, touch_start_x, touch_start_y, touch_x, touch_y);
+  }
+
+  // 动画推进（只在非诊断状态）
+  if (!show_diag && (now - last_frame_ms >= kFrameIntervalMs)) {
+    last_frame_ms = now;
+    current_frame = (current_frame + 1) % idle_frame_count;
+    draw_frame(current_frame);
+    Serial.printf("[anim] frame %d/8\n", current_frame + 1);
+  }
+
+  if (show_diag) {
+    if (now >= diag_until_ms) {
+      show_diag = false;
+      draw_frame(current_frame);  // 回动画
+    } else {
+      draw_diag();
+    }
+  }
+
+  M5.delay(12);
+}

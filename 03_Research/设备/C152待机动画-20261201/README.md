@@ -1,3 +1,9 @@
+---
+permalink: vault/03-research/设备/c152-待机动画-20261201/readme
+title: README
+type: note
+---
+
 # C152 待机动画：蓝发女仆 8 帧（2026-12-01）
 
 ## 目标
@@ -20,6 +26,14 @@ PlatformIO，env=m5stack-stopwatch，M5Unified 0.3.1 / M5GFX 0.3.1。
 全部 `Hash of data verified`，强制复位。
 串口抓到 3318 字节：`C152 idle animation ready - 8 frames`，
 `[anim] frame 2/8 ... 8/8, 1/8 ...` 连续两轮，板型 M5StopWatch、亮度 255、触摸与 A/B 键正常。
+
+## 更新（2026-12-01 00:52）：诊断文字残留坑 + 纯净版
+
+初版把状态文字画到屏幕底部，电容触摸误触发时会和动画叠成"角色+文字条"，用户反馈画面位置有问题。
+修复为纯净版：屏幕只画 8 帧（每帧 fillScreen 清屏再 drawJpg），所有状态只走串口。
+纯净版固件 sha256 7c490156dc609433a0779bb1fc872e2bca8dd1b627666efba9b37bea35ef8eb1。
+复验：串口 12 秒 15 帧、clean no overlay、诊断/BUTTON/TOUCH 字样 0 次。
+当前 main.cpp.动画版 与 firmware_待机动画.bin 均为纯净版。详见 08_System/工程交接/06_C152待机动画真机反馈.md。
 
 ## 文件
 - `frames/frame_1..8.jpg` — 8 帧图

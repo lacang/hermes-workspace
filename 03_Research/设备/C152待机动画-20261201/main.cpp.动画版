@@ -7,12 +7,19 @@ constexpr uint32_t kFrameIntervalMs = 700;  // 每帧停留 700ms
 int current_frame = 0;
 uint32_t last_frame_ms = 0;
 
-// 清屏 + 居中画一帧。屏幕只显示动画，不叠加任何文字。
+// 居中画一帧：帧图本身是 468x468、角色已留安全边并居中，
+// 这里用 middle_center 按屏幕正中对齐，1:1 铺满，不做自动拉伸。
 void draw_frame(int index) {
   const IdleFrame& f = idle_frames[index];
   M5.Display.startWrite();
   M5.Display.fillScreen(TFT_BLACK);
-  M5.Display.drawJpg(f.data, f.len, 0, 0, M5.Display.width(), M5.Display.height());
+  M5.Display.drawJpg(f.data, f.len,
+                     0, 0,                                     // x, y
+                     M5.Display.width(), M5.Display.height(),   // maxW, maxH
+                     0, 0,                                     // offX, offY
+                     1.0f,                                     // scale_x = 1:1
+                     0.0f,                                     // scale_y 跟随 scale_x
+                     datum_t::middle_center);                  // 居中锚点
   M5.Display.endWrite();
 }
 }  // namespace
@@ -29,7 +36,8 @@ void setup() {
   M5.Display.setRotation(0);
   last_frame_ms = millis();
   draw_frame(0);
-  Serial.println("C152 idle animation ready - 8 frames (clean, no overlay)");
+  Serial.printf("C152 idle animation ready - 8 frames, screen %dx%d, centered 1:1\n",
+                M5.Display.width(), M5.Display.height());
 }
 
 void loop() {

@@ -1,0 +1,25 @@
+=0 G12=F G13=U
+[   228][D][detector_runner.inl:70] run_detector(): [board_detect] stage=2 family=M5StopWatch detector=0x3fc975b0 match=1 board=30 name=M5StopWatch
+[   241][D][detector_runner.inl:114] run_detector(): [board_detect] detected board=30 name=M5StopWatch opt=0x00000000
+[   252][D][detector_runner.inl:117] run_detector(): [board_detect] detected option names board=30 opt=0x00000000(none)
+[   266][D][ops.inl:23] io_wait_ready_finished(): [board_detect] power wait_ready addr=0x4f elapsed=1ms ready=1
+[   337][I][detection_integration.inl:49] construct_and_adopt(): [M5GFX] [Autodetect] board_M5StopWatch
+[   511][I][esp32-hal-i2c.c:75] i2cInit(): Initialising I2C Master: sda=47 scl=48 freq=100000
+[   521][I][esp32-hal-i2c.c:75] i2cInit(): Initialising I2C Master: sda=47 scl=48 freq=100000
+[   587][I][esp32-hal-i2c.c:75] i2cInit(): Initialising I2C Master: sda=47 scl=48 freq=100000
+[   598][I][esp32-hal-i2c.c:75] i2cInit(): Initialising I2C Master: sda=47 scl=48 freq=100000
+[   607][V][common.inl:2808] writeBytes(): [LGFX] i2c write error : ack wait
+[   614][V][common.inl:2808] writeBytes(): [LGFX] i2c write error : ack wait
+[   817][V][common.inl:2808] writeBytes(): [LGFX] i2c write error : ack wait
+[   824][V][common.inl:2808] writeBytes(): [LGFX] i2c write error : ack wait
+[   831][V][common.inl:2808] writeBytes(): [LGFX] i2c write error : ack wait
+[   838][V][common.inl:2808] writeBytes(): [LGFX] i2c write error : ack wait
+[   855][V][common.inl:2808] writeBytes(): [LGFX] i2c write error : ack wait
+[   872][V][common.inl:2808] writeBytes(): [LGFX] i2c write error : ack wait
+[   879][V][common.inl:2808] writeBytes(): [LGFX] i2c write error : ack wait
+[   896][V][common.inl:2808] writeBytes(): [LGFX] i2c write error : ack wait
+[   903][V][common.inl:2808] writeBytes(): [LGFX] i2c write error : ack wait
+[   910][V][common.inl:2808] writeBytes(): [LGFX] i2c write error : ack wait
+[diag] board=30 brightness_before=127
+[diag] brightness_after=255
+C152 greenfield touch probe ready

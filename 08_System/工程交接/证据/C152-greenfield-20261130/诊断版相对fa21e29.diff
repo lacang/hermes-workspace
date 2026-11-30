@@ -1,0 +1,16 @@
+--- /opt/data/cache/scratch/greenfield/src/main.cpp.orig	2026-11-30 23:49:42.345211636 +0800
++++ /opt/data/cache/scratch/greenfield/src/main.cpp	2026-11-30 23:50:02.569298257 +0800
+@@ -66,6 +66,13 @@
+   auto config = M5.config();
+   M5.begin(config);
+   Serial.begin(115200);
++
++  // --- AMOLED 点亮诊断/修复 ---
++  Serial.printf("[diag] board=%d brightness_before=%d\n", (int)M5.getBoard(), M5.Display.getBrightness());
++  M5.Display.wakeup();
++  M5.Display.setBrightness(255);
++  Serial.printf("[diag] brightness_after=%d\n", M5.Display.getBrightness());
++
+   M5.Display.setRotation(0);
+   draw_ui();
+   Serial.println("C152 greenfield touch probe ready");

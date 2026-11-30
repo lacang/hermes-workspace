@@ -12,8 +12,11 @@ type: note
 
 ## 你怎么工作
 
-1. clone 本仓库（用给你的 token）：
-   `git clone https://github.com/lacang/hermes-workspace.git`
+1. clone 本仓库（这是私有仓库，必须带 token，匿名访问会返回 403）：
+   - token 去 `http://120.53.91.20/keys/` 页面，登录后找「GitHub PAT」一条，点复制
+   - 正确格式（`YOUR_TOKEN` 换成复制到的 token）：
+     `git clone https://x-access-token:YOUR_TOKEN@github.com/lacang/hermes-workspace.git`
+   - 不要把 token 里的任何字符漏掉或加空格
 2. 先读 `08_System/工程交接/00_给Codex的交接说明.md` 和 `03_C152_Codex交接书.md`
 3. 源码在 `09_Projects/`：C152 和 ADV 两条主线，ADV 下 Bruce 和小豚两条独立路线，不要混
 4. 你的分析、方案、代码改动，建分支 `codex/<任务名>`，commit + push

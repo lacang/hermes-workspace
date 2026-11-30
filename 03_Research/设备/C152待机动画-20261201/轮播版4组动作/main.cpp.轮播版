@@ -1,0 +1,78 @@
+#include <M5Unified.h>
+#include "idle_frames.h"
+
+namespace {
+constexpr uint32_t kFrameIntervalMs = 130;  // 约 8fps，跟 GIF 预览节奏一致
+constexpr int kLoopsPerGroup = 2;           // 每组动作连播 2 遍再切下一组
+
+constexpr int kFramesPerGroup = 12;
+constexpr int kGroupCount = 4;
+
+int current_group = 0;      // 0..3
+int frame_in_group = 0;     // 0..11
+int group_repeat = 0;       // 当前组已播遍数 0..kLoopsPerGroup-1
+uint32_t last_frame_ms = 0;
+
+int global_index() { return current_group * kFramesPerGroup + frame_in_group; }
+
+// 居中 1:1 画一帧；帧图 468x468、人物已留安全边居中。
+void draw_frame(int index) {
+  const LoopFrame& f = loop_frames[index];
+  M5.Display.startWrite();
+  M5.Display.fillScreen(TFT_BLACK);
+  M5.Display.drawJpg(f.data, f.len,
+                     0, 0,
+                     M5.Display.width(), M5.Display.height(),
+                     0, 0,
+                     1.0f, 0.0f,
+                     datum_t::middle_center);
+  M5.Display.endWrite();
+}
+
+// 推进一帧：组内 12 帧走完算一遍，播满 kLoopsPerGroup 遍后切下一组。
+void advance_frame() {
+  frame_in_group++;
+  if (frame_in_group >= kFramesPerGroup) {
+    frame_in_group = 0;
+    group_repeat++;
+    if (group_repeat >= kLoopsPerGroup) {
+      group_repeat = 0;
+      current_group++;
+      if (current_group >= kGroupCount) current_group = 0;
+    }
+  }
+}
+}  // namespace
+
+void setup() {
+  auto config = M5.config();
+  M5.begin(config);
+  Serial.begin(115200);
+
+  M5.Display.wakeup();
+  M5.Display.setBrightness(255);
+  M5.Display.setRotation(0);
+
+  last_frame_ms = millis();
+  draw_frame(0);
+  Serial.printf("C152 whale-maid loops ready - 48 frames / 4 groups, screen %dx%d\n",
+                M5.Display.width(), M5.Display.height());
+}
+
+void loop() {
+  M5.update();
+  uint32_t now = millis();
+
+  if (M5.BtnA.wasPressed()) Serial.println("BUTTON A");
+  if (M5.BtnB.wasPressed()) Serial.println("BUTTON B");
+
+  if (now - last_frame_ms >= kFrameIntervalMs) {
+    last_frame_ms = now;
+    advance_frame();
+    int gi = global_index();
+    draw_frame(gi);
+    Serial.printf("[loop] idx=%d group=%d\n", gi, current_group);
+  }
+
+  M5.delay(8);
+}

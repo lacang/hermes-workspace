@@ -1,3 +1,9 @@
+---
+permalink: vault/03-research/设备/c152-待机动画-20261201/轮播版-4-组动作/源素材-索引与预览/swim-loop-12/readme
+title: README
+type: note
+---
+
 # C152 鲸鱼女仆游动循环（概念素材）
 
 - `frame_00.png` 至 `frame_11.png`：12 张按行优先顺序排列的动作帧，单帧 296×444 px。

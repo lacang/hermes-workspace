@@ -1,3 +1,9 @@
+---
+permalink: vault/03-research/设备/c152-待机动画-20261201/轮播版-4-组动作/readme
+title: README
+type: note
+---
+
 # C152 鲸鱼女仆 4 组动作轮播（2026-12-01）
 
 Codex PR #5 素材接入。4 组动作 × 12 帧：游动/招手/说话/睡眠，共 48 帧轮播。

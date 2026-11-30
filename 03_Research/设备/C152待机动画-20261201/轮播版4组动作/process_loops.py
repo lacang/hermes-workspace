@@ -51,7 +51,7 @@ for gi, g in enumerate(GROUPS):
         bg.paste(fg, (off_x, off_y), mask)
 
         out_name = f'g{gi}_f{fi:02d}.jpg'
-        bg.save(f'{OUT}/{out_name}', quality=85, optimize=True, progressive=True)
+        bg.save(f'{OUT}/{out_name}', quality=91, optimize=True)  # baseline，禁用progressive(屏幕解码器不支持会黑屏)
         manifest.append((gi, fi, out_name))
 
 sizes = [os.path.getsize(f'{OUT}/{n}') for _,_,n in manifest]

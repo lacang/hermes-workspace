@@ -2,45 +2,34 @@
 #include "idle_frames.h"
 
 namespace {
-constexpr uint32_t kFrameIntervalMs = 130;  // 约 8fps，跟 GIF 预览节奏一致
-constexpr int kLoopsPerGroup = 2;           // 每组动作连播 2 遍再切下一组
-
+constexpr uint32_t kFrameIntervalMs = 700;
 constexpr int kFramesPerGroup = 12;
 constexpr int kGroupCount = 4;
 
-int current_group = 0;      // 0..3
-int frame_in_group = 0;     // 0..11
-int group_repeat = 0;       // 当前组已播遍数 0..kLoopsPerGroup-1
+int current_frame = 0;
 uint32_t last_frame_ms = 0;
+uint32_t last_input_ms = 0;
+bool paused = false;
+bool touch_active = false;
 
-int global_index() { return current_group * kFramesPerGroup + frame_in_group; }
-
-// 居中 1:1 画一帧；帧图 468x468、人物已留安全边居中。
 void draw_frame(int index) {
-  const LoopFrame& f = loop_frames[index];
+  const IdleFrame& f = idle_frames[index];
   M5.Display.startWrite();
   M5.Display.fillScreen(TFT_BLACK);
   M5.Display.drawJpg(f.data, f.len,
                      0, 0,
                      M5.Display.width(), M5.Display.height(),
                      0, 0,
-                     1.0f, 0.0f,
+                     1.0f,
+                     0.0f,
                      datum_t::middle_center);
   M5.Display.endWrite();
 }
 
-// 推进一帧：组内 12 帧走完算一遍，播满 kLoopsPerGroup 遍后切下一组。
-void advance_frame() {
-  frame_in_group++;
-  if (frame_in_group >= kFramesPerGroup) {
-    frame_in_group = 0;
-    group_repeat++;
-    if (group_repeat >= kLoopsPerGroup) {
-      group_repeat = 0;
-      current_group++;
-      if (current_group >= kGroupCount) current_group = 0;
-    }
-  }
+void jump_to_group(int g) {
+  current_frame = (g % kGroupCount) * kFramesPerGroup;
+  draw_frame(current_frame);
+  last_frame_ms = millis();
 }
 }  // namespace
 
@@ -48,31 +37,46 @@ void setup() {
   auto config = M5.config();
   M5.begin(config);
   Serial.begin(115200);
-
   M5.Display.wakeup();
   M5.Display.setBrightness(255);
   M5.Display.setRotation(0);
-
   last_frame_ms = millis();
   draw_frame(0);
-  Serial.printf("C152 whale-maid loops ready - 48 frames / 4 groups, screen %dx%d\n",
-                M5.Display.width(), M5.Display.height());
+  Serial.printf("C152 loops+input ready - %d frames / 4 groups\n", idle_frame_count);
 }
 
 void loop() {
   M5.update();
   uint32_t now = millis();
 
-  if (M5.BtnA.wasPressed()) Serial.println("BUTTON A");
-  if (M5.BtnB.wasPressed()) Serial.println("BUTTON B");
+  bool next = false;
+  if (M5.BtnA.wasPressed()) {
+    Serial.println("BTN A -> next group");
+    next = true;
+  }
+  int tc = M5.Touch.getCount();
+  if (tc > 0 && !touch_active && now - last_input_ms > 700) {
+    touch_active = true;
+    last_input_ms = now;
+    Serial.printf("TOUCH -> next group (%d,%d)\n",
+                  M5.Touch.getDetail(0).x, M5.Touch.getDetail(0).y);
+    next = true;
+  }
+  if (tc == 0) touch_active = false;
+  if (next) jump_to_group(current_frame / kFramesPerGroup + 1);
 
-  if (now - last_frame_ms >= kFrameIntervalMs) {
-    last_frame_ms = now;
-    advance_frame();
-    int gi = global_index();
-    draw_frame(gi);
-    Serial.printf("[loop] idx=%d group=%d\n", gi, current_group);
+  if (M5.BtnB.wasPressed()) {
+    paused = !paused;
+    Serial.printf("BTN B -> %s\n", paused ? "PAUSE" : "PLAY");
+    if (paused) jump_to_group(current_frame / kFramesPerGroup);
+    else last_frame_ms = now;
   }
 
+  if (!paused && now - last_frame_ms >= kFrameIntervalMs) {
+    last_frame_ms = now;
+    current_frame = (current_frame + 1) % idle_frame_count;
+    draw_frame(current_frame);
+    Serial.printf("[loop] %d/%d\n", current_frame + 1, idle_frame_count);
+  }
   M5.delay(8);
 }

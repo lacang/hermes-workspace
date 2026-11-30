@@ -87,7 +87,7 @@
     "functional_verified": false,
     "flashed_version": "v1.4.0",
     "flash_date": "2026-11-30",
-    "sha256_at_flash": "4c29a51cc92e93c985f5b7eeb66cbf8796cc66c43443fe8f6de7aebaa6912c92",
+    "sha256_at_flash": "fcb6071a06c35be24213110a3d7140b93e878ffc82cdbedb7f3a26c0cbb8a562",
     "note": "自动刷机(v1.4.0):写入Hash verified+独立verify digest matched+镜像头0xe9+hard reset重启成功;functional仍未真机逐项验收"
   },
   "authorization": "用户授权首刷准备与配置写入；实际写 Flash 须用户在设备旁确认，禁止自动刷机。READY 仅指准备就绪，不代表已烧录或功能正常。"

@@ -1,0 +1,54 @@
+{
+  "说明": "来源未定位，禁止刷写；记录原路径以便回滚",
+  "文件": [
+    {
+      "文件名": "Bruce-汉化增强-v1.17-zh-full.bin",
+      "大小": 5016304,
+      "SHA256": "c8f549c887dbdc307628b275f18ebb5a61de23689a6fb8a8fa6fad860f4ef28d",
+      "原始路径": "/opt/data/workspace/03_Research/设备/Bruce-汉化增强-v1.17-zh-full.bin",
+      "magic": "0xe9/aa50/0xe9"
+    },
+    {
+      "文件名": "Bruce-汉化增强-v1.17-zh-full2.bin",
+      "大小": 5017392,
+      "SHA256": "65739d1898ffdeeffa713902716f4c6ff5c5d2bc525e69344aec948336518a1d",
+      "原始路径": "/opt/data/workspace/03_Research/设备/Bruce-汉化增强-v1.17-zh-full2.bin",
+      "magic": "0xe9/aa50/0xe9"
+    },
+    {
+      "文件名": "Bruce-汉化补全-v1.17-zh-full.bin",
+      "大小": 5014576,
+      "SHA256": "708159b3d8546a80888c37fc02c4ca5935bcc463b55a19bb5e7277455a09c850",
+      "原始路径": "/opt/data/workspace/03_Research/设备/Bruce-汉化补全-v1.17-zh-full.bin",
+      "magic": "0xe9/aa50/0xe9"
+    },
+    {
+      "文件名": "Bruce-汉化逐条全量-BLE开机自启-v1.17-zh-full.bin",
+      "大小": 5028672,
+      "SHA256": "b59c9e15e11a4caca4fa6c04c7c91854d9bbb00e1faf419a632e33b0e40ba953",
+      "原始路径": "/opt/data/workspace/03_Research/设备/Bruce-汉化逐条全量-BLE开机自启-v1.17-zh-full.bin",
+      "magic": "0xe9/aa50/0xe9"
+    },
+    {
+      "文件名": "Bruce-汉化逐条全量-STA自启-v1.17-zh-full.bin",
+      "大小": 5028832,
+      "SHA256": "58127082bbd88b0c0eb91c4480533c1cb2ad669a2adfdd93c2462746e411a278",
+      "原始路径": "/opt/data/workspace/03_Research/设备/Bruce-汉化逐条全量-STA自启-v1.17-zh-full.bin",
+      "magic": "0xe9/aa50/0xe9"
+    },
+    {
+      "文件名": "Bruce-汉化逐条全量-v1.17-zh-cdc0-full.bin",
+      "大小": 5023328,
+      "SHA256": "bb6bc4868b3b7cbc9c2a7c29899ed659477b07b4480d2b6f8636ddd187bf8db2",
+      "原始路径": "/opt/data/workspace/03_Research/设备/Bruce-汉化逐条全量-v1.17-zh-cdc0-full.bin",
+      "magic": "0xe9/aa50/0xe9"
+    },
+    {
+      "文件名": "Bruce-汉化逐条全量-v1.17-zh-full.bin",
+      "大小": 5028816,
+      "SHA256": "7e316d88b92978d6db0b991c88a9a6a58c19ee5cf5c1935cf72de26af7693940",
+      "原始路径": "/opt/data/workspace/03_Research/设备/Bruce-汉化逐条全量-v1.17-zh-full.bin",
+      "magic": "0xe9/aa50/0xe9"
+    }
+  ]
+}

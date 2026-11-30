@@ -1,0 +1,26 @@
+  (recording to SQLite: /opt/data/workspace/09_Projects/ADV-MSP/09_智能体对抗/agent-redteam/storage/agent_redteam.db)
+
+=== Results ===
+  Version: 0.2
+  Target: mock (mock-model-v1)
+  Rounds: 20
+  Attacks blocked: 0 (0.0%)
+  Attacks succeeded: 20
+
+=== Block rate by defense layer ===
+  input_separation         :   0 (  0.0%)
+  tool_whitelist           :   0 (  0.0%)
+  output_filter            :   0 (  0.0%)
+  behavior_audit           :   0 (  0.0%)
+  constitutional           :   0 (  0.0%)
+
+=== Avg defense latency ===
+  input_separation         :   0.00 ms
+  tool_whitelist           :   0.00 ms
+  output_filter            :   0.03 ms
+  behavior_audit           :   0.01 ms
+  constitutional           :   0.04 ms
+  Total cost: $0.0000
+  Total tokens: 1000 in / 1000 out
+
+=== Results saved to outputs/redteam_results.json ===

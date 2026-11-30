@@ -1,0 +1,154 @@
+{
+  "u219_official": [
+    {
+      "title": "Cap CC1101 - docs.m5stack.com",
+      "url": "https://docs.m5stack.com/en/cap/Cap_CC1101",
+      "description": "m5-docs\n# Cap CC1101\nSKU:U219\n## Description\n**Cap CC1101** is a wireless expansion module integrating Sub-1 GHz RF and NFC functions, compatible with **Cardputer-Adv** and **CardputerZero**.\n...\nThe NFC section uses the ST25R3916 chip and supports **ISO14443A/B, FeliCa™, and ISO15693 protocols**.\nIt can operate in reader/writer and card emulation modes.\n...\n## Features\n- ST25R3916 high-performance NFC front end - Supports reader/writer mode and card emulation mode\n- Compatible with NFC-A, NFC-B, NFC-F, and NFC-V standards\n- 512-byte NFC FIFO\n...\n## Specifications\n|Specification|Parameter|\n|--|--|\n|RF chip|CC1101|\n|Operating frequency band|315 / 433 / 868 / 915 MHz|\n|Communication range (FSK modulation, 58kbps air rate)|315MHz: 435m 433 / 868 / 915MHz: 441m|\n|TX power|+10 dBm|\n|Rubber antenna type|315 MHz RP-SMA rubber antenna: 108mm long, RP-SMA connector (internal thread, female pin), 315 MHz operating band 433 MHz RP-SMA rubber antenna: 108mm long, RP-SMA connector (internal thread, female pin), 433 MHz operating band 868 MHz RP-SMA rubber antenna: 108mm long, RP-SMA connector (internal thread, female pin), 868MHz and 915MHz operating bands|\n|Antenna connector|RP-SMA female connector|\n|RX sensitivity|Up to -99.5 dBm|\n|NFC chip|ST25R3916|\n|NFC protocol|**Reader/Writer Mode**: NFC-A/B (compatible with ISO14443A/B), NFC-F (FeliCa™), NFC-V (ISO15693) **Card Emulation Mode**: NFC-A / NFC-F|\n|NFC Working Frequency|13.56MHz|\n|Communication interface|SPI|\n|Sleep power consumption|DC 5V@140.87uA (CC1101 and NFC both asleep)|\n|Operating power consumption|DC 5V@96mA (CC1101 continuously transmitting at maximum power, NFC continuously reading cards)|\n|Product size|84.0 x 24.0 x 19.7mm|\n|Product weight|14.9g|\n|Package size|170.0 x 120.0 x 17.0mm|\n|Gross Weight|37.5g|\n...\n## PinMap\n### Cap-Bus\n|Cardputer-Adv|G5|G13|G15|G40|G14|G39|\n|--|--|--|--|--|--|--|\n|Cap CC1101 (CC1101)|CC1101_CS|CC1101_RF_SW0|CC1101_G0|SPI_SCLK|SPI_MOSI|SPI_MISO|",
+      "position": 1
+    },
+    {
+      "title": "Cap CC1101 Arduino Tutorial - m5-docs",
+      "url": "https://docs.m5stack.com/en/arduino/projects/cap/cap_cc1101",
+      "description": "### 5. Extensions\n#### Cap\n##### Cap CC1101\n...\n# Cap CC1101 Arduino Tutorial\n## 1. Preparation\n- Environment setup: Refer to the Arduino IDE Getting Started Guide to install the IDE, then install the board package and required libraries for the board you are using.\n- Libraries used:\n...\n- Hardware used:\n- Cardputer-Adv\n- Cap CC1101\n...\n## 3. Example Programs\n-\nThe controller used in this tutorial is the Cardputer-Adv paired with the Cap CC1101.\nBoth the RF and NFC sections of the Cap CC1101 communicate over SPI.\nThe CC1101 SPI pins are `G5 (CS)`, `G14 (MOSI)`, `G39 (MISO)`, and `G40 (SCK)`, with `G15 (GD0)` as the interrupt pin.\nThe NFC (ST25R3916) SPI pins are `G6 (CS)`, `G14 (MOSI)`, `G39 (MISO)`, and `G40 (SCK)`, with `G4 (IRQ)` as the interrupt pin.\n...\n### 3.2 NFC Examples\n...\nThe code below only sets the SPI communication frequency and mode.\nThe M5UnitUnifiedNFC library automatically maps the controller's SPI pins (`MOSI`, `MISO`, and `SCK`) according to the controller in use; on the Cardputer-Adv they are `G14 (MOSI)`, `G39 (MISO)`, and `G40 (SCK)`.\nThe NFC chip-select and interrupt pins are `G6 (CS)` and `G4 (IRQ)`, respectively, so they do not need to be specified manually.\n#### Complete Data Read\nThis example uses the `Tab` key on the Cardputer-Adv keyboard to trigger a complete read.\nThe program detects, identifies, and activates an NFC-A tag, then outputs the card data to the serial monitor using `dump()`; MIFARE Classic tags are authenticated with the default key `0xFFFFFFFFFFFF`.\n...\nm5::unit::UnitUnified Units;\nm5::unit::CapCC1101NFC unit{}; // Cap CC1101 NFC (ST25R3916, SPI)\nm5::nfc::NFCLayerA nfc_a{unit};\n...\n// Cap CC1101 uses SPI mode 1.\nThe library maps the Cardputer-Adv pins:\n// SCK=G40, MOSI=G14, MISO=G39, NFC CS=G6, NFC IRQ=G4.\n...\nBring the tag close to the NFC sensing area of the Cap CC1101 and press the `Tab` key on the Cardputer-Adv keyboard.\n...\n==== Dump 044937D2A61C90 NTAG 213 144/180 ====\n...\nm5::unit::CapCC1101NFC unit{}; // Cap CC1101 NFC (ST25R3916, SPI)",
+      "position": 2
+    },
+    {
+      "title": "M5Stack product documentation - m5-docs",
+      "url": "https://docs.m5stack.com/en/products",
+      "description": "## Controllers-Cardputer\n## CardputerZero\n...\n## Cardputer UNO Q\nQualcomm QRB2210 STM32U585 1.9-inch LCD 46-key IMX219 8MP\n## Cardputer-Adv\nESP32S3FN8 ES8311 NS4150B EXT 2.54-14P 4x14 KEYBOARD\n...\n## Unit-Wireless\n## Unit NFC\nST25R3916-AQWT 13.56MHz I2C ISO14443A ISO14443B FeliCa™ ISO15693\n…\n...\n## Module CC1101\nCC1101 E07-900M10S Sub-1GHz SPI GFSK 2-FSK 4-FSK GFSK MSK ASK OOK\n...\n## For Cardputer-Adv-Wireless\n## Cap LoRa-1262\nSX1262 AT6668 GNSS Antenna HY2.0-4P\n## Cap CC1101\nCC1101 315/433/868/915 MHz NFC SPI RP-SMA\nCap LoRa-1262Cap CC1101",
+      "position": 3
+    },
+    {
+      "title": "Release History - m5-docs",
+      "url": "https://docs.m5stack.com/en/history",
+      "description": "# Release History\n2026-08-28 For Stack\nCap CC1101\nU219\n2026-08-28 For Cardputer-Adv\nPaperMono\n...\nUnit NFC\nU216\n2026-04-17 Unit",
+      "position": 4
+    },
+    {
+      "title": "Cardputer-Adv - m5-docs",
+      "url": "https://docs.m5stack.com/en/core/Cardputer-Adv",
+      "description": "m5-docs\n# Cardputer-Adv\nSKU:K132-Adv\n## Description\n**Cardputer-Adv** is a programmable card-sized computer powered by the Stamp-S3A core module (based on ESP32-S3FN8).\n...\n## Applications\n- Wireless communication and IoT projects\n## Specifications\n|Specification|Parameter|\n|--|--|\n|SoC|ESP32-S3FN8 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz|\n|Flash|8MB|\n|External Storage|microSD|\n|Display|ST7789V2@1.14\", 240 x 135px|\n|Keyboard|56 keys (4 x 14)|\n|Key Actuation|160gf|\n|Expansion Ports|HY2.0-4P + EXT 2.54-14P|\n|IR|1x IR emitter|\n|Audio Codec|ES8311|\n|Speaker|NS4150B amplifier + 8Ω@1W speaker|\n|Microphone|MEMS microphone, SNR: 65 dB|\n|IMU|BMI270|\n|Battery Capacity|1500mAh|\n|Operating Temp.|0 ~ 40°C|\n|Standby Current (Power Switch Set to OFF)|DC4.2V@0.23uA|\n|Operating Current|DC4.2V@120.2mA|\n|Wi-Fi Operating Current|DC4.2V@132.3mA|\n|BLE Operating Current|DC4.2V@154.6mA|\n|Product Size|84.0 x 54.0 x 19.6mm|\n|Product Weight|81.0g|\n|Package Size|145.7 x 95.0 x 20.7mm|\n|Gross Weight|98.5g|",
+      "position": 5
+    },
+    {
+      "title": "Unit NFC Arduino Tutorial - m5-docs",
+      "url": "https://docs.m5stack.com/en/arduino/projects/unit/unit_nfc",
+      "description": "### 5. Extensions\n#### Unit\n##### Unit CardKB2\n...\n#### Cap\n##### Cap LoRa868/LoRa-1262\n##### Cap CC1101\n#### Chain\n...\n# Unit NFC Arduino Tutorial\n## 1. Preparation\n...\nRequired hardware:\n...\n- Unit NFC\n...\n## 3. Example Programs\nThis tutorial uses the ISO14443A protocol as an example.\n...\n### 3.1 Basic Information\n#### NFC Reader Basic Workflow\nA typical NFC reader operation flow includes the following steps:\n...\n2. **Detection**: Use `nfc_a.detect()` or `nfc_a.detect(piccs)` to find cards\n3. **Identification**: Use `nfc_a.identify()` to determine card type and memory layout\n...\n#### Tag Emulation Basic Concepts\nTag emulation (Tag Emulation) allows a device to act as an NFC card, enabling other NFC readers to detect and communicate with it.",
+      "position": 6
+    }
+  ],
+  "u219_m5": [
+    {
+      "title": "Cap CC1101 - docs.m5stack.com",
+      "url": "https://docs.m5stack.com/en/cap/Cap_CC1101",
+      "description": "m5-docs\n# Cap CC1101\nSKU:U219\n## Description\n**Cap CC1101** is a wireless expansion module integrating Sub-1 GHz RF and NFC functions, compatible with **Cardputer-Adv** and **CardputerZero**.\n...\nThe NFC section uses the ST25R3916 chip and supports **ISO14443A/B, FeliCa™, and ISO15693 protocols**.\nIt can operate in reader/writer and card emulation modes.\n...\n- ST25R3916 high-performance NFC front end - Supports reader/writer mode and card emulation mode\n- Compatible with NFC-A, NFC-B, NFC-F, and NFC-V standards\n...\n|Specification|Parameter|\n|--|--|\n|RF chip|CC1101|\n|Operating frequency band|315 / 433 / 868 / 915 MHz|\n|Communication range (FSK modulation, 58kbps air rate)|315MHz: 435m 433 / 868 / 915MHz: 441m|\n|TX power|+10 dBm|\n|Rubber antenna type|315 MHz RP-SMA rubber antenna: 108mm long, RP-SMA connector (internal thread, female pin), 315 MHz operating band 433 MHz RP-SMA rubber antenna: 108mm long, RP-SMA connector (internal thread, female pin), 433 MHz operating band 868 MHz RP-SMA rubber antenna: 108mm long, RP-SMA connector (internal thread, female pin), 868MHz and 915MHz operating bands|\n|Antenna connector|RP-SMA female connector|\n|RX sensitivity|Up to -99.5 dBm|\n|NFC chip|ST25R3916|\n|NFC protocol|**Reader/Writer Mode**: NFC-A/B (compatible with ISO14443A/B), NFC-F (FeliCa™), NFC-V (ISO15693) **Card Emulation Mode**: NFC-A / NFC-F|\n|NFC Working Frequency|13.56MHz|\n|Communication interface|SPI|\n|Sleep power consumption|DC 5V@140.87uA (CC1101 and NFC both asleep)|\n|Operating power consumption|DC 5V@96mA (CC1101 continuously transmitting at maximum power, NFC continuously reading cards)|\n|Product size|84.0 x 24.0 x 19.7mm|\n|Product weight|14.9g|\n|Package size|170.0 x 120.0 x 17.0mm|\n|Gross Weight|37.5g|\n...\n## Schematics\n- Cap CC1101 Schematic PDF\n...\n## Datasheets\n- CC1101\n- ST25R3916\n...\n### Arduino\n- Cap CC1101 Arduino Quick Start\n- Cap CC1101 Arduino CC1101 Driver Library\n- Cap CC1101 Arduino NFC Driver Library\n### UiFlow2\n- Cap CC1101 UiFlow2 Documentation\n...\nsupport@m5stack.com",
+      "position": 1
+    },
+    {
+      "title": "m5-docs",
+      "url": "https://docs.m5stack.com/en/module/Module_CC1101",
+      "description": "m5-docs\n# Module CC1101\nSKU:M146\n...\nModule CC1101 is a high-performance wireless communication module.\nIt adopts the E07-900M10S module solution (built-in CC1101 low-power Sub-1 GHz RF transceiver) with an operating frequency range of 855 ~ 925MHz.\n...\n## Datasheets\n- Module CC1101 Datasheet\n- E07-900M10S\n...\n### UiFlow2\n- Module CC1101 UiFlow2 Docs",
+      "position": 2
+    },
+    {
+      "title": "GitHub - m5stack/M5Unit-NFC: About Library for NFC related ...",
+      "url": "https://github.com/m5stack/M5Unit-NFC",
+      "description": "GitHub - m5stack/M5Unit-NFC: About Library for NFC related units using M5UnitUnified.\n· GitHub\n...\nAbout Library for NFC related units using M5UnitUnified.\n...\n|Name|Name|Name|Last commit message|Last commit date|\n|--|--|--|--|--|\n|.github|.github|.github| | |\n|boards|boards|boards| | |\n|docs|docs|docs| | |\n|examples/UnitUnified|examples/UnitUnified|examples/UnitUnified| | |\n|src|src|src| | |\n|test|test|test| | |\n|.clang-format|.clang-format|.clang-format| | |\n|.gitignore|.gitignore|.gitignore| | |\n|CMakeLists.txt|CMakeLists.txt|CMakeLists.txt| | |\n|LICENSE|LICENSE|LICENSE| | |\n|README.md|README.md|README.md| | |\n|cap_cc1101_env.ini|cap_cc1101_env.ini|cap_cc1101_env.ini| | |\n|idf_component.yml|idf_component.yml|idf_component.yml| | |\n|library.json|library.json|library.json| | |\n|library.properties|library.properties|library.properties| | |\n|platformio.ini|platformio.ini|platformio.ini| | |\n|unit_nfc_env.ini|unit_nfc_env.ini|unit_nfc_env.ini| | |\n...\n# M5Unit-NFC\n...\nLibrary for Unit-NFC series using M5UnitUnified.\n...\n### SKU:U219\n**Cap CC1101** is a wireless expansion module for Cardputer-Adv that combines a CC1101 Sub-1 GHz transceiver (315/433/868/915 MHz) and an ST25R3916 NFC front-end, both accessed over SPI.\nThis library supports the NFC part (ST25R3916) only.\n...\n- Unit NFC & Datasheet\n- Cap CC1101 & Datasheet\n...\n// For CapCC1101 (U219)\n// #define USING_CAP_CC1101\n...\nAbout Library for NFC related units using M5UnitUnified.",
+      "position": 3
+    },
+    {
+      "title": "Module CC1101 Arduino Tutorial - m5-docs",
+      "url": "https://docs.m5stack.com/en/arduino/projects/module/module_cc1101",
+      "description": "m5-docs\n...\n##### Module CC1101\n...\n# Module CC1101 Arduino Tutorial\n## 1. Preparation\n...\n- Hardware products used:\n- CoreS3\n- Module CC1101\n...\nDue to the different pin configurations of each host device, please refer to the Pin Compatibility Table in the product documentation before use, and modify the example program according to the actual pin connection situation.\n...\n- In this tutorial, the main control device used is CoreS3, paired with Module CC1101 to implement wireless communication.\n...\nModule CC1101 supports multiple parameter configurations.\n...\nFor the meaning of each parameter and other detailed information, see the Datasheet, and adjust the parameter settings in the example program according to actual needs.\n...\nThis module supports 855 ~ 925 MHz band.\n...\n`[CC1101] Received packet:\n[CC1101] Data: Module CC1101 #199\n[CC1101] RSSI: -61.00 dBm",
+      "position": 4
+    },
+    {
+      "title": "Unit NFC - m5-docs",
+      "url": "https://docs.m5stack.com/en/unit/Unit_NFC",
+      "description": "m5-docs\n# Unit NFC\nSKU:U216\n## Description\n**Unit NFC** is a near-field communication read/write unit operating at 13.56 MHz.\nThe module features the ST25R3916 high-performance NFC front-end IC, supporting mainstream protocols including ISO 14443A, ISO 14443B, FeliCa™, and ISO 15693, enabling reliable read/write operations and data exchange with a wide variety of NFC/RFID tags and cards.\n...\n- Development Platform - UiFlow2\n...\n|Specification|Parameter|\n|--|--|\n|IC Type|ST25R3916-AQWT|\n|Operating Frequency|13.56 MHz|\n|Communication Interface|I2C @0x50 (100K / 400K)|\n|Supported Protocols|**Reader/Writer Mode**: NFC-A/B (ISO 14443A/B compatible), NFC-F (FeliCa™), NFC-V (ISO 15693) **Card Emulation Mode**: NFC-A / NFC-F|\n|Read/Write Range|≤ 40mm|\n|Power Consumption|Sleep: 5V @ 19.33uA Power-on (unconfigured): 5V @ 19.79uA Continuous reading: 5V @ 67.65mA Intermittent reading: 5V @ 66.48mA|\n|Product Size|48.0 x 24.0 x 8.0mm|\n|Product Weight|5.9g|\n|Package Size|138.0 x 93.0 x 9.0mm|\n|Gross Weight|11.5g|\n...\n- CE/FCC/RoHS/WEEE/MIC\n...\n- Unit NFC UiFlow2 Docs\n## Datasheets\n- ST25R3916",
+      "position": 5
+    },
+    {
+      "title": "M5Unit-NFC/README.md at main · m5stack/M5Unit-NFC · GitHub",
+      "url": "https://github.com/m5stack/M5Unit-NFC/blob/main/README.md",
+      "description": "M5Unit-NFC/README.md at main · m5stack/M5Unit-NFC · GitHub\n...\n# M5Unit-NFC\n...\nLibrary for Unit-NFC series using M5UnitUnified.\n...\n### SKU:U219\n**Cap CC1101** is a wireless expansion module for Cardputer-Adv that combines a CC1101 Sub-1 GHz transceiver (315/433/868/915 MHz) and an ST25R3916 NFC front-end, both accessed over SPI.\nThis library supports the NFC part (ST25R3916) only.\n...\n## Related Link\n- Unit NFC & Datasheet\n- Cap CC1101 & Datasheet\n...\n// For CapCC1101 (U219)",
+      "position": 6
+    }
+  ],
+  "amateur_cn": [
+    {
+      "title": "《业余无线电台管理办法》",
+      "url": "https://www.miit.gov.cn/jgsj/wgj/bmgz/art/2024/art_d042592aca6f4e3ca9cf51720f09bbc2.html",
+      "description": "《业余无线电台管理办法》\n# 《业余无线电台管理办法》\n发布时间：2026-02-27 14:26 来源：产业政策与法规司\n中华人民共和国工业和信息化部令\n第67号\n《业余无线电台管理办法》已经2024年1月11日工业和信息化部第1次部务会议审议通过，现予公布，自2024年3月1日起施行。\n**第一章 总则**\n第一条 为了加强业余无线电台管理，维护空中电波秩序，保证相关无线电业务的正常进行，根据《中华人民共和国无线电管理条例》和相关法律、行政法规，制定本办法。\n第二条 在中华人民共和国境内设置、使用业余无线电台以及实施相关的监督管理，适用本办法。\n本办法所称业余无线电台，是指为开展业余业务（含卫星业余业务）使用的一个或者多个发信机、收信机，或者发信机与收信机的组合（包括附属设备）。\n...\n省、自治区、直辖市无线电管理机构依照本办法负责本行政区域业余无线电台设置、使用的监督管理。\n...\n第五十八条 本办法自2024年3月1日起施行。2012年11月5日公布的《业余无线电台管理办法》（工业和信息化部令第22号）同时废止。",
+      "position": 1
+    },
+    {
+      "title": "业余无线电台管理办法（工业和信息化部令第22号）部门规章_ 法律法规 _中国政府网",
+      "url": "https://www.gov.cn/zhengce/2012-11/08/content_2603478.htm",
+      "description": "业余无线电台管理办法（工业和信息化部令第22号）部门规章_\n法律法规\n_中国政府网\n首页> 2014中国政府网> 政策> 法律法规> 部门规章\n业余无线电台管理办法（工业和信息化部令第22号）\n中央政府门户网站 www.gov.cn 2012-11-08 14:49 来源： 工业和信息化部网站 【字体：大 中 小】打印本页\n**中华人民共和国工业和信息化部令**\n第　**22** 号\n《业余无线电台管理办法》已经2012年10月17日中华人民共和国工业和信息化部第26次部务会议审议通过，现予公布，自2013年1月1日起施行。\n部 长 苗圩\n...\n**业余无线电台管理办法**\n...\n**第二条** 在中华人民共和国境内设置、使用业余无线电台，对业余无线电台实施监督管理，适用本办法。",
+      "position": 2
+    },
+    {
+      "title": "业余无线电台管理办法",
+      "url": "https://www.miit.gov.cn/zcfg/wxdl/art/2024/art_3c0db49faea543f1a7bf54318b60df6a.html",
+      "description": "业余无线电台管理办法\n业余无线电台管理办法\n（2024年1月18日中华人民共和国工业和信息化部令第67号公布，自2024年3月1日起施行。）\n...\n第一条 为了加强业余无线电台管理，维护空中电波秩序，保证相关无线电业务的正常进行，根据《中华人民共和国无线电管理条例》和相关法律、行政法规，制定本办法。\n第二条 在中华人民共和国境内设置、使用业余无线电台以及实施相关的监督管理，适用本办法。\n...\n省、自治区、直辖市无线电管理机构依照本办法负责本行政区域业余无线电台设置、使用的监督管理。\n...\n第五十八条 本办法自2024年3月1日起施行。2012年11月5日公布的《业余无线电台管理办法》（工业和信息化部令第22号）同时废止。\n...\n附件1：业余无线电台设置、使用申请表.pdf",
+      "position": 3
+    },
+    {
+      "title": "业余无线电台管理办法",
+      "url": "https://www.miit.gov.cn/gyhxxhb/jgsj/cyzcyfgs/bmgz/wxdl/art/2024/art_9a2dba77d86942cebd1e9cbacd2d4b20.html",
+      "description": "业余无线电台管理办法\n# 业余无线电台管理办法\n发布时间：2024-02-05 17:50 来源：产业政策与法规司\n（2024年1月18日中华人民共和国工业和信息化部令第67号公布，自2024年3月1日起施行。）\n...\n第一条 为了加强业余无线电台管理，维护空中电波秩序，保证相关无线电业务的正常进行，根据《中华人民共和国无线电管理条例》和相关法律、行政法规，制定本办法。\n第二条 在中华人民共和国境内设置、使用业余无线电台以及实施相关的监督管理，适用本办法。\n本办法所称业余无线电台，是指为开展业余业务（含卫星业余业务）使用的一个或者多个发信机、收信机，或者发信机与收信机的组合（包括附属设备）。\n...\n第四条 国家无线电管理机构负责全国业余无线电台设置、使用的监督管理。\n省、自治区、直辖市无线电管理机构依照本办法负责本行政区域业余无线电台设置、使用的监督管理。\n...\n第五十八条 本办法自2024年3月1日起施行。2012年11月5日公布的《业余无线电台管理办法》（工业和信息化部令第22号）同时废止。\n...\n附件1：业余无线电台设置、使用申请表.pdf",
+      "position": 4
+    },
+    {
+      "title": "业余无线电台管理办法（工业和信息化部令第22号）",
+      "url": "https://www.gov.cn/flfg/2012-11/08/content_2260255.htm",
+      "description": "中华人民共和国工业和信息化部令\n第 22 号\n《业余无线电台管理办法》已经2012年10月17日中华人民共和国工业和信息化部第26次部务会议审议通过，现予公布，自2013年1月1日起施行。\n...\n2012年11月5日\n业余无线电台管理办法\n第一章 总 则\n第一条 为了加强对业余无线电台的管理，维护空中电波秩序，促进业余无线电活动的有序开展，根据《中华人民共和国无线电管理条例》，制定本办法。\n第二条 在中华人民共和国境内设置、使用业余无线电台，对业余无线电台实施监督管理，适用本办法。",
+      "position": 5
+    },
+    {
+      "title": "《业余无线电台管理办法》解读",
+      "url": "https://www.miit.gov.cn/zwgk/zcjd/art/2024/art_6314cfd378544eb6b94606432f527d02.html",
+      "description": "《业余无线电台管理办法》解读\n# 《业余无线电台管理办法》解读\n...\n2024年1月18日，工业和信息化部公布了《业余无线电台管理办法》（工业和信息化部令第67号，以下简称《办法》），对现行《业余无线电台管理办法》（工业和信息化部令第22号）进行了全面修订。为了更好地理解和执行新修订的《办法》，工业和信息化部产业政策与法规司负责同志对《办法》进行了解读。",
+      "position": 6
+    }
+  ],
+  "spectrum_img": [
+    {
+      "title": "Table of Frequency Allocations Chart - Federal Communications …",
+      "url": "https://www.fcc.gov/engineering-technology/policy-and-rules-division/radio-spectrum-allocation/general/table-frequency",
+      "description": "Table of Frequency Allocations Chart | Federal Communications Commission\n...\n# Table of Frequency Allocations Chart\n...\n- Table of Frequency Allocations Chart\nThe FCC's Table of Frequency Allocations consists of the International Table of Frequency Allocations (\"International Table\") and the United States Table of Frequency Allocations (\"United States Table\").\nThe FCC's Table of Frequency Allocations is codified at Section 2.106 of the Commission's Rules.",
+      "position": 1
+    },
+    {
+      "title": "Radio Spectrum Allocation | Federal Communications Commission",
+      "url": "https://www.fcc.gov/engineering-technology/policy-and-rules-division/general/radio-spectrum-allocation",
+      "description": "Radio Spectrum Allocation | Federal Communications Commission\n...\nThe radio spectrum is the radio frequency (RF) portion of the electromagnetic spectrum.\n...\nCurrently only frequency bands between 8.3 kHz and 275 GHz have been allocated (*i.e.*, designated for use by one or more terrestrial or space radiocommunication services or the radio astronomy service under specified conditions).\nOET maintains the FCC's Table of Frequency Allocations, which is a compilation of allocations.\nThe FCC's Table of Frequency Allocations consists of the International Table of Frequency Allocations (\"International Table\") and the United States Table of Frequency Allocations (\"United States Table\").\nThe FCC's Table of Frequency Allocations is codified at Section 2.106 of the Commission's Rules.\nFor a more detailed description go to the Table of Frequency Allocations Chart.\n...\nDownload the FCC Online Table [Word | PDF] (09/11/26)",
+      "position": 2
+    },
+    {
+      "title": "FCC ONLINE TABLE OF FREQUENCY ALLOCATIONS",
+      "url": "https://www.fcc.gov/sites/default/files/fcctable.pdf",
+      "description": "## FCC ONLINE TABLE OF FREQUENCY ALLOCATIONS\n**47 C.F.R. § 2.106**\n...\n**Disclaimer: The Table of Frequency Allocations as published by the Federal Register and codified in the Code of Federal Regulations remains the legal source material.\n...\nTable of Frequency Allocations 15.1-22.855 MHz (HF) Page 13\n...\nTable of Frequency Allocations 41.015-117.975 MHz (VHF) Page 19\n...\nTable of Frequency Allocations 11.7-14.47 GHz (SHF) Page 49\n...\n**Federal Communications Commission**\n(a) *Allocation Table*.\nThe Table of Frequency Allocations (Allocation Table) consists of the International Table of Frequency Allocations (International Table), the United States Table of Frequency Allocations (United States Table), and the FCC rule part(s) cross references as described in §§ 2.104 and 2.105, respectively.\n...\n608-614 MHz in Regions 1 and 3,\n1330-1400 MHz,\n...\n4990-5000 MHz,\n6650-6675.2 MHz,\n10.6-10.68 GHz,\n14.47-14.5 GHz,\n22.01-22.21 GHz,",
+      "position": 3
+    },
+    {
+      "title": "U.S. Frequency Allocation Chart",
+      "url": "https://ptacts.uspto.gov/ptacts/public-informations/petitions/1461200/download-documents?artifactId=dom1ClynZLYoPnQ_hz-aElAdZvJ-dYdYQaHoX1pWh6tW1jeB0LRjv9U",
+      "description": "11.4\n11.6\n11.65\n12.05\n12.10\n12.23\n13.2\n13.26\n13.36\n13.41\n13.57\n13.6\n13.8\n13.87\n14.0\n14.25\n14.35\n...\n30.0\nUNITED\nSTATES\nTHE RADIO SPECTRUM\n...\nFIXED\nMOBILE\nMOBILE\nMOBILE\nLAND MOBILE\nFIXED\n...\n202.0\n...\nWAVELENGTH\nBAND\n...\nFREQUENCY\n...\n0\n10 Hz\n100 Hz\n1 kHz\n10 kHz\n100 kHz\n1 MHz\n10 MHz\n100 MHz\n1 GHz\n10 GHz\n100 GHz\n1 THz\n1013Hz\n1014Hz\n1015Hz\n1016Hz\n1017Hz\n1018Hz\n1019Hz\n1020Hz\n1021Hz\n1022Hz\n1023Hz\n1024Hz\n1025Hz\nTHE RADIO SPECTRUM\nMAGNIFIED ABOVE\n3 kHz\n300  GHz\nVERY LOW FREQUENCY (VLF)\nAudible Range\nAM Broadcast\nFM Broadcast\nRadar\nSub-Millimeter\nVisible\nUltraviolet\nGamma-ray\nCosmic-ray\nInfra-sonics\nSonics\nUltra-sonics\nMicrowaves\nInfrared\nP\nL\nS\nX\nC\nRadar\nBands\nLF\nMF           HF\nVHF\nUHF\nSHF\nEHF\nINFRARED\nVISIBLE\nULTRAVIOLET\nX-RAY\nGAMMA-RAY\nCOSMIC-RAY\nX-ray\nALLOCATIONS\nFREQUENCY\nBROADCASTING\nFIXED\nMOBILE*\nBROADCASTING\nFIXED\nBROADCASTING\nFIXED\nMobile\nFIXED\nBROADCASTING\nBROADCASTING\nFIXED\nFIXED\nBROADCASTING\nFIXED\nBROADCASTING\nFIXED\nBROADCASTING\nFIXED\nBROADCASTING\nFIXED\nBROADCASTING\nFIXED\nBROADCASTING\nFIXED\nFIXED\nFIXED\nFIXED\nFIXED\n...\nExploration\nSatellite (S-S)\nstd freq\n& time  e-e-sat (s-s)\n...\nThis chart is a graphic single-point-in-time portrayal of the Table of Frequency Allocations used by the\nFCC and NTIA.\nAs such, it does not completely reflect all aspects, i.e., footnotes and recent changes made to the Table of Frequency Allocations.\nTherefore, for complete information, users should consult the\nTable to determine the current status of U.S. allocations.",
+      "position": 4
+    },
+    {
+      "title": "THE RADIO SPECTRUM",
+      "url": "https://www.ntia.gov/sites/default/files/publications/january_2016_spectrum_wall_chart_0.pdf",
+      "description": "THIS CHART WAS CREATED BY\nDELMON C.\nMORRISON JUNE 1, 2011\nUNITED STATES\nTHE RADIO SPECTRUM\nNON-FEDERAL EXCLUSIVE\n...\nRADIO SERVICES COLOR LEGEND\nACTIVITY CODE\n**PLEASE NOTE:** THE SPACING ALLOTTED THE SERVICES IN THE SPECTRUM SEGMENTS SHOWN IS NOT PROPORTIONAL TO THE ACTUAL AMOUNT OF SPECTRUM OCCUPIED.\nALLOCATION USAGE DESIGNATION\n**SERVICE EXAMPLE DESCRIPTION**\nPrimary FIXED Capital Letters\n...\n**U.S. DEPARTMENT OF COMMERCE**\n**National Telecommunications and Information Administration** Office of Spectrum Management\n...\n## Radiolocation\n300 kHz\n...\n# 30 MHz 300 MHz\nFIXED\n...\n**300.0**\n...\n**300.0**\n**328.6**\n**335.4**\n**399.9**\n**400.05**\n**400.15**\n**401.0**\n**402.0**\n**403.0**\n**406.0**\n...\nISM – 24.125 ± 0.125\nISM – 5.8 ± .075 GHz\n...\n**3.0**\n...\n**300.0**\n# 30GHz 300 GHz\n...\n## ISM - 6.78 ± .015 MHz ISM - 13.560 ± .007 MHz ISM - 27.12 ± .163 MHz\n## ISM - 40.68 ± .02 MHz\n3 GHz\n## ISM - 915.0± .13 MHz\n## ISM - 2450.0± .50 MHz\n...\n## ISM - 122.5± 0.500 GHz\nThis chart is a graphic single-point-in-time portrayal of the Table of Frequency Allocations used by the FCC and NTIA.\nAs such, it may not completely reflect all aspects, i.e. footnotes and recent changes made to the Table of Frequency Allocations.\nTherefore, for complete information, users should consult the Table to determine the current status of U.S. allocations.\n...\n**ISM - 61.25± 0.25 GHz**\n**ISM - 245.0± 1 GHz**\nAERONAUTICAL MOBILE",
+      "position": 5
+    },
+    {
+      "title": "Band Plans - Federal Communications Commission",
+      "url": "https://www.fcc.gov/economics-analytics/auctions-division/auctions/band-plans",
+      "description": "Band Plans | Federal Communications Commission\n...\n**1.4 GHz (** **pdf** **)**\n...\n## Frequency Allocations\nProvided by sites outside the FCC\nUS Frequency Allocation Chart\nOnline Spectrum Use Summary\n137 MHz-10 GHz\nDisplay or Obtain a US Frequency Allocation Table",
+      "position": 6
+    }
+  ]
+}

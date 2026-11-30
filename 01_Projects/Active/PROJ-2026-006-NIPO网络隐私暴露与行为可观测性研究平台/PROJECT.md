@@ -2,9 +2,9 @@
 audience: 人
 permalink: vault/project-nipo
 编号: PROJ-2026-006
-状态: P1 已推进（真值标记脚本化 + 规模实测；Zeek 补装见报告）
+状态: P1 完成并补缺；P2 方向已定（方向3 网络观察者可见性）——仅定方向，未批准实现
 优先级: P0
-最近更新: 2026-11-26
+最近更新: 2026-11-30
 建立: 2026-11-24
 ---
 
@@ -86,3 +86,22 @@ permalink: vault/project-nipo
 P0 八项调研 8/8 完成。P1 最小闭环于 2026-11-25 真跑通过，报告见同目录 `P1-最小可运行实验报告.md`，命令输出证据在 `P1-实验证据/`。五判据全过（证据链 4/4、Limitation 4/4、一致率 4/4＝100%、边界通过、重跑哈希一致）；解析层用 tshark 4.4.19 等价替代未装成的 Zeek。P1 剩余缺口见报告第五节：Zeek 实测、真实标记通道、存储选型、规模与扩样标定。
 
 2026-11-26 回推后推进：真值标记改为可复现脚本 `P1-实验证据/scripts/make_truth_marks.py`（从同一 PCAP 重建，与手工 marks.json 字节级一致），复现对比驱动 `scripts/reproduce_check.py`，证据 `marks.reproduced.json`、`reproduce_result.json`、`真值标记复现对比.md`；下游流水线判决与四类 JSONL 哈希在换用脚本标记后完全不变。规模实测 `scripts/scale_probe.py` + `scale_result.json`：21/2100/21000 包三档。Zeek 在宿主机一次性容器补装成功（9.0.1）并重跑同一 PCAP，日志与对比见 `P1-实验证据/zeek/` 与 `zeek_vs_tshark.md`。下一轮缺口：真实终端标记通道、Zeek 事件接入自研 Observation/Event 模型、存储选型定稿、GB 级/线速扩样。
+
+## 2026-11-30 状态同步（缺口补齐核查）
+
+原"下一轮缺口"四项均已落地并有实测产出，PROJECT.md 此前状态滞后，现同步如下。以下均为已存在证据，本轮未重跑、未改任何实验数据：
+
+| 原缺口 | 状态 | 证据位置 |
+|---|---|---|
+| 真实终端标记通道 | 已建成 | `P1-实验证据/mark_channel/`（mark_sender/mark_receiver + align_check/boundary_check + alignment_result.json 等） |
+| Zeek 事件接入自研模型 | 已完成 | `P1-实验证据/zeek/`（zeek_to_model.py + zeek_{events,observations,inferences,limitations}.jsonl + 说明） |
+| 存储选型定稿 | 已决策 | `存储选型决策.md`（SQLite 为唯一权威查询库；ClickHouse 不引入；JSONL 仅作交换格式） |
+| GB 级/线速扩样 | 已实测 | `P1-实验证据/scale_gb/`（1GB/10,416,000 包分 25 块全量跑通；单进程拐点在 100MB 可用、500MB 临界、1GB 不可用） |
+
+真实可推的下一阶段是 **P2 网络行为识别**（项目主线第 2 项）：把已结构化的 Observation/Event 进一步分类为有证据支撑的行为类别。该项属研究主线，动手前由主人定方向。本项目与 ADV 固件冻结无关，不受其影响。
+
+## 2026-11-30 P2 方向决策
+
+主人选定方向 3「网络运营者到底能看见我多少」为 P2 主方向；方向 1、2 作基础能力，方向 6 作核心对照实验维度，4、5 后续扩展。核心研究命题：网络观察者能从通信元数据中还原出多少真实行为——研究观察者能合理判断什么，不是训练模型猜测用户做什么。
+
+决策全文见 `P2-方向决策-网络观察者可见性.md`。**仅定方向，未批准技术方案，未开始实现。**

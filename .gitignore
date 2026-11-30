@@ -89,6 +89,11 @@ desktop.ini
 02_Knowledge/Personal/assets/
 .basic-memory/
 
+# 灾后救援：百度网盘 bduss 登录凭据 + 备份密钥，只留本地与 tar 备份，不进 git
+08_System/灾后救援/.backup_key
+08_System/灾后救援/pcs_config.json
+08_System/灾后救援/pcs_uploading.json
+
 # 整理时从活跃区收拢的备份残片：只留本地磁盘与 tar 备份，不进 git
 99_Archive/*/_bak残片/*.bak*
 08_System/工程交接/99_服务器连接与凭据_本地.md
